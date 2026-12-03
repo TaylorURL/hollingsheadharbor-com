@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import Icon from '../ui/Icon';
-import { SITE_NAV } from '../../constants/navigation';
+import Icon from '../icons/Icon';
+import { SITE_NAV } from '../../constants/navigation/NavigationConstants';
 import {
   BUSINESS_LEGAL_NAME,
   BUSINESS_NAME,
@@ -9,8 +9,8 @@ import {
   PHONE_DISPLAY,
   PHONE_NUMBER,
   SOCIAL_LINKS,
-} from '../../constants/urls';
-import { currentYear } from '../../lib/localTime';
+} from '../../constants/companies/CompanyConstants';
+import { currentYear } from '../../utils/time/LocalTimeUtility';
 
 const LEGAL_LINKS = [
   { to: '/privacy-policy', label: 'Privacy Policy' },
@@ -52,14 +52,8 @@ function CallToActionBanner() {
   );
 }
 
-/**
- * The name, address, and phone printed below are the ones the LocalBusiness
- * markup publishes, character for character. Local search matches citations on
- * exact strings, so a second spelling of either splits one business into two.
- *
- * Children close the band from inside the footer element, so a rail that names
- * no colour of its own inherits this ground rather than the page body's.
- */
+/* Name, address and phone must match the LocalBusiness markup exactly: local search
+   treats a second spelling as a second business. Children render inside the footer's background. */
 function Footer({ children }) {
   return (
     <footer className="bg-surface">

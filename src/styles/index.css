@@ -1,0 +1,643 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Self-hosted so first paint doesn't wait on a font host. latin-ext covers accented
+   names typed into the employment history. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/inter-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+/* Headings only, so just the latin subset and the heading weights. */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url('/fonts/archivo-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* The overrides size the system font like Inter, so nothing shifts when Inter loads. */
+@font-face {
+  font-family: 'Inter Fallback';
+  font-display: swap;
+  src: local('Helvetica Neue'), local('Arial'), local('Segoe UI'), local('Roboto');
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22.4%;
+  line-gap-override: 0%;
+}
+
+/* Every colour comes from here; tailwind.config.js builds its palette from these. Values are
+   RGB channels, not hex, so opacity modifiers like `bg-surface/60` work. */
+:root {
+  /* Navy 800 and red 600 match the parent brand, Smyrna Ready Mix. Change either
+     and rebuild its whole ramp so the steps stay even. */
+  --navy-50: 238 240 245;
+  --navy-100: 218 222 234;
+  --navy-200: 179 187 210;
+  --navy-300: 139 150 186;
+  --navy-400: 100 113 162;
+  --navy-500: 72 87 138;
+  --navy-600: 58 71 117;
+  --navy-700: 47 58 100;
+  --navy-800: 42 49 99;
+  --navy-900: 26 31 66;
+  --navy-950: 12 16 41;
+
+  --red-50: 254 242 242;
+  --red-100: 254 226 226;
+  --red-200: 254 202 202;
+  --red-300: 252 165 165;
+  --red-400: 248 113 113;
+  --red-500: 239 68 68;
+  --red-600: 220 38 38;
+  --red-700: 185 28 28;
+  --red-800: 153 27 27;
+  --red-900: 127 29 29;
+  --red-950: 69 10 10;
+
+  --gray-50: 249 250 251;
+  --gray-100: 243 244 246;
+  --gray-200: 229 231 235;
+  --gray-300: 209 213 219;
+  --gray-400: 156 163 175;
+  --gray-500: 107 114 128;
+  --gray-600: 75 85 99;
+  --gray-700: 55 65 81;
+  --gray-800: 31 41 55;
+  --gray-900: 17 24 39;
+  --gray-950: 3 7 18;
+
+  /* This site's own accents, not derived from the parent brand's navy or red. */
+  --sand-50: 250 249 246;
+  --sand-100: 243 241 236;
+  --sand-200: 229 225 216;
+  --sand-300: 202 195 181;
+  --sand-400: 160 147 124;
+  --sand-500: 124 112 91;
+
+  --mist-50: 244 246 249;
+  --mist-100: 230 235 242;
+  --mist-200: 205 214 227;
+
+  --hull: 10 18 40;
+  --hull-mid: 20 29 63;
+
+  --white: 255 255 255;
+  --black: 0 0 0;
+  --slate-900: 15 23 42;
+
+  /* The dark and gray themes below redefine these. Add a new token to all three,
+     unless it is built from another token here, like the --line ones. */
+  --surface: var(--white);
+  --surface-raised: var(--white);
+  --surface-cool: 248 250 251;
+  --surface-sunken: 250 251 252;
+  --surface-warm: var(--sand-100);
+  --surface-accent: var(--navy-50);
+  --surface-field: var(--white);
+
+  --ink: var(--slate-900);
+  --ink-body: var(--gray-700);
+  --ink-muted: var(--gray-600);
+  --ink-subtle: var(--gray-500);
+  /* Text on an accent background. The dark themes set their own, since their
+     accent is pale and white text on it can't be read. */
+  --ink-on-accent: var(--white);
+
+  --accent: var(--navy-800);
+  --accent-strong: var(--navy-900);
+  --accent-contrast: var(--red-600);
+
+  --danger: var(--red-600);
+  --danger-ink: var(--red-700);
+  --danger-surface: var(--red-50);
+
+  --shadow-ink: var(--slate-900);
+  --chrome-tint: var(--navy-900);
+
+  /* Borders are see-through ink, so one value works on every surface. The dark and
+     gray themes need no copies: these follow --ink. */
+  --line: color-mix(in oklab, rgb(var(--ink)) 12%, transparent);
+  --line-strong: color-mix(in oklab, rgb(var(--ink)) 20%, transparent);
+  --line-field: color-mix(in oklab, rgb(var(--ink)) 30%, transparent);
+
+  /* The autofilled field's surface, put back over the ground Chrome paints for
+     itself. A 40rem inset spread is the whole field whatever its height. */
+  --shadow-autofill: 0 0 0 40rem rgb(var(--surface-field)) inset;
+
+  /* Every field and button takes its size and shape from these, so they match. */
+  --control-height: 2.75rem;
+  --control-radius: 0.25rem;
+  --control-padding-x: 0.875rem;
+  --control-font-size: 1rem;
+  --control-line-height: 1.5;
+  --control-letter-spacing: 0em;
+  --control-font-weight: 400;
+
+  /* Keep corners small. Use --radius-full only for real circles, like a status
+     dot, never for buttons or tiles. */
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+  --radius-full: 9999px;
+
+  /* One content width for the whole site, referenced by .container-page. */
+  --page-max-width: 80rem;
+
+  /* Paragraph width in characters, so lines stay 45-75 characters at any text size. */
+  --measure: 68ch;
+
+  /* The offsets add the top strip above the header; only the wide one shows it. */
+  --header-height: 5rem;
+  --header-height-scrolled: 4rem;
+  --header-offset: 7rem;
+  --header-offset-wide: 8rem;
+
+  /* The phone's bottom rail. The offset adds the safe area, so the rail clears the
+     home indicator and pages can leave the same space at the bottom. */
+  --rail-height: 3.75rem;
+  --rail-offset: calc(var(--rail-height) + env(safe-area-inset-bottom, 0px));
+
+  /* dvh, so the last menu rows stay above the browser toolbar, not behind it. */
+  --mobile-menu-max-height: calc(100dvh - var(--header-height));
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 120ms;
+  --duration-base: 160ms;
+  --duration-slow: 240ms;
+  --stagger-step: 40ms;
+  /* Not zero, so transitions still run and finish. Used for reduced motion. */
+  --duration-instant: 0.001ms;
+  /* Never finishes on purpose: it keeps Chrome's autofill colour off the field. */
+  --duration-autofill-hold: 100000s;
+
+  /* Layers. The nav sits above in-page sticky elements; the back-to-top button
+     sits below the nav so it never covers the menu it scrolls past. */
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-nav: 300;
+  --z-overlay: 400;
+  --z-modal: 500;
+  --z-toast: 600;
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --surface: var(--hull);
+  --surface-raised: var(--navy-900);
+  --surface-cool: var(--navy-950);
+  --surface-sunken: var(--navy-950);
+  --surface-warm: var(--navy-900);
+  --surface-accent: var(--navy-800);
+  --surface-field: var(--navy-950);
+
+  --ink: var(--white);
+  --ink-body: var(--navy-100);
+  --ink-muted: var(--navy-200);
+  --ink-subtle: var(--navy-300);
+
+  --ink-on-accent: var(--hull);
+
+  --accent: var(--mist-100);
+  --accent-strong: var(--white);
+  --accent-contrast: var(--red-500);
+
+  --danger: var(--red-500);
+  --danger-ink: var(--red-300);
+  --danger-surface: var(--red-950);
+
+  --shadow-ink: 0 0 0;
+  --chrome-tint: var(--hull);
+
+  color-scheme: dark;
+}
+
+[data-theme='gray'] {
+  --surface: var(--gray-900);
+  --surface-raised: var(--gray-800);
+  --surface-cool: var(--gray-950);
+  --surface-sunken: var(--gray-950);
+  --surface-warm: var(--gray-800);
+  --surface-accent: var(--gray-700);
+  --surface-field: var(--gray-900);
+
+  --ink: var(--gray-50);
+  --ink-body: var(--gray-200);
+  --ink-muted: var(--gray-300);
+  --ink-subtle: var(--gray-400);
+
+  --ink-on-accent: var(--gray-900);
+
+  --accent: var(--gray-100);
+  --accent-strong: var(--white);
+  --accent-contrast: var(--red-400);
+
+  --danger: var(--red-500);
+  --danger-ink: var(--red-300);
+  --danger-surface: var(--red-950);
+
+  --shadow-ink: 0 0 0;
+  --chrome-tint: var(--gray-900);
+
+  color-scheme: dark;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    /* An in-page link lands under a fixed bar unless the page reserves its
+       height first. */
+    scroll-padding-top: var(--header-offset);
+  }
+
+  @media (min-width: 768px) {
+    html {
+      scroll-padding-top: var(--header-offset-wide);
+    }
+  }
+
+  /* clip rather than hidden: hidden on the root turns the page into a scroll
+     container, which drops the fixed header out of its viewport anchoring. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family:
+      'Inter',
+      'Inter Fallback',
+      system-ui,
+      -apple-system,
+      'Segoe UI',
+      Roboto,
+      sans-serif;
+    color: rgb(var(--ink));
+    background-color: rgb(var(--surface));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Archivo', 'Inter', 'Inter Fallback', system-ui, sans-serif;
+    /* Only slightly tight: tighter makes bold Archivo look like a logo. */
+    letter-spacing: -0.016em;
+    color: rgb(var(--ink));
+    /* Keeps a headline from leaving one word alone on its last line. */
+    text-wrap: balance;
+  }
+
+  h1 {
+    letter-spacing: -0.024em;
+  }
+
+  /* Lets a long word break and shrink its grid or flex column instead of pushing
+     the page sideways; break-word alone doesn't shrink the column. */
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  #root {
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  ::selection {
+    background-color: rgb(var(--accent));
+    color: rgb(var(--white));
+  }
+
+  /* Set on the elements, not a class, so a control without .pressable still gets these. */
+  a,
+  button,
+  [role='button'],
+  summary {
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgb(var(--accent) / 0.14);
+  }
+
+  /* A 1px press, on transform so it causes no layout work. */
+  a:active,
+  button:active,
+  [role='button']:active,
+  summary:active {
+    transform: translateY(1px);
+  }
+
+  /* Labels on controls are read, not selected; body copy stays selectable. */
+  button,
+  [role='button'],
+  summary,
+  label,
+  nav a {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  [role='button']:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
+  }
+
+  input,
+  textarea,
+  select {
+    accent-color: rgb(var(--accent));
+  }
+
+  /* Chrome overrides an autofilled field's background; an inset shadow is the only
+     way to paint the field's colour back. */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: rgb(var(--ink));
+    -webkit-box-shadow: var(--shadow-autofill);
+    caret-color: rgb(var(--ink));
+    transition: background-color var(--duration-autofill-hold) ease 0s;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--surface-cool));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--accent));
+    border-radius: 0;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--accent-strong));
+  }
+}
+
+@layer utilities {
+  .scroll-animate,
+  .scroll-animate-left,
+  .scroll-animate-right {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity var(--duration-slow) var(--ease-out-quint),
+      transform var(--duration-slow) var(--ease-out-quint);
+    will-change: transform, opacity;
+  }
+  .scroll-animate.visible,
+  .scroll-animate-left.visible,
+  .scroll-animate-right.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .stagger-1 {
+    transition-delay: var(--stagger-step);
+  }
+  .stagger-2 {
+    transition-delay: calc(var(--stagger-step) * 2);
+  }
+  .stagger-3 {
+    transition-delay: calc(var(--stagger-step) * 3);
+  }
+  .stagger-4 {
+    transition-delay: calc(var(--stagger-step) * 4);
+  }
+
+  /* Fade only: sliding in would move what the loading placeholder already put in place. */
+  .page-enter {
+    animation: page-enter var(--duration-slow) var(--ease-out-quint) both;
+  }
+
+  /* Skips layout until the section is near. Only use it where nothing links in: a jump
+     to an anchor lands short while sections above it grow to their real height. */
+  .section-deferred {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 640px;
+  }
+
+  .measure {
+    max-width: var(--measure);
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@layer components {
+  /* Controls take their transition from here; adding transition-colors on a control
+     overrides it. */
+  .pressable {
+    @apply cursor-pointer touch-manipulation select-none transition duration-base ease-out
+      active:translate-y-px;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-micro font-bold uppercase tracking-eyebrow text-accent;
+  }
+  .eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 22px;
+    height: 1px;
+    background: currentColor;
+  }
+  .eyebrow-on-dark {
+    @apply text-white/75;
+  }
+  .eyebrow-red {
+    @apply text-accent-contrast;
+  }
+
+  .container-page {
+    @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8;
+  }
+
+  .site-header {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: var(--z-nav);
+  }
+
+  /* See-through at the top of the page; nearly solid once scrolled, so text passing
+     behind stays readable. */
+  .site-header-surface {
+    background-color: rgb(var(--surface) / 0.86);
+    backdrop-filter: blur(20px) saturate(150%);
+    transition: background-color var(--duration-base) var(--ease-out);
+  }
+  .site-header-surface[data-scrolled='true'] {
+    background-color: rgb(var(--surface) / 0.97);
+  }
+
+  .btn {
+    @apply pressable inline-flex min-h-control items-center justify-center gap-2 rounded-md
+      border border-transparent text-prose font-semibold leading-none focus-visible:outline-none
+      focus-visible:ring-2 focus-visible:ring-offset-2;
+  }
+  .btn-primary {
+    @apply btn bg-red-600 px-6 py-3 text-white hover:bg-red-700
+      focus-visible:ring-red-600 focus-visible:ring-offset-surface;
+  }
+  /* For a next step, not the page's main action (that is .btn-primary). */
+  .btn-secondary {
+    @apply btn bg-navy-800 px-6 py-3 text-white hover:bg-navy-900
+      focus-visible:ring-accent focus-visible:ring-offset-surface;
+  }
+  .btn-ghost-dark {
+    @apply btn border border-white/30 bg-white/[0.08] px-6 py-3 text-white
+      hover:border-white/60 hover:bg-white/[0.14] focus-visible:ring-white/60;
+  }
+  .btn-outline {
+    @apply btn border border-line-strong bg-surface-raised px-6 py-3 text-accent
+      hover:border-accent hover:bg-surface-accent focus-visible:ring-accent;
+  }
+
+  /* Text stays at least 16px: smaller, and iOS zooms the page when the field
+     gets focus. */
+  .field-control {
+    background-color: rgb(var(--surface-field));
+    @apply block min-h-control w-full rounded-control border border-line-field
+      px-control py-3 text-control text-ink transition duration-fast ease-out
+      placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-offset-1
+      focus:ring-offset-surface-raised;
+  }
+
+  /* No hover effect on purpose: cards hold information and are not clickable,
+     so they shouldn't look clickable. */
+  .panel {
+    @apply rounded-md border border-line bg-surface-raised;
+  }
+  .panel-sunken {
+    @apply rounded-md border border-line bg-surface-cool;
+  }
+
+  .icon-tile {
+    @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-line
+      bg-surface-cool text-accent;
+  }
+  .icon-tile-solid {
+    @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-accent
+      text-ink-on-accent;
+  }
+  .icon-tile-dark {
+    @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-white/20
+      bg-white/[0.08] text-white;
+  }
+
+  /* The one hero heading style, so a page owns its h1 without owning its type. */
+  .hero-title {
+    @apply font-display text-4xl font-bold leading-[1.06] text-white sm:text-5xl;
+  }
+
+  /* No letter spacing here: the base layer already sets it on headings, and adding
+     `tracking-tight` would tighten them further. */
+  .section-title {
+    @apply font-display text-[1.75rem] font-bold leading-[1.14] text-ink md:text-[2.125rem];
+  }
+  .section-lead {
+    @apply text-lead text-ink-muted;
+  }
+
+  /* Same-width digits, so numbers in a row of columns line up. */
+  .stat-figure {
+    @apply font-display font-bold leading-none tracking-tight text-accent;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .figure-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A single word longer than the hero column pushes the page sideways at
+     display size unless it is allowed to break anywhere. */
+  .hero-title {
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: var(--duration-instant) !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: var(--duration-instant) !important;
+    scroll-behavior: auto !important;
+  }
+  .scroll-animate,
+  .scroll-animate-left,
+  .scroll-animate-right {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .page-enter {
+    animation: none !important;
+  }
+}

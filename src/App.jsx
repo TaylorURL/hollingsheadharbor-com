@@ -3,36 +3,21 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import ScrollToTop from './components/routing/ScrollToTop';
 import RouteFallback from './components/routing/RouteFallback';
-import { withBuildRefresh } from './lib/chunk-recovery';
+import { withBuildRefresh } from './utils/loading/ChunkRecoveryUtility';
 
-/**
- * Each route carries its own chunk, so a visitor reading the home page never
- * downloads the employment application behind /careers, which is by a wide
- * margin the largest component in the project.
- *
- * Every loader goes through withBuildRefresh: the filenames carry a content
- * hash, and a tab open across a deploy would otherwise render an error screen
- * over a chunk that has simply been renamed.
- */
-const Home = lazy(withBuildRefresh(() => import('./pages/Home')));
-const About = lazy(withBuildRefresh(() => import('./pages/About')));
-const Equipment = lazy(withBuildRefresh(() => import('./pages/Equipment')));
-const Careers = lazy(withBuildRefresh(() => import('./pages/Careers')));
-const Contact = lazy(withBuildRefresh(() => import('./pages/Contact')));
-const PrivacyPolicy = lazy(withBuildRefresh(() => import('./pages/PrivacyPolicy')));
-const Terms = lazy(withBuildRefresh(() => import('./pages/Terms')));
-const NotFound = lazy(withBuildRefresh(() => import('./pages/NotFound')));
+/* One chunk per route keeps the careers form, by far the largest piece, off the other pages.
+   withBuildRefresh reloads a tab whose chunk names a deploy has replaced. */
+const HomeView = lazy(withBuildRefresh(() => import('./views/home/HomeView')));
+const AboutView = lazy(withBuildRefresh(() => import('./views/about/AboutView')));
+const EquipmentView = lazy(withBuildRefresh(() => import('./views/equipment/EquipmentView')));
+const CareersView = lazy(withBuildRefresh(() => import('./views/careers/CareersView')));
+const ContactView = lazy(withBuildRefresh(() => import('./views/contact/ContactView')));
+const PrivacyPolicyView = lazy(withBuildRefresh(() => import('./views/legal/PrivacyPolicyView')));
+const TermsView = lazy(withBuildRefresh(() => import('./views/legal/TermsView')));
+const NotFoundView = lazy(withBuildRefresh(() => import('./views/errors/NotFoundView')));
 
-/**
- * A route's view, behind the placeholder that stands in for it.
- *
- * The boundary is keyed on the route, which is what makes the placeholder
- * appear at all. A navigation is a transition, and React holds a boundary that
- * is already on screen at its old content rather than replacing it with a
- * fallback, so one boundary shared across routes shows the page being left for
- * as long as the next chunk takes. A boundary keyed per route mounts fresh,
- * has no old content to hold, and renders its fallback.
- */
+/* Keyed per route so the fallback shows: during a navigation React keeps a shared
+   boundary on the old page until the next chunk loads. */
 function RouteView({ routeKey, withCta = false, children }) {
   return (
     <Suspense key={routeKey} fallback={<RouteFallback withCta={withCta} />}>
@@ -51,7 +36,7 @@ function App() {
             index
             element={
               <RouteView routeKey="home" withCta>
-                <Home />
+                <HomeView />
               </RouteView>
             }
           />
@@ -59,7 +44,7 @@ function App() {
             path="about"
             element={
               <RouteView routeKey="about">
-                <About />
+                <AboutView />
               </RouteView>
             }
           />
@@ -67,7 +52,7 @@ function App() {
             path="equipment"
             element={
               <RouteView routeKey="equipment">
-                <Equipment />
+                <EquipmentView />
               </RouteView>
             }
           />
@@ -75,7 +60,7 @@ function App() {
             path="careers"
             element={
               <RouteView routeKey="careers" withCta>
-                <Careers />
+                <CareersView />
               </RouteView>
             }
           />
@@ -83,7 +68,7 @@ function App() {
             path="contact"
             element={
               <RouteView routeKey="contact">
-                <Contact />
+                <ContactView />
               </RouteView>
             }
           />
@@ -91,7 +76,7 @@ function App() {
             path="privacy-policy"
             element={
               <RouteView routeKey="privacy-policy">
-                <PrivacyPolicy />
+                <PrivacyPolicyView />
               </RouteView>
             }
           />
@@ -99,7 +84,7 @@ function App() {
             path="terms"
             element={
               <RouteView routeKey="terms">
-                <Terms />
+                <TermsView />
               </RouteView>
             }
           />
@@ -107,7 +92,7 @@ function App() {
             path="*"
             element={
               <RouteView routeKey="not-found">
-                <NotFound />
+                <NotFoundView />
               </RouteView>
             }
           />

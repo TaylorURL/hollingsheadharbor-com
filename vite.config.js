@@ -1,21 +1,13 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { SITE_ROUTES } from './src/constants/seo.js';
-import { SITE_ORIGIN } from './src/constants/urls.js';
+import { SITE_ROUTES } from './src/constants/seo/SEOConstants.js';
+import { SITE_ORIGIN } from './src/constants/companies/CompanyConstants.js';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
 
-/**
- * Writes public/sitemap.xml from the route table the router and the head
- * metadata already share, rather than from the file tree. A page that exists
- * as a file but is not mounted on a route is a 404 with a <loc> entry pointing
- * at it.
- *
- * It lands in public/ rather than straight in the bundle so that the file a
- * crawler asks for is a file in the repository, readable without running a
- * build to find out what it says.
- */
+/* Writes public/sitemap.xml from SITE_ROUTES, not the file tree, so an unmounted page
+   never gets listed. It goes in public/ so the committed file is what crawlers get. */
 function sitemapPlugin() {
   return {
     name: 'hollingshead-sitemap',
@@ -33,19 +25,8 @@ function sitemapPlugin() {
   };
 }
 
-/**
- * Names the home page's chunk in the document.
- *
- * Every route is split, so the home page arrives through a dynamic import like
- * the rest. Nothing in the document says so: the browser learns the filename
- * only once the entry bundle has been fetched and parsed, and the landing route
- * spends a whole round trip behind the entry before its own request even
- * starts. A modulepreload puts the filename in the head, where the preload
- * scanner reaches it while the entry is still downloading.
- *
- * The filename carries a content hash, so it is read out of the bundle at the
- * point the document is written rather than spelled here.
- */
+/* Preloads the home chunk so the browser fetches it alongside the main bundle, not after.
+   The name has a hash, so it is read from the bundle; keep the path below matched to HomeView. */
 function preloadHomeChunk() {
   return {
     name: 'hollingshead-preload-home',
@@ -54,7 +35,7 @@ function preloadHomeChunk() {
       order: 'post',
       handler(_html, ctx) {
         const chunk = Object.values(ctx.bundle ?? {}).find(
-          (file) => file.type === 'chunk' && file.facadeModuleId?.endsWith('/pages/Home.jsx')
+          (file) => file.type === 'chunk' && file.facadeModuleId?.endsWith('/views/home/HomeView.jsx')
         );
         if (!chunk) return [];
         return [
@@ -71,8 +52,7 @@ function preloadHomeChunk() {
 
 export default defineConfig({
   plugins: [react(), sitemapPlugin(), preloadHomeChunk()],
-  // The attribution rail prints the build it is serving, and the number it
-  // prints is the one in package.json rather than a second copy of it.
+  // The footer rail shows this version, read from package.json.
   define: {
     __BUILD_VERSION__: JSON.stringify(pkg.version),
   },
@@ -81,15 +61,12 @@ export default defineConfig({
     port: 5173,
   },
   build: {
-    // Named rather than left to the toolchain's default, which is older than
-    // any browser this site is reached from and pays for that in polyfills.
+    // The default target is older than any browser that visits, and adds polyfills.
     target: 'es2022',
     rollupOptions: {
       output: {
-        // Framework code changes far less often than the pages do, so it gets
-        // its own hash and stays in the cache across releases. Matching on the
-        // directory rather than on package names catches the deep entry points
-        // (react-dom/client among them) that a name list misses.
+        // Libraries change less than pages, so they get their own cached chunk. Matching
+        // node_modules also catches deep imports like react-dom/client.
         manualChunks(id) {
           if (id.includes('node_modules')) return 'vendor';
           return undefined;

@@ -46,15 +46,11 @@
 
     <link rel="preconnect" href="https://gujgtjqqurildqurpffh.supabase.co" />
     <link rel="dns-prefetch" href="https://sunday.tail1f78d7.ts.net" />
-    <!-- Inter is served from this origin, so the face is discoverable in the
-         document rather than behind a stylesheet on another host. -->
     <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin.woff2" crossorigin />
-    <!-- Archivo sets every heading, the h1 among them, so it is on the critical
-         path for the largest paint on the page. -->
+    <!-- Archivo sets the h1, part of the largest paint. -->
     <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin.woff2" crossorigin />
-    <!-- The hero backdrop is the largest paint on every route and is referenced
-         only by a component, so without this the request waits for the bundle to
-         parse before it is even discovered. -->
+    <!-- Only a component names the hero image, so without this preload the browser
+         finds it only after the bundle runs. -->
     <link
       rel="preload"
       as="image"
@@ -77,10 +73,8 @@
           },
           true
         );
-        // Nothing the page can intercept reaches the visitor's console. Each
-        // error is reported first and swallowed second, so the report is made
-        // whether or not the suppression holds. What survives is written by the
-        // browser's own network layer, which no page script can reach.
+        // Errors are reported first, then hidden from the visitor's console.
+        // `?console=on` shows them again.
         var loud = false;
         var held = [];
         try {
@@ -90,19 +84,8 @@
             localStorage.removeItem('reporter-console');
           loud = localStorage.getItem('reporter-console') === '1';
         } catch (ignored) {}
-        // An extension injects its scripts into the page, so a rejection thrown
-        // inside one arrives at this handler with nothing of the site in its
-        // stack. A stack naming only browser scripts describes the visitor's
-        // browser; one carrying a single site frame is the site's.
-        //
-        // DuckDuckGo's iOS browser injects its privacy runtime the same way,
-        // under a user-script: scheme rather than an extension one, and it logs
-        // its own setup failures through console.error, which arrives here with
-        // the frame written into the message and nothing in the stack argument.
-        // So both are read, and a frame is recognised whether its scheme is
-        // followed by // or by the line number on its own. Anything else in
-        // front of a line number - a site URL, an Error: prefix - leaves the
-        // report where it was.
+        // True when every frame is an extension or user-script: (DuckDuckGo iOS) frame,
+        // so the error is the browser's, not the site's. Callers check message and stack.
         function browserOnly(text) {
           var frames = String(text || '').match(/(?:^|[\s@(])[a-z][a-z0-9+.-]*:(?:\/\/|\d)/gi);
           if (!frames) return false;
@@ -117,10 +100,8 @@
           }
           return true;
         }
-        // A request the page makes writes its own failure to the console when it
-        // fails, and a collector that cannot be reached would then be the loudest
-        // thing on the page. The same request issued inside a worker writes
-        // nothing, so reports travel that way while the page is alive.
+        // Reports go through a worker: a failed request from the page itself would
+        // print an error in the console, and one from a worker prints nothing.
         var worker = null;
         var workerFailed = false;
         function transport() {
@@ -137,8 +118,7 @@
           return worker;
         }
         function send(body) {
-          // On the way out the worker dies with the page, and the console goes
-          // with it, so the beacon's survival is worth more than its silence.
+          // When the page is closing the worker dies with it, so use a beacon instead.
           if (!leaving) {
             var channel = transport();
             if (channel) {
@@ -152,8 +132,7 @@
             fetch(endpoint, { method: 'POST', body: body, keepalive: true }).catch(function () {});
           }
         }
-        // Everything swallowed stays readable on the page itself, so a live
-        // console with the flag off still answers what happened.
+        // Hidden errors stay readable in window.__reporter.held.
         function hold(kind, message, stack) {
           if (held.length < 50)
             held.push({ kind: kind, message: String(message), stack: String(stack || '') });
@@ -200,15 +179,8 @@
           }
           return parts.join(' ');
         }
-        // A subresource that never arrives raises the same error event whether the
-        // server does not have it or the browser cancelled the request, and a
-        // cancelled one is not a fault: leaving the page, losing signal, or a
-        // release rotating the hashed file out from under a document already in
-        // flight all abandon every outstanding link and image at once. Asking for
-        // the file a second time separates the two, since a file the server does
-        // not have answers the same way twice and a cancelled one answers normally.
-        // A cross-origin answer carries no status, so there the only evidence
-        // available is whether the request completes.
+        // A missing file and a cancelled request raise the same error, so fetch the file
+        // again: only a truly missing one fails twice. Cross-origin answers carry no status.
         function reportIfStillMissing(message, url) {
           if (!nativeFetch || !url) {
             report('resource', message);
@@ -220,30 +192,14 @@
               if (!opaque && !response.ok) report('resource', message);
             },
             function () {
-              // The second request came back with no answer at all, which is not
-              // the same as an answer saying the file is gone. A file this origin
-              // does not have answers 404 twice over and is reported on the line
-              // above; a same-origin request that never completes says only that
-              // the browser stopped asking. Leaving the page does that, and so
-              // does a renderer that ends its pass with every subresource still
-              // in flight - a crawler working through a budget abandons the lot
-              // at once without ever unloading the document, so `leaving` is
-              // false and there is nothing else here to tell the two apart by.
-              // Cross-origin is the exception: an opaque answer carries no
-              // status, so whether the request completes is the only evidence
-              // available.
+              // No answer at all: same-origin, that only means the browser stopped
+              // asking (a crawler does this too). Cross-origin, it is the only evidence.
               if (opaque && !leaving) report('resource', message);
             }
           );
         }
-        // A hashed chunk that a release rotated away is a failure the page is
-        // about to fix itself: src/lib/chunk-recovery.js reloads the document
-        // and announces the reload on its way out. The announcement arrives
-        // after the browser has already failed the request, so asset failures
-        // wait rather than reporting at once. The event drops whatever is held;
-        // anything still held when the wait elapses was a real failure and goes
-        // on to the second request that separates a missing file from a
-        // cancelled one.
+        // Asset failures wait HOLD_MS: src/utils/loading/ChunkRecoveryUtility.js may announce a
+        // reload for a chunk a deploy replaced, and that event drops what is held.
         var HOLD_MS = 1500;
         var heldAssets = [];
         function flushHeldAssets() {
@@ -255,15 +211,8 @@
         window.addEventListener('hollingshead:build-refresh', function () {
           heldAssets.length = 0;
         });
-        // Leaving the page is itself one of the things that abandons every
-        // request still open, so an error event arriving as the document goes
-        // away is the weakest evidence there is, and the second request that
-        // would settle it cannot come back before the page is gone. Sending it
-        // anyway turns an ordinary visit closed mid-load into a burst of
-        // failures naming files that are on the server and load for everyone
-        // who stays. A file the server really does not have keeps failing, so
-        // the next visit that outlasts the wait reports it with the evidence
-        // this moment cannot supply, and what is held here is dropped.
+        // Leaving the page cancels open requests, so held failures are dropped, not
+        // reported; a file that is really missing fails again on the next visit.
         window.addEventListener('pagehide', function () {
           heldAssets.length = 0;
         });
@@ -294,12 +243,8 @@
           },
           true
         );
-        // A browser extension injects its own scripts into the page and its
-        // failures land in this handler with no stack: the extension's file
-        // URL is not exposed to the document. The message that follows is
-        // recognisable - the WebExtension API names it uses do not appear
-        // anywhere in this site's own code, so a rejection whose message
-        // starts with one of them belongs to the extension that raised it.
+        // Extension failures arrive with no stack, but their messages use WebExtension
+        // wording this site never uses, so those are skipped.
         var extensionMessage =
           /^(?:Invalid call to runtime\.|Extension context invalidated|The message port closed|Could not establish connection|Attempting to use a disconnected port|A listener indicated an asynchronous response|Receiving end does not exist)/;
         window.addEventListener('unhandledrejection', function (event) {
@@ -312,9 +257,8 @@
             if (!loud) event.preventDefault();
           }
         });
-        // A library writing to these is addressing whoever maintains the site
-        // rather than whoever is reading the page, so the message travels to the
-        // Pi instead of to the visitor's console.
+        // Library warnings are meant for the site's maintainer, so they go to the
+        // report endpoint instead of the visitor's console.
         ['error', 'warn', 'trace'].forEach(function (level) {
           var original = console[level];
           console[level] = function () {
@@ -354,22 +298,9 @@
         }
       })();
     </script>
-    <!-- Traffic analytics. The site key is public by design: it says which
-         site a hit belongs to, and the collector accepts it only from this
-         site's own origins.
-
-         The tag is appended after the load event rather than declared in the
-         document. Third-party code is the one script here whose cost nobody in
-         this repository controls, and a long task inside it lands on the same
-         main thread the page answers taps with; after load it runs in time the
-         reader is no longer waiting on. The idle callback pushes it further
-         still where the browser offers one.
-
-         crossorigin is what keeps a failure inside this script reportable. Without it
-         the browser withholds the message, file, and stack of any exception raised by
-         a script from another origin, and the reporter above receives only
-         "Script error." Supabase serves this file with Access-Control-Allow-Origin,
-         which is what the attribute requires. -->
+    <!-- Analytics, loaded after page load so it never slows taps. The site key is public:
+         the collector accepts it only from this site. crossOrigin keeps its errors readable
+         by the reporter above, not just "Script error." -->
     <script>
       (function () {
         function loadAnalytics() {
@@ -396,10 +327,8 @@
     </script>
   </head>
   <body>
-    <!-- The router replaces everything inside #root the moment the bundle runs.
-         Until then this is the whole document a reader that does not execute
-         JavaScript receives, so it carries the heading, the navigation, and the
-         name, address, and phone rather than an empty div. -->
+    <!-- Replaced when the bundle runs. Readers without JavaScript get only this, so it
+         keeps the heading, navigation, name, address and phone. -->
     <div id="root">
       <div class="mx-auto flex min-h-dvh max-w-page flex-col justify-between gap-12 px-6 py-10">
         <header>
@@ -409,9 +338,7 @@
           >
             Hollingshead Harbor
           </a>
-          <!-- The two pages with sections worth reaching directly open the same
-               panel here that the bar opens once the bundle runs, built from
-               details and summary so it works with no script at all. -->
+          <!-- details/summary so the section menus work without JavaScript. -->
           <nav
             aria-label="Primary"
             class="mt-4 flex flex-wrap items-start gap-x-6 gap-y-2 text-sm font-semibold text-ink-muted"
