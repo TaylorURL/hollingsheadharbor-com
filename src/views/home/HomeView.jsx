@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom';
-import HeroSection from '../components/page-bands/HeroSection';
-import SectionBadge from '../components/page-bands/SectionBadge';
-import Icon from '../components/icons/Icon';
-import ArtPlate from '../components/art/ArtPlate';
-import useScrollAnimation from '../hooks/scroll/useScrollAnimation';
-import SEO from '../components/seo/SEO';
-import { HOME_DESCRIPTION, HOME_TITLE, SHARE_IMAGE } from '../constants/seo/SEOConstants';
-import { SERVICE_AREAS, SITE_ORIGIN } from '../constants/company/CompanyConstants';
-import HARBORS from '../constants/harbors/HarborConstants.json';
+import HeroSection from '../../components/page-bands/HeroSection';
+import SectionBadge from '../../components/page-bands/SectionBadge';
+import Icon from '../../components/icons/Icon';
+import ArtPlate from '../../components/art/ArtPlate';
+import useScrollAnimation from '../../hooks/scroll/useScrollAnimation';
+import SEO from '../../components/seo/SEO';
+import { HOME_DESCRIPTION, HOME_TITLE, SHARE_IMAGE } from '../../constants/seo/SEOConstants';
+import { SERVICE_AREAS, SITE_ORIGIN } from '../../constants/company/CompanyConstants';
+import HARBORS from '../../constants/harbors/HarborConstants.json';
 
 const HERO = {
   title: 'Marine transportation, built on hard work',
@@ -324,7 +324,7 @@ function GetStartedSection() {
   );
 }
 
-function Home() {
+function HomeView() {
   useScrollAnimation();
 
   return (
@@ -354,4 +354,4 @@ function Home() {
   );
 }
 
-export default Home;
+export default HomeView;

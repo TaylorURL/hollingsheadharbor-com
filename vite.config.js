@@ -54,7 +54,7 @@ function preloadHomeChunk() {
       order: 'post',
       handler(_html, ctx) {
         const chunk = Object.values(ctx.bundle ?? {}).find(
-          (file) => file.type === 'chunk' && file.facadeModuleId?.endsWith('/pages/Home.jsx')
+          (file) => file.type === 'chunk' && file.facadeModuleId?.endsWith('/views/home/HomeView.jsx')
         );
         if (!chunk) return [];
         return [

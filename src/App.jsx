@@ -14,7 +14,7 @@ import { withBuildRefresh } from './utils/loading/ChunkRecoveryUtility';
  * hash, and a tab open across a deploy would otherwise render an error screen
  * over a chunk that has simply been renamed.
  */
-const Home = lazy(withBuildRefresh(() => import('./pages/Home')));
+const HomeView = lazy(withBuildRefresh(() => import('./views/home/HomeView')));
 const About = lazy(withBuildRefresh(() => import('./pages/About')));
 const Equipment = lazy(withBuildRefresh(() => import('./pages/Equipment')));
 const Careers = lazy(withBuildRefresh(() => import('./pages/Careers')));
@@ -51,7 +51,7 @@ function App() {
             index
             element={
               <RouteView routeKey="home" withCta>
-                <Home />
+                <HomeView />
               </RouteView>
             }
           />
