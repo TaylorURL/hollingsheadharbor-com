@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import HeroSection from '../components/ui/HeroSection';
 import SectionBadge from '../components/ui/SectionBadge';
 import Icon from '../components/icons/Icon';
-import ArtPlate from '../components/ui/ArtPlate';
+import ArtPlate from '../components/art/ArtPlate';
 import useScrollAnimation from '../hooks/scroll/useScrollAnimation';
 import Seo from '../components/ui/Seo';
 import { HOME_DESCRIPTION, HOME_TITLE, SHARE_IMAGE } from '../constants/seo/SEOConstants';

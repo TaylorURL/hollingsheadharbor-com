@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import Icon from '../icons/Icon';
-import ArtPlate from '../ui/ArtPlate';
+import ArtPlate from '../art/ArtPlate';
 import useScrolledPast from '../../hooks/scroll/useScrolledPast';
 import { SITE_NAV } from '../../constants/navigation/NavigationConstants';
 import {
