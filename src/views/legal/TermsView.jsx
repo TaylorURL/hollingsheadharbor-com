@@ -1,18 +1,18 @@
 import { Link } from 'react-router-dom';
-import HeroSection from '../components/page-bands/HeroSection';
-import SectionBadge from '../components/page-bands/SectionBadge';
-import Icon from '../components/icons/Icon';
-import Breadcrumbs from '../components/navigation/Breadcrumbs';
-import SEO from '../components/seo/SEO';
-import { SHARE_IMAGE } from '../constants/seo/SEOConstants';
+import HeroSection from '../../components/page-bands/HeroSection';
+import SectionBadge from '../../components/page-bands/SectionBadge';
+import Icon from '../../components/icons/Icon';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs';
+import SEO from '../../components/seo/SEO';
+import { SHARE_IMAGE } from '../../constants/seo/SEOConstants';
 import {
   BUSINESS_LEGAL_NAME,
   CONTACT_EMAIL,
   PHONE_DISPLAY,
   PHONE_NUMBER,
   SITE_ORIGIN,
-} from '../constants/company/CompanyConstants';
-import useScrollAnimation from '../hooks/scroll/useScrollAnimation';
+} from '../../constants/company/CompanyConstants';
+import useScrollAnimation from '../../hooks/scroll/useScrollAnimation';
 
 // The date the wording on this page last moved. A legal page with no date
 // leaves a reader unable to tell which version they agreed to.
@@ -122,7 +122,7 @@ function TermsSection({ section }) {
   );
 }
 
-function Terms() {
+function TermsView() {
   useScrollAnimation();
 
   return (
@@ -190,4 +190,4 @@ function Terms() {
   );
 }
 
-export default Terms;
+export default TermsView;

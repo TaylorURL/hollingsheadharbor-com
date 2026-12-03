@@ -20,7 +20,7 @@ const EquipmentView = lazy(withBuildRefresh(() => import('./views/equipment/Equi
 const CareersView = lazy(withBuildRefresh(() => import('./views/careers/CareersView')));
 const ContactView = lazy(withBuildRefresh(() => import('./views/contact/ContactView')));
 const PrivacyPolicyView = lazy(withBuildRefresh(() => import('./views/legal/PrivacyPolicyView')));
-const Terms = lazy(withBuildRefresh(() => import('./pages/Terms')));
+const TermsView = lazy(withBuildRefresh(() => import('./views/legal/TermsView')));
 const NotFoundView = lazy(withBuildRefresh(() => import('./views/errors/NotFoundView')));
 
 /**
@@ -99,7 +99,7 @@ function App() {
             path="terms"
             element={
               <RouteView routeKey="terms">
-                <Terms />
+                <TermsView />
               </RouteView>
             }
           />
