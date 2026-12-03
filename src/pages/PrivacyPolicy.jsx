@@ -1,4 +1,4 @@
-import HeroSection from '../components/ui/HeroSection';
+import HeroSection from '../components/page-bands/HeroSection';
 import SectionBadge from '../components/ui/SectionBadge';
 import Icon from '../components/icons/Icon';
 import Breadcrumbs from '../components/navigation/Breadcrumbs';

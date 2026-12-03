@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import HeroSection from '../components/ui/HeroSection';
+import HeroSection from '../components/page-bands/HeroSection';
 import SectionBadge from '../components/ui/SectionBadge';
 import Icon from '../components/icons/Icon';
 import ArtPlate from '../components/art/ArtPlate';
