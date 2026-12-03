@@ -1,15 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon from '../icons/Icon';
-import {
-  CheckboxField,
-  ChoiceField,
-  FieldGrid,
-  FileField,
-  FormSection,
-  SelectField,
-  TextAreaField,
-  TextField,
-} from './FormControls';
+import { CheckboxField } from './CheckboxField';
+import { ChoiceField } from './ChoiceField';
+import { FieldGrid } from './FieldGrid';
+import { FileField } from './FileField';
+import { FormSection } from './FormSection';
+import { SelectField } from './SelectField';
+import { TextAreaField } from './TextAreaField';
+import { TextField } from './TextField';
 import {
   APPLICATION_ENDPOINT,
   CERTIFICATION_TEXT,
