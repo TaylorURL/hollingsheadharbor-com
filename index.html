@@ -298,9 +298,8 @@
         }
       })();
     </script>
-    <!-- Analytics, loaded after page load so it never slows taps. The site key is public:
-         the collector accepts it only from this site. crossOrigin keeps its errors readable
-         by the reporter above, not just "Script error." -->
+    <!-- Loaded after page load so it never slows taps. The site key is public: only this site
+         is accepted. crossOrigin lets the reporter above read its errors. -->
     <script>
       (function () {
         function loadAnalytics() {
