@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Icon from '../ui/Icon';
-import { SITE_NAV } from '../../constants/navigation';
+import { SITE_NAV } from '../../constants/navigation/NavigationConstants';
 import {
   BUSINESS_LEGAL_NAME,
   BUSINESS_NAME,

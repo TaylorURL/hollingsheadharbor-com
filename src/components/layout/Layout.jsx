@@ -4,7 +4,7 @@ import Footer from './Footer';
 import BackToTop from './BackToTop';
 import SplitRail from '@taylorurl/split-rail';
 import MobileRail from './MobileRail';
-import { MAIN_CONTENT_ID } from '../../constants/navigation';
+import { MAIN_CONTENT_ID } from '../../constants/navigation/NavigationConstants';
 
 function Layout() {
   return (

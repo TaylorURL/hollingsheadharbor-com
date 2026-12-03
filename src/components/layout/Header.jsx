@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import Icon from '../ui/Icon';
 import ArtPlate from '../ui/ArtPlate';
 import useScrolledPast from '../../hooks/useScrolledPast';
-import { SITE_NAV } from '../../constants/navigation';
+import { SITE_NAV } from '../../constants/navigation/NavigationConstants';
 import {
   HQ_CITY,
   MAIN_WEBSITE_URL,
