@@ -9,7 +9,7 @@ import {
   SelectField,
   TextAreaField,
   TextField,
-} from '../application/FormControls';
+} from './FormControls';
 import {
   APPLICATION_ENDPOINT,
   CERTIFICATION_TEXT,
