@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import HeroSection from '../components/page-bands/HeroSection';
-import SectionBadge from '../components/ui/SectionBadge';
+import SectionBadge from '../components/page-bands/SectionBadge';
 import Icon from '../components/icons/Icon';
 import Breadcrumbs from '../components/navigation/Breadcrumbs';
 import Seo from '../components/ui/Seo';

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import HeroSection from '../components/page-bands/HeroSection';
-import SectionBadge from '../components/ui/SectionBadge';
+import SectionBadge from '../components/page-bands/SectionBadge';
 import Icon from '../components/icons/Icon';
 import ApplicationForm from '../components/application/ApplicationForm';
 import positions from '../constants/careers/PositionConstants.json';
