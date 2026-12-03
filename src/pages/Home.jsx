@@ -7,7 +7,7 @@ import useScrollAnimation from '../hooks/useScrollAnimation';
 import Seo from '../components/ui/Seo';
 import { HOME_DESCRIPTION, HOME_TITLE, SHARE_IMAGE } from '../constants/seo/SEOConstants';
 import { SERVICE_AREAS, SITE_ORIGIN } from '../constants/company/CompanyConstants';
-import HARBORS from '../data/harbors.json';
+import HARBORS from '../constants/harbors/HarborConstants.json';
 
 const HERO = {
   title: 'Marine transportation, built on hard work',

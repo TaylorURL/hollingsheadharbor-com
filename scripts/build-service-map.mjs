@@ -1,7 +1,7 @@
 /**
  * Draws src/data/service-map.json: the land and the six service states as
  * SVG paths on the 320x200 plate every ArtPlate is set on, and the harbors
- * from src/data/harbors.json projected onto the same plate.
+ * from src/constants/harbors/HarborConstants.json projected onto the same plate.
  *
  * The outlines come from us-atlas, which is the Census Bureau's cartographic
  * boundary file, so they are public domain and nothing here is traced from a
@@ -14,7 +14,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const ATLAS = 'https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json';
-const HARBORS_FILE = new URL('../src/data/harbors.json', import.meta.url);
+const HARBORS_FILE = new URL('../src/constants/harbors/HarborConstants.json', import.meta.url);
 const OUT = new URL('../src/data/service-map.json', import.meta.url);
 
 const W = 320;
