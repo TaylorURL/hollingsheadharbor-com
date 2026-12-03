@@ -12,7 +12,7 @@ Jobs, equipment and harbors are JSON in `src/data/`. Adding a job or a boat isn'
 
 ## The application
 
-Every section and field is described once in `src/constants/application.js`. The form renders from it, the client validator checks against it, and the email walks it in the same order.
+Every section and field is described once in `src/constants/applications/ApplicationConstants.js`. The form renders from it, the client validator checks against it, and the email walks it in the same order.
 
 `api/apply.js` turns the answers into a readable email and sends it, resume attached, through Resend. Nothing is stored. Applications carry an SSN and date of birth, so the function never logs the payload, and errors shown to the applicant stay vague when the fault is ours. Resumes are capped at 3 MB, checked on the server against the base64 length. A hidden honeypot field catches bots.
 

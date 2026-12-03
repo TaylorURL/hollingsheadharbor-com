@@ -22,7 +22,7 @@ import {
   RESUME_ACCEPT,
   US_STATES,
   emptyEmployer,
-} from '../../constants/application';
+} from '../../constants/applications/ApplicationConstants';
 
 /**
  * Every label the applicant reads, in the order the form asks for it. The

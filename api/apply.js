@@ -3,7 +3,7 @@ import {
   EMPLOYER_FIELDS,
   MAX_RESUME_BYTES,
   SUMMARY_SECTIONS,
-} from '../src/constants/application.js';
+} from '../src/constants/applications/ApplicationConstants.js';
 
 /**
  * Receives an employment application from the careers page, renders it as a
