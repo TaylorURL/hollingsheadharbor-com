@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import ScrollToTop from './components/routing/ScrollToTop';
 import RouteFallback from './components/routing/RouteFallback';
-import { withBuildRefresh } from './lib/chunk-recovery';
+import { withBuildRefresh } from './utils/loading/ChunkRecoveryUtility';
 
 /**
  * Each route carries its own chunk, so a visitor reading the home page never

@@ -237,7 +237,7 @@
           );
         }
         // A hashed chunk that a release rotated away is a failure the page is
-        // about to fix itself: src/lib/chunk-recovery.js reloads the document
+        // about to fix itself: src/utils/loading/ChunkRecoveryUtility.js reloads the document
         // and announces the reload on its way out. The announcement arrives
         // after the browser has already failed the request, so asset failures
         // wait rather than reporting at once. The event drops whatever is held;
