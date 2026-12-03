@@ -71,7 +71,7 @@ function employerRows(employers) {
 /**
  * The email's own token block. A mail client strips custom properties and
  * external stylesheets before it renders anything, so the values the site keeps
- * in src/index.css have to be written out here — but they are written out
+ * in src/styles/index.css have to be written out here — but they are written out
  * once, under the same names, rather than restated at every element.
  *
  * The names track the site's semantic tokens: INK is --ink, INK_MUTED is

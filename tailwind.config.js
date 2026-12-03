@@ -1,6 +1,6 @@
 /**
  * The palette is not defined here. Every value comes from the token block in
- * src/index.css, which is the one place a colour, radius, shadow, or layer is
+ * src/styles/index.css, which is the one place a colour, radius, shadow, or layer is
  * written down — so the dark and gray themes redefine one file and this config
  * follows. Tokens hold space-separated RGB channels, which is what lets an
  * opacity modifier such as `bg-surface/60` apply to a variable.
