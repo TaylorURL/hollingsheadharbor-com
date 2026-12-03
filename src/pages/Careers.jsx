@@ -7,7 +7,7 @@ import ApplicationForm from '../components/application/ApplicationForm';
 import positions from '../data/positions.json';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import Seo from '../components/ui/Seo';
-import { SHARE_IMAGE } from '../constants/seo';
+import { SHARE_IMAGE } from '../constants/seo/SEOConstants';
 import { SITE_ORIGIN } from '../constants/urls';
 import useScrollAnimation from '../hooks/useScrollAnimation';
 

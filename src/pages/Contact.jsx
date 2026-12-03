@@ -12,7 +12,7 @@ import {
 } from '../constants/urls';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import Seo from '../components/ui/Seo';
-import { SHARE_IMAGE } from '../constants/seo';
+import { SHARE_IMAGE } from '../constants/seo/SEOConstants';
 import useScrollAnimation from '../hooks/useScrollAnimation';
 
 const HERO = {

@@ -5,7 +5,7 @@ import Icon from '../components/ui/Icon';
 import ArtPlate from '../components/ui/ArtPlate';
 import useScrollAnimation from '../hooks/useScrollAnimation';
 import Seo from '../components/ui/Seo';
-import { HOME_DESCRIPTION, HOME_TITLE, SHARE_IMAGE } from '../constants/seo';
+import { HOME_DESCRIPTION, HOME_TITLE, SHARE_IMAGE } from '../constants/seo/SEOConstants';
 import { SERVICE_AREAS, SITE_ORIGIN } from '../constants/urls';
 import HARBORS from '../data/harbors.json';
 

@@ -4,7 +4,7 @@ import SectionBadge from '../components/ui/SectionBadge';
 import Icon from '../components/ui/Icon';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import Seo from '../components/ui/Seo';
-import { SHARE_IMAGE } from '../constants/seo';
+import { SHARE_IMAGE } from '../constants/seo/SEOConstants';
 import {
   BUSINESS_LEGAL_NAME,
   CONTACT_EMAIL,
