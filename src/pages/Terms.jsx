@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import HeroSection from '../components/ui/HeroSection';
 import SectionBadge from '../components/ui/SectionBadge';
 import Icon from '../components/icons/Icon';
-import Breadcrumbs from '../components/ui/Breadcrumbs';
+import Breadcrumbs from '../components/navigation/Breadcrumbs';
 import Seo from '../components/ui/Seo';
 import { SHARE_IMAGE } from '../constants/seo/SEOConstants';
 import {

@@ -5,7 +5,7 @@ import SectionBadge from '../components/ui/SectionBadge';
 import Icon from '../components/icons/Icon';
 import ApplicationForm from '../components/application/ApplicationForm';
 import positions from '../constants/careers/PositionConstants.json';
-import Breadcrumbs from '../components/ui/Breadcrumbs';
+import Breadcrumbs from '../components/navigation/Breadcrumbs';
 import Seo from '../components/ui/Seo';
 import { SHARE_IMAGE } from '../constants/seo/SEOConstants';
 import { SITE_ORIGIN } from '../constants/company/CompanyConstants';

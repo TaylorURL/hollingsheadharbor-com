@@ -10,7 +10,7 @@ import {
   SERVICE_AREAS,
   SITE_ORIGIN,
 } from '../constants/company/CompanyConstants';
-import Breadcrumbs from '../components/ui/Breadcrumbs';
+import Breadcrumbs from '../components/navigation/Breadcrumbs';
 import Seo from '../components/ui/Seo';
 import { SHARE_IMAGE } from '../constants/seo/SEOConstants';
 import useScrollAnimation from '../hooks/scroll/useScrollAnimation';
