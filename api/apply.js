@@ -5,14 +5,8 @@ import {
   SUMMARY_SECTIONS,
 } from '../src/constants/applications/ApplicationConstants.js';
 
-/**
- * Receives an employment application from the careers page, renders it as a
- * readable email, and sends it to the hiring inbox.
- *
- * Applications carry a Social Security number and a date of birth, so nothing
- * in here writes the payload to a log — the only place applicant data goes is
- * the outbound email.
- */
+/* Emails each application to the hiring inbox and stores nothing. Never log the payload:
+   it holds a Social Security number and a date of birth. */
 
 const REQUIRED_FIELDS = [
   'position',
@@ -34,19 +28,14 @@ function escapeHtml(value) {
     .replace(/"/g, '&quot;');
 }
 
-/**
- * Normalizes one submitted answer for display, returning null when the
- * applicant left it blank. Callers use that null both to drop empty rows from
- * the email and to decide whether a required field was answered, so a false
- * boolean has to come back as the string "No" rather than as absent.
- */
+/* Returns the answer as display text, or null when blank. null also means "not answered",
+   so false must come back as "No". */
 function present(value) {
   if (value === true) return 'Yes';
   if (value === false) return 'No';
   return typeof value === 'string' && value.trim() ? value.trim() : null;
 }
 
-/** Turns the shared section schema into rows, dropping anything left blank. */
 function summaryRows(application) {
   return SUMMARY_SECTIONS.map((section) => ({
     title: section.title,
@@ -68,23 +57,8 @@ function employerRows(employers) {
     .filter((section) => section.rows.length > 0);
 }
 
-/**
- * The email's own token block. A mail client strips custom properties and
- * external stylesheets before it renders anything, so the values the site keeps
- * in src/styles/index.css have to be written out here — but they are written out
- * once, under the same names, rather than restated at every element.
- *
- * The names track the site's semantic tokens: INK is --ink, INK_MUTED is
- * --ink-muted, ACCENT is --accent-contrast, HAIRLINE is --line resolved against
- * white, and PAPER is --surface-cool. One accent, one family: everything else
- * is ink at a different weight.
- *
- * The type follows the site's steps rather than approximating them, because
- * this page and the application form are read by the same person on the same
- * day: the label over each table is the micro step, and the applicant's name
- * tracks at the same -0.024em an h1 does. Nothing here is rounded, because
- * nothing here is a control — it is a printed record of a form.
- */
+/* Mail clients drop CSS variables and stylesheets, so these copy the src/styles/index.css
+   colours --ink, --ink-muted, --accent-contrast, --line and --surface-cool; keep them matched. */
 const MAIL = {
   INK: '#0f172a',
   INK_MUTED: '#6b7280',
@@ -150,7 +124,7 @@ export default async function handler(request, response) {
   const from = process.env.CAREERS_FROM;
 
   if (!apiKey || !to || !from) {
-    // Deliberately vague to the applicant; the cause is ours, not theirs.
+    // Vague on purpose: the fault is in the server setup, not the applicant's answers.
     return response.status(500).json({ error: 'Applications are temporarily unavailable.' });
   }
 
