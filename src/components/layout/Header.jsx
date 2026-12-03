@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import Icon from '../ui/Icon';
 import ArtPlate from '../ui/ArtPlate';
-import useScrolledPast from '../../hooks/useScrolledPast';
+import useScrolledPast from '../../hooks/scroll/useScrolledPast';
 import { SITE_NAV } from '../../constants/navigation/NavigationConstants';
 import {
   HQ_CITY,
