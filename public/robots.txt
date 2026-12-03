@@ -1,9 +1,5 @@
-# Every crawler this site has a view on is named below with an explicit line.
-# Silence is not neutrality: it hands the decision to each company's default.
-# A local business is found through answers as much as through results, so the
-# assistants that read pages to answer questions are allowed, and so is the
-# archive they are trained from. Only the application endpoint is closed, and
-# only because it answers POST requests and has nothing to read.
+# AI assistants and the archive they train from may read every page.
+# Only /api/ is closed: it answers POST requests and has nothing to read.
 
 User-agent: *
 Allow: /
