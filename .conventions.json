@@ -1,0 +1,10 @@
+{
+  "src": ["src", "api"],
+  "entry": ["src/main.jsx", "src/App.jsx"],
+  "acronyms": ["SEO", "URL", "CTA", "SSN"],
+  "names": ["Trenton", "Trent", "Taylor"],
+  "keep": ["api"],
+  "keepWhy": {
+    "api": "Vercel only builds serverless functions from the api/ folder at the repo top and serves each file at the URL its path spells: the careers form in src posts to /api/apply, and /api/version is a public URL. Renaming either file changes its public URL."
+  }
+}
