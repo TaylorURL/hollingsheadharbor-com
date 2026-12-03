@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import HeroSection from '../components/page-bands/HeroSection';
-import SectionBadge from '../components/page-bands/SectionBadge';
-import Icon from '../components/icons/Icon';
-import ApplicationForm from '../components/applications/ApplicationForm';
-import positions from '../constants/careers/PositionConstants.json';
-import Breadcrumbs from '../components/navigation/Breadcrumbs';
-import SEO from '../components/seo/SEO';
-import { SHARE_IMAGE } from '../constants/seo/SEOConstants';
-import { SITE_ORIGIN } from '../constants/company/CompanyConstants';
-import useScrollAnimation from '../hooks/scroll/useScrollAnimation';
+import HeroSection from '../../components/page-bands/HeroSection';
+import SectionBadge from '../../components/page-bands/SectionBadge';
+import Icon from '../../components/icons/Icon';
+import ApplicationForm from '../../components/applications/ApplicationForm';
+import positions from '../../constants/careers/PositionConstants.json';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs';
+import SEO from '../../components/seo/SEO';
+import { SHARE_IMAGE } from '../../constants/seo/SEOConstants';
+import { SITE_ORIGIN } from '../../constants/company/CompanyConstants';
+import useScrollAnimation from '../../hooks/scroll/useScrollAnimation';
 
 const HERO = {
   title: 'Careers',
@@ -143,7 +143,7 @@ function ApplicationSection({ selectedPosition, formKey }) {
   );
 }
 
-function Careers() {
+function CareersView() {
   useScrollAnimation();
   const [selectedPosition, setSelectedPosition] = useState('');
 
@@ -183,4 +183,4 @@ function Careers() {
   );
 }
 
-export default Careers;
+export default CareersView;
