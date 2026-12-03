@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
-import SectionBadge from '../components/page-bands/SectionBadge';
-import Icon from '../components/icons/Icon';
-import SEO from '../components/seo/SEO';
-import { SHARE_IMAGE } from '../constants/seo/SEOConstants';
-import { SITE_ORIGIN } from '../constants/company/CompanyConstants';
+import SectionBadge from '../../components/page-bands/SectionBadge';
+import Icon from '../../components/icons/Icon';
+import SEO from '../../components/seo/SEO';
+import { SHARE_IMAGE } from '../../constants/seo/SEOConstants';
+import { SITE_ORIGIN } from '../../constants/company/CompanyConstants';
 
-function NotFound() {
+function NotFoundView() {
   return (
     <section className="page-enter relative flex min-h-dvh items-center overflow-hidden bg-hull-deep pt-[var(--header-offset-wide)]">
       <SEO
@@ -44,4 +44,4 @@ function NotFound() {
   );
 }
 
-export default NotFound;
+export default NotFoundView;

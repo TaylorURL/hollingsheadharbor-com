@@ -21,7 +21,7 @@ const CareersView = lazy(withBuildRefresh(() => import('./views/careers/CareersV
 const ContactView = lazy(withBuildRefresh(() => import('./views/contact/ContactView')));
 const PrivacyPolicy = lazy(withBuildRefresh(() => import('./pages/PrivacyPolicy')));
 const Terms = lazy(withBuildRefresh(() => import('./pages/Terms')));
-const NotFound = lazy(withBuildRefresh(() => import('./pages/NotFound')));
+const NotFoundView = lazy(withBuildRefresh(() => import('./views/errors/NotFoundView')));
 
 /**
  * A route's view, behind the placeholder that stands in for it.
@@ -107,7 +107,7 @@ function App() {
             path="*"
             element={
               <RouteView routeKey="not-found">
-                <NotFound />
+                <NotFoundView />
               </RouteView>
             }
           />
