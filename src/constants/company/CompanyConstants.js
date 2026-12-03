@@ -25,10 +25,8 @@ export const SOCIAL_LINKS = [
   { href: FACEBOOK_URL, label: 'Facebook', icon: 'facebook' },
 ];
 
-// Addresses only — both offices are reached on the single number above. The
-// parts are split out because the LocalBusiness markup needs them separately
-// and the footer needs them as printed lines; both read from this one list, so
-// the two can never disagree.
+// Both offices use the number above. The LocalBusiness markup reads the split
+// address parts; the footer prints addressLines.
 export const OFFICES = [
   {
     id: 'murfreesboro',

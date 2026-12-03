@@ -2,12 +2,8 @@ import { Link } from 'react-router-dom';
 import Icon from '../icons/Icon';
 import { PHONE_DISPLAY, PHONE_NUMBER } from '../../constants/company/CompanyConstants';
 
-/**
- * The two things a visitor on a phone came for, pinned where a thumb already
- * is. The rail is fixed rather than in flow, so the spacer beside it is what
- * keeps the last line of the page out from under it, and both read the same
- * token — moving the height moves them together.
- */
+/* The rail is fixed, so the spacer keeps the end of the page out from under it.
+   Both use --rail-offset; change the height there. */
 function MobileRail() {
   return (
     <>

@@ -1,14 +1,5 @@
-// Both the header and the footer render from this list, so order changes here
-// propagate to both.
-//
-// `sections` are the headings inside a page that are worth reaching directly.
-// The header opens them in a panel under the bar; a page with none is a plain
-// link. The ids are the ones the page puts on its sections, so a section
-// renamed here without being renamed there sends a visitor to nothing.
-//
-// `feature` is the promoted half of that panel: one illustration and one
-// destination for the whole page, not a mark per row. The plate names one of the
-// drawings in ArtPlate.
+// The header and footer both render this list. A section `id` must match the id on
+// that page's section, or the link goes nowhere; `feature.art` names an ArtPlate drawing.
 export const SITE_NAV = [
   { to: '/', label: 'Home' },
   {

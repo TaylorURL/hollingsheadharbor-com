@@ -1,19 +1,9 @@
-/**
- * Central icon registry. Entries default to 24-grid stroke glyphs; `filled`
- * ones render as solid currentColor shapes instead, because their SVG paths
- * describe filled regions rather than outlines.
- *
- * The default stroke is 1.75 rather than 2. A 2px stroke on a 24 grid is the
- * weight a consumer icon set is drawn at, and beside 11px uppercase labels and
- * hairline panel edges it is the heaviest mark on the page; 1.75 sits the glyph
- * on the same line weight as the rules around it. A caller that needs a finer
- * or heavier line still passes its own strokeWidth.
- */
+/* FILLED paths are solid shapes, not outlines. The default stroke is 1.75, not 2,
+   to match the thin lines around the icons. */
 const STROKE = (...d) => ({ d });
 const FILLED = (...d) => ({ d, filled: true });
 
 const ICONS = {
-  /* UI */
   'arrow-right': STROKE('M17 8l4 4m0 0l-4 4m4-4H3'),
   'arrow-up': STROKE('M5 10l7-7m0 0l7 7m-7-7v18'),
   'chevron-right': STROKE('M9 5l7 7-7 7'),
@@ -56,14 +46,12 @@ const ICONS = {
     'M15 11a3 3 0 11-6 0 3 3 0 016 0z'
   ),
 
-  /* Fleet */
   vessel: STROKE(
     'M3 16.5h18l-2.4 3.7a2 2 0 01-1.68.91H7.08a2 2 0 01-1.68-.91z',
     'M7.5 16.5v-6h6.5v6',
     'M9 10.5V7h3.5v3.5'
   ),
 
-  /* Social */
   twitter: FILLED(
     'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z'
   ),
@@ -81,8 +69,8 @@ function Icon({ name, className = 'w-5 h-5', strokeWidth = 1.75, ariaLabel, ...r
 
   const isFilled = entry.filled === true;
 
-  // An icon beside a word repeats what the word already says, so it stays out
-  // of the reading order; one standing on its own is given a name and a role.
+  // Hidden from screen readers unless it has an ariaLabel: an icon beside a word
+  // would only repeat it.
   return (
     <svg
       className={className}

@@ -9,11 +9,7 @@ import { BUSINESS_NAME } from '../../constants/company/CompanyConstants';
 
 const MANAGED = 'data-seo';
 
-/**
- * Finds the head element matching `selector`, creating it the first time and
- * reusing it afterwards. Route changes rewrite these tags rather than stacking
- * a second copy of each one behind the first.
- */
+// Reuses the tag if it exists, so route changes rewrite tags instead of adding copies.
 function headTag(selector, tagName, attributes) {
   let element = document.head.querySelector(selector);
   if (!element) {
@@ -43,13 +39,8 @@ function jsonLd(id, data) {
   element.textContent = data ? JSON.stringify(data) : '';
 }
 
-/**
- * Sets the head for the route that renders it. Each page declares its own
- * title, description, canonical, and share card beside the markup those
- * describe, because the router swaps page components without reloading the
- * document: a head written once in index.html would describe the home page on
- * every route a visitor navigates to.
- */
+/* Each page sets its own head: the router never reloads the document, so the head in
+   index.html would describe the home page on every route. */
 function SEO({ meta: routeMeta }) {
   const { title, description, canonical, openGraph, breadcrumb, noindex } = routeMeta;
   const ogType = openGraph?.type ?? 'website';
@@ -87,8 +78,7 @@ function SEO({ meta: routeMeta }) {
     jsonLd('business', businessGraph());
   }, []);
 
-  // The browser chrome tint is a colour, so it comes from the token block like
-  // every other colour rather than being written into the HTML by hand.
+  // Read from the --chrome-tint token so the colour is set in one place, the CSS.
   useEffect(() => {
     const tint = getComputedStyle(document.documentElement)
       .getPropertyValue('--chrome-tint')

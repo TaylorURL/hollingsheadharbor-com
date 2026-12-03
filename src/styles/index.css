@@ -2,15 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
- * Inter is served from this origin rather than from a font host. A third-party
- * stylesheet on the critical path costs a DNS lookup, a TLS handshake, and a
- * second round trip before the face is even requested, and the first paint
- * waits for all three.
- *
- * Two subsets: latin covers the copy, latin-ext covers the accented names that
- * appear in employment history. The browser fetches whichever the page needs.
- */
+/* Self-hosted so first paint doesn't wait on a font host. latin-ext covers accented
+   names typed into the employment history. */
 @font-face {
   font-family: 'Inter';
   font-style: normal;
@@ -33,14 +26,7 @@
     U+A720-A7FF;
 }
 
-/*
- * Archivo carries the headings. It is a grotesque built for small sizes and
- * dense setting, with flat terminals and tight apertures that read as plant
- * signage rather than as a product interface — which is the register the rest
- * of the inland-marine trade is written in. Only the weights the headings use
- * are subset, and only latin: a heading is a company name, a vessel, or a
- * state.
- */
+/* Headings only, so just the latin subset and the heading weights. */
 @font-face {
   font-family: 'Archivo';
   font-style: normal;
@@ -52,11 +38,7 @@
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/*
- * The face the reader sees for the first few hundred milliseconds. The
- * overrides pull the system sans onto Inter's metrics, so the swap moves no
- * line and shifts nothing on the page.
- */
+/* The overrides size the system font like Inter, so nothing shifts when Inter loads. */
 @font-face {
   font-family: 'Inter Fallback';
   font-display: swap;
@@ -67,21 +49,11 @@
   line-gap-override: 0%;
 }
 
-/*
- * Three layers, in this order: primitives hold raw channel triples, semantic
- * tokens alias them by purpose, component tokens reference the semantic ones.
- * Every colour in the project resolves through this block — Tailwind's palette
- * is generated from it in tailwind.config.js, so a component never names a
- * value of its own.
- *
- * Values are space-separated RGB channels rather than hex so Tailwind's
- * `rgb(var(--token) / <alpha-value>)` form can apply an opacity modifier to a
- * token; `bg-surface/60` works, `bg-surface` on a hex string would not.
- */
+/* Every colour comes from here; tailwind.config.js builds its palette from these. Values are
+   RGB channels, not hex, so opacity modifiers like `bg-surface/60` work. */
 :root {
-  /* Primitive: brand. Navy is pinned at 800 and red at 600 to Smyrna Ready
-     Mix, the parent brand; move either anchor and its whole ramp has to be
-     regenerated so the surrounding steps stay evenly spaced. */
+  /* Navy 800 and red 600 match the parent brand, Smyrna Ready Mix. Change either
+     and rebuild its whole ramp so the steps stay even. */
   --navy-50: 238 240 245;
   --navy-100: 218 222 234;
   --navy-200: 179 187 210;
@@ -106,7 +78,6 @@
   --red-900: 127 29 29;
   --red-950: 69 10 10;
 
-  /* Primitive: neutral. */
   --gray-50: 249 250 251;
   --gray-100: 243 244 246;
   --gray-200: 229 231 235;
@@ -119,11 +90,7 @@
   --gray-900: 17 24 39;
   --gray-950: 3 7 18;
 
-  /* Primitive: maritime accents. These belong to this site rather than to the
-     parent brand, so they are not derived from navy or red. Sand is the dry
-     stone a barge carries rather than a beach: warm, but pulled most of the way
-     to neutral, because a cream band under an industrial subject reads as a
-     consumer page the moment it is put beside a steel one. */
+  /* This site's own accents, not derived from the parent brand's navy or red. */
   --sand-50: 250 249 246;
   --sand-100: 243 241 236;
   --sand-200: 229 225 216;
@@ -142,10 +109,8 @@
   --black: 0 0 0;
   --slate-900: 15 23 42;
 
-  /* Semantic: light. The dark and gray blocks below redefine this same list,
-     so a token added here without a partner there resolves to the wrong ink in
-     two of the three themes — unless it is written in terms of another
-     semantic token, which the hairlines below are. */
+  /* The dark and gray themes below redefine these. Add a new token to all three,
+     unless it is built from another token here, like the --line ones. */
   --surface: var(--white);
   --surface-raised: var(--white);
   --surface-cool: 248 250 251;
@@ -158,9 +123,8 @@
   --ink-body: var(--gray-700);
   --ink-muted: var(--gray-600);
   --ink-subtle: var(--gray-500);
-  /* The ink a control paints on its own accent ground. Under the dark themes
-     the accent is the pale end of the ramp, so white on it is unreadable and
-     each of those themes puts its own deep ground here instead. */
+  /* Text on an accent background. The dark themes set their own, since their
+     accent is pale and white text on it can't be read. */
   --ink-on-accent: var(--white);
 
   --accent: var(--navy-800);
@@ -174,13 +138,8 @@
   --shadow-ink: var(--slate-900);
   --chrome-tint: var(--navy-900);
 
-  /* Every separator and 1px border in the project is the theme's own ink at low
-     alpha, mixed here once. An alpha hairline composites correctly over each of
-     the surfaces it crosses, which is what lets one value serve a card, a
-     panel, and all three themes; a picked opaque grey is right on one surface
-     and visibly wrong on the next. These carry no partner in the dark and gray
-     blocks on purpose — a custom property resolves where it is used, so
-     redefining --ink there carries the hairlines with it. */
+  /* Borders are see-through ink, so one value works on every surface. The dark and
+     gray themes need no copies: these follow --ink. */
   --line: color-mix(in oklab, rgb(var(--ink)) 12%, transparent);
   --line-strong: color-mix(in oklab, rgb(var(--ink)) 20%, transparent);
   --line-field: color-mix(in oklab, rgb(var(--ink)) 30%, transparent);
@@ -189,9 +148,7 @@
      itself. A 40rem inset spread is the whole field whatever its height. */
   --shadow-autofill: 0 0 0 40rem rgb(var(--surface-field)) inset;
 
-  /* Component: controls. Every input, select, textarea, and button reads its
-     height and shape from here, which is what keeps a 38px field from landing
-     beside a 44px button. */
+  /* Every field and button takes its size and shape from these, so they match. */
   --control-height: 2.75rem;
   --control-radius: 0.25rem;
   --control-padding-x: 0.875rem;
@@ -200,16 +157,8 @@
   --control-letter-spacing: 0em;
   --control-font-weight: 400;
 
-  /* Shape. The ladder is short and shallow on purpose: a corner is here to take
-     the edge off a cut plate, not to round it into a pebble. Four steps of two
-     pixels each keep a 44px field, the button beside it, and the panel around
-     both reading as members of one fabrication, where a 12px corner on the
-     field and a 16px corner on the panel read as a consumer app. Nothing is
-     square, and nothing is soft.
-
-     --radius-full is for shapes that are genuinely circular — a status dot, a
-     rivet. A button or a tile wearing it is a pill, and a pill is the single
-     loudest consumer tell on an industrial page. */
+  /* Keep corners small. Use --radius-full only for real circles, like a status
+     dot, never for buttons or tiles. */
   --radius-sm: 0.125rem;
   --radius-md: 0.25rem;
   --radius-lg: 0.375rem;
@@ -219,47 +168,32 @@
   /* One content width for the whole site, referenced by .container-page. */
   --page-max-width: 80rem;
 
-  /* The width a paragraph is allowed to run to, in characters rather than
-     pixels, so the line holds its length as the type scale moves. Under 45
-     characters the eye returns too often; over 75 it loses the next line. */
+  /* Paragraph width in characters, so lines stay 45-75 characters at any text size. */
   --measure: 68ch;
 
-  /* The fixed bar's height, and what a page has to clear to sit under it. The
-     offset covers the utility strip above the bar, which only the wider
-     breakpoint shows. */
+  /* The offsets add the top strip above the header; only the wide one shows it. */
   --header-height: 5rem;
   --header-height-scrolled: 4rem;
   --header-offset: 7rem;
   --header-offset-wide: 8rem;
 
-  /* The bar pinned to the bottom edge of a phone. The offset adds whatever the
-     browser reserves for its own controls and the home indicator, so the rail
-     clears them instead of sitting under them, and so a page can reserve the
-     same distance beneath its last line. */
+  /* The phone's bottom rail. The offset adds the safe area, so the rail clears the
+     home indicator and pages can leave the same space at the bottom. */
   --rail-height: 3.75rem;
   --rail-offset: calc(var(--rail-height) + env(safe-area-inset-bottom, 0px));
 
-  /* The mobile menu is measured against the visible viewport rather than the
-     layout one, so the rows at the bottom of a long menu stay above the
-     browser's own chrome instead of behind it. */
+  /* dvh, so the last menu rows stay above the browser toolbar, not behind it. */
   --mobile-menu-max-height: calc(100dvh - var(--header-height));
 
-  /* Motion. Short and nearly linear at the end. A long quintic ease-out glides
-     to a stop, which is the motion of a sheet of paper settling; the work here
-     is machinery, and machinery arrives and stops. Every duration is shorter
-     than it was for the same reason a control answers a switch rather than a
-     gesture. */
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
   --duration-fast: 120ms;
   --duration-base: 160ms;
   --duration-slow: 240ms;
   --stagger-step: 40ms;
-  /* Short enough to be over before a frame is drawn, long enough that the
-     transition still counts as one. Reduced motion runs on this. */
+  /* Not zero, so transitions still run and finish. Used for reduced motion. */
   --duration-instant: 0.001ms;
-  /* The autofill background transition is never meant to arrive; the delay is
-     what keeps Chrome's own ground from painting back over the field. */
+  /* Never finishes on purpose: it keeps Chrome's autofill colour off the field. */
   --duration-autofill-hold: 100000s;
 
   /* Layers. The nav sits above in-page sticky elements; the back-to-top button
@@ -389,13 +323,10 @@
   h5,
   h6 {
     font-family: 'Archivo', 'Inter', 'Inter Fallback', system-ui, sans-serif;
-    /* Loosened from where it was. Archivo at 700 with heavy negative tracking
-       closes its counters and reads as a logotype; opened back out it reads as
-       set type, which is what a heading over a specification is. */
+    /* Only slightly tight: tighter makes bold Archivo look like a logo. */
     letter-spacing: -0.016em;
     color: rgb(var(--ink));
-    /* Balance keeps a headline from stranding its last word on a line of its
-       own; pretty does the same for the widow at the end of a paragraph. */
+    /* Keeps a headline from leaving one word alone on its last line. */
     text-wrap: balance;
   }
 
@@ -403,11 +334,8 @@
     letter-spacing: -0.024em;
   }
 
-  /* A single long word at display size runs past its column and takes the page
-     sideways with it. `anywhere` also lets the word shrink the flex or grid
-     track it sits in, which break-word alone does not; min-width releases the
-     automatic minimum that would otherwise hold the track at the word's
-     unbroken width. */
+  /* Lets a long word break and shrink its grid or flex column instead of pushing
+     the page sideways; break-word alone doesn't shrink the column. */
   h1,
   h2,
   h3 {
@@ -429,11 +357,7 @@
     color: rgb(var(--white));
   }
 
-  /*
-   * What every clickable owes the hand, set on the elements rather than on a
-   * class, so a control that forgets the class still answers. Components layer
-   * their own colour and shadow on top; nothing here competes with that.
-   */
+  /* Set on the elements, not a class, so a control without .pressable still gets these. */
   a,
   button,
   [role='button'],
@@ -443,10 +367,7 @@
     -webkit-tap-highlight-color: rgb(var(--accent) / 0.14);
   }
 
-  /* The press. A control that shrinks under the thumb is a toy; one that takes
-     a pixel of travel is a switch. The travel is on transform rather than on
-     margin so it costs no layout, and it is the same single pixel everywhere,
-     so a 44px field and a 32px chip answer identically. */
+  /* A 1px press, on transform so it causes no layout work. */
   a:active,
   button:active,
   [role='button']:active,
@@ -481,9 +402,8 @@
     accent-color: rgb(var(--accent));
   }
 
-  /* Chrome paints its own ground and ink into an autofilled field. The inset
-     shadow is the only way to put the field's surface back, since background
-     itself is overridden by the UA. */
+  /* Chrome overrides an autofilled field's background; an inset shadow is the only
+     way to paint the field's colour back. */
   input:-webkit-autofill,
   input:-webkit-autofill:hover,
   input:-webkit-autofill:focus,
@@ -512,8 +432,6 @@
 }
 
 @layer utilities {
-  /* Short travel, short duration. The reveal exists to stop sections popping
-     in, not to be noticed on its own. */
   .scroll-animate,
   .scroll-animate-left,
   .scroll-animate-right {
@@ -544,35 +462,18 @@
     transition-delay: calc(var(--stagger-step) * 4);
   }
 
-  /*
-   * The entrance a route uses when it arrives, whether it came straight from
-   * the bundle or from behind the loading placeholder. One rule on the page
-   * block rather than one per section, so the page arrives as a whole. Opacity
-   * only: a route that slides in moves everything the placeholder had already
-   * put in its final position.
-   */
+  /* Fade only: sliding in would move what the loading placeholder already put in place. */
   .page-enter {
     animation: page-enter var(--duration-slow) var(--ease-out-quint) both;
   }
 
-  /*
-   * A section the reader has not reached yet costs style and layout on every
-   * load whether or not anybody scrolls to it. This hands the browser
-   * permission to skip both until the section is approached.
-   *
-   * A skipped section stands at its intrinsic height until it renders once, so
-   * it goes only on sections nothing links directly to: on a page with anchors,
-   * a jump lands short when the section above the target grows as it renders.
-   * The intrinsic size is a starting guess in the range the deferred sections
-   * actually measure, and the browser replaces it with each section's own
-   * height the first time it renders one.
-   */
+  /* Skips layout until the section is near. Only use it where nothing links in: a jump
+     to an anchor lands short while sections above it grow to their real height. */
   .section-deferred {
     content-visibility: auto;
     contain-intrinsic-size: auto 640px;
   }
 
-  /* The measure a paragraph runs to. */
   .measure {
     max-width: var(--measure);
   }
@@ -588,21 +489,13 @@
 }
 
 @layer components {
-  /* Anything that answers a click carries this: the cursor, the hover and
-     focus transition, and the press. Elements that add their own
-     transition-colors would override the transition half of it, so controls
-     take `transition` from here rather than declaring their own. */
+  /* Controls take their transition from here; adding transition-colors on a control
+     overrides it. */
   .pressable {
     @apply cursor-pointer touch-manipulation select-none transition duration-base ease-out
       active:translate-y-px;
   }
 
-  /*
-   * The rule before a label. One hairline rather than a bar: at 11px uppercase
-   * the label is already the heavy element, and a second heavy element beside
-   * it makes a badge, which is a thing a page decorates itself with. This is a
-   * leader line, which is a thing a drawing points with.
-   */
   .eyebrow {
     @apply inline-flex items-center gap-2.5 text-micro font-bold uppercase tracking-eyebrow text-accent;
   }
@@ -624,10 +517,6 @@
     @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8;
   }
 
-  /*
-   * The bar is pinned, so the page runs underneath it and whatever is under it
-   * is part of how it reads.
-   */
   .site-header {
     position: fixed;
     inset-inline: 0;
@@ -635,13 +524,8 @@
     z-index: var(--z-nav);
   }
 
-  /*
-   * Its surface has two states and the swap between them lives here, beside
-   * both values. At rest the bar is alpha over a real blur, so the hero reads
-   * through it as glass rather than as a white strip laid over the picture;
-   * once anything has scrolled underneath it closes to near-opaque, which is
-   * what keeps body copy legible as it passes behind.
-   */
+  /* See-through at the top of the page; nearly solid once scrolled, so text passing
+     behind stays readable. */
   .site-header-surface {
     background-color: rgb(var(--surface) / 0.86);
     backdrop-filter: blur(20px) saturate(150%);
@@ -651,8 +535,6 @@
     background-color: rgb(var(--surface) / 0.97);
   }
 
-  /* Buttons. --radius-md puts the corner on the same 4px every panel edge and
-     every field uses, so a button sits in a form rather than on top of one. */
   .btn {
     @apply pressable inline-flex min-h-control items-center justify-center gap-2 rounded-md
       border border-transparent text-prose font-semibold leading-none focus-visible:outline-none
@@ -662,8 +544,7 @@
     @apply btn bg-red-600 px-6 py-3 text-white hover:bg-red-700
       focus-visible:ring-red-600 focus-visible:ring-offset-surface;
   }
-  /* The quieter of the two solid buttons: brand navy, for the action that is
-     the obvious next step rather than the one the page is asking for. */
+  /* For a next step, not the page's main action (that is .btn-primary). */
   .btn-secondary {
     @apply btn bg-navy-800 px-6 py-3 text-white hover:bg-navy-900
       focus-visible:ring-accent focus-visible:ring-offset-surface;
@@ -677,13 +558,8 @@
       hover:border-accent hover:bg-surface-accent focus-visible:ring-accent;
   }
 
-  /* One height, one shape, one type size for every field, so a select never
-     lands a few pixels short of the input beside it. 16px is the floor: below
-     it iOS zooms the page the moment the field takes focus.
-
-     The field is the page's own white with a drawn edge, not a tinted well. A
-     filled field reads as a slot on a form to be handed in; a ruled one reads
-     as a line on a document being filled out, which is what this is. */
+  /* Text stays at least 16px: smaller, and iOS zooms the page when the field
+     gets focus. */
   .field-control {
     background-color: rgb(var(--surface-field));
     @apply block min-h-control w-full rounded-control border border-line-field
@@ -692,17 +568,8 @@
       focus:ring-offset-surface-raised;
   }
 
-  /* The panel every card is cut from: one edge, one corner, no drop shadow. A
-     card that floats needs a shadow to say how far off the page it is; a card
-     that is part of the page needs an edge to say where it stops.
-
-     It answers the pointer with nothing, and that is the decision rather than
-     an omission. Every card on this site is a piece of information — a vessel's
-     dimensions, an office address, one of four values — and not one of them
-     goes anywhere when it is clicked. A card that lifts, brightens or darkens
-     its edge under the cursor is offering a click it cannot honour, and a
-     grid of six of them turns a specification into a menu. Where something on
-     the page really is clickable, it is a link or a button, and it says so. */
+  /* No hover effect on purpose: cards hold information and are not clickable,
+     so they shouldn't look clickable. */
   .panel {
     @apply rounded-md border border-line bg-surface-raised;
   }
@@ -710,8 +577,6 @@
     @apply rounded-md border border-line bg-surface-cool;
   }
 
-  /* The square an icon sits in. Same 2px corner as a chip, a drawn edge rather
-     than a filled blob, and one size, so a row of them reads as a legend. */
   .icon-tile {
     @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-line
       bg-surface-cool text-accent;
@@ -730,13 +595,8 @@
     @apply font-display text-4xl font-bold leading-[1.06] text-white sm:text-5xl;
   }
 
-  /* The heading and the sentence under it that open a section. Written once
-     here because they open eleven sections across five pages, and eleven
-     restatements of the same four utilities drift apart by the third page. */
-  /* Neither of these names a tracking. The base layer already tracks every
-     heading, and both of these are applied to headings — restating
-     `tracking-tight` here would quietly tighten them past the base and undo the
-     loosening the whole type system was just moved onto. */
+  /* No letter spacing here: the base layer already sets it on headings, and adding
+     `tracking-tight` would tighten them further. */
   .section-title {
     @apply font-display text-[1.75rem] font-bold leading-[1.14] text-ink md:text-[2.125rem];
   }
@@ -744,15 +604,12 @@
     @apply text-lead text-ink-muted;
   }
 
-  /* Tabular figures, because these sit in a row of columns that has to line up
-     down the page and stay put as a number changes width. */
+  /* Same-width digits, so numbers in a row of columns line up. */
   .stat-figure {
     @apply font-display font-bold leading-none tracking-tight text-accent;
     font-variant-numeric: tabular-nums;
   }
 
-  /* A figure inside a line of copy or a specification row. Same figures, no
-     display treatment. */
   .figure-tabular {
     font-variant-numeric: tabular-nums;
   }

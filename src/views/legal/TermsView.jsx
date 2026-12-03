@@ -14,8 +14,7 @@ import {
 } from '../../constants/company/CompanyConstants';
 import useScrollAnimation from '../../hooks/scroll/useScrollAnimation';
 
-// The date the wording on this page last moved. A legal page with no date
-// leaves a reader unable to tell which version they agreed to.
+// Update when the wording changes, so a reader knows which version they agreed to.
 const LAST_UPDATED = '2026-08-26';
 
 const HERO = {

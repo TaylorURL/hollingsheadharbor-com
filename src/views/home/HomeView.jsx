@@ -33,19 +33,14 @@ const VALUE_PILLARS = [
   },
 ];
 
-// The harbors grouped under their states, in the order the site lists the
-// states everywhere else. A state with nothing in it is left out rather than
-// shown empty.
+// Grouped by state in SERVICE_AREAS order; a state with no harbors is left out.
 const HARBORS_BY_STATE = SERVICE_AREAS.map((state) => ({
   ...state,
   harbors: HARBORS.filter((harbor) => harbor.state === state.code),
 })).filter((state) => state.harbors.length > 0);
 
-/**
- * What a harbor is called on the list. Every site is named "<place> Harbor",
- * and under a state heading the place alone says where it is; the word comes
- * back only where the place is not the town, and the town goes underneath.
- */
+/* "<Town> Harbor" shows as just the town under its state heading. Any other name keeps
+   "Harbor", with the town on a second line. */
 function harborLabel(harbor) {
   const place = harbor.name.replace(/ Harbor$/, '');
   if (place === harbor.city) return { primary: place };
@@ -59,11 +54,7 @@ const TRUST_FIGURES = [
   { figure: '1999', label: 'Family Founded' },
 ];
 
-/**
- * Figure over label in equal columns, divided by hairlines. The labels differ
- * in length, so setting one beside its figure lets the longer ones wrap and
- * pulls the row out of alignment; stacking keeps every column the same height.
- */
+// Figure above label, so columns stay the same height when a long label wraps.
 function TrustBar() {
   return (
     <section className="border-b border-line bg-surface-cool">
@@ -88,11 +79,6 @@ function TrustBar() {
   );
 }
 
-/**
- * A cut chip with a lamp on it. The chip takes the 2px corner every other tag
- * on the site takes; the dot stays a circle because a status light is the one
- * thing on the page that genuinely is one.
- */
 function PortStateChips() {
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -128,10 +114,6 @@ function WhyHollingsheadSection() {
               <PortStateChips />
             </div>
 
-            {/* The label carries the link and the arrow sits in the line of type.
-                A navy disc holding the arrow is a second control beside a
-                control, and a filled circle at that size is a button on a page
-                whose buttons are all cut square. */}
             <Link
               to="/equipment"
               className="pressable group mt-8 inline-flex items-center gap-2 font-semibold text-accent underline-offset-4 hover:text-accent-contrast hover:underline"
@@ -149,9 +131,6 @@ function WhyHollingsheadSection() {
             <div className="grid gap-4 sm:grid-cols-2">
               {VALUE_PILLARS.map((pillar, index) => {
                 const isHero = index === 0;
-                /* The card is held by its edge and answers the pointer with that
-                   edge rather than by rising to meet it: a panel that lifts is
-                   behaving like a control, and only the link inside it is one. */
                 return (
                   <article
                     key={pillar.title}
@@ -212,12 +191,8 @@ function NetworkSection() {
                 Harbors in six states put your cargo on the major inland waterways and Gulf shipping
                 routes without a long haul first.
               </p>
-              {/* A text link in the line of type, the way the section above
-                  points at the equipment page: the band is a record of where
-                  the harbors are, and a filled button on it would make the
-                  record read as an advertisement. The base focus outline is
-                  navy, which is invisible on the hull, so it is named white
-                  here. */}
+              {/* White focus outline: the default navy one can't be seen on this
+                  background. */}
               <Link
                 to="/contact"
                 className="pressable group mt-8 inline-flex items-center gap-2 font-semibold text-white underline-offset-4 hover:underline focus-visible:outline-white"
@@ -232,19 +207,13 @@ function NetworkSection() {
             </div>
 
             <div className="lg:col-span-7">
-              {/* Decorative, like every plate: the list underneath is the
-                  accessible copy of the same thirteen points. */}
+              {/* Decorative: the list below gives the same harbors as text. */}
               <ArtPlate name="network" className="w-full text-white" />
             </div>
           </div>
 
-          {/* The inventory the headline counts. One column per state on a
-              wide screen, ruled off its neighbour by a hairline; narrower
-              than that the states stack in two or three columns and each is
-              ruled above instead, so the rules always sit between groups and
-              never wrap onto the wrong edge of a row. The hairline alpha is
-              bracketed because 12% is not a step on Tailwind's opacity scale,
-              and a modifier off the scale emits nothing at all. */}
+          {/* white/[0.12] is in brackets: 12% is not on Tailwind's opacity scale,
+              and a value off the scale outputs nothing. */}
           {HARBORS_BY_STATE.length > 0 && (
             <ul
               className="relative mt-10 grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-3 lg:mt-12 lg:grid-cols-6 lg:gap-x-5 lg:gap-y-0 lg:border-t lg:border-white/[0.12] lg:pt-8"
@@ -257,9 +226,8 @@ function NetworkSection() {
                     index > 0 ? 'lg:border-l lg:border-white/[0.12] lg:pl-5' : ''
                   }`}
                 >
-                  {/* The space is real text so the count reads on from the
-                      name; a flex container drops it from the layout and the
-                      gap does the spacing a reader can see. */}
+                  {/* The {' '} keeps a space for screen readers; the flex gap does
+                      the visible spacing. */}
                   <h3 className="flex items-baseline gap-2 font-display text-lg font-bold text-white">
                     {state.name}{' '}
                     <span className="figure-tabular text-label font-semibold text-white/55">

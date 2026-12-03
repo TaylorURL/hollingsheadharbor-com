@@ -1,11 +1,7 @@
 import { useEffect } from 'react';
 
-/**
- * Reveals the elements carrying a scroll-animate class as they come into view.
- * The observer is disconnected on teardown rather than unobserved element by
- * element: a node removed from the document between mount and cleanup is not in
- * the list the effect captured, and the observer would keep holding it.
- */
+/* Disconnects on teardown instead of unobserving each element: a node removed
+   before cleanup is not in the captured list and would stay held. */
 export function useScrollAnimation() {
   useEffect(() => {
     const observer = new IntersectionObserver(

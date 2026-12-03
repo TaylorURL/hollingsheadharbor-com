@@ -15,12 +15,8 @@ import {
 export const SHARE_IMAGE = `${SITE_ORIGIN}/og-image.jpg`;
 export const LOGO_URL = `${SITE_ORIGIN}/logo.png`;
 
-/**
- * Every route the router mounts, in the order the sitemap lists them. The head
- * metadata for each one lives in the page that renders it; this table is the
- * route inventory, so a page that exists as a file but is not mounted never
- * reaches the sitemap.
- */
+// Every mounted route, in sitemap order. vite.config.js writes the sitemap from
+// this list, so a route missing here is missing from the sitemap.
 export const SITE_ROUTES = [
   '/',
   '/about',
@@ -49,14 +45,8 @@ const postalAddress = (office) => ({
   addressCountry: 'US',
 });
 
-/**
- * Structured data is read away from the page it came from, so every url, logo,
- * and @id below is absolute.
- *
- * There is no `geo` node: no coordinate for either address exists anywhere in
- * this repository, and a guessed one is a wrong answer to the question a local
- * result is asking.
- */
+/* Every url, logo and @id is absolute: structured data is read away from its page.
+   No `geo` node: neither address has a known coordinate, and a guessed one is wrong. */
 export function businessGraph() {
   return {
     '@context': 'https://schema.org',
@@ -83,8 +73,7 @@ export function businessGraph() {
           '@type': 'State',
           name: area.name,
         })),
-        // Dispatch and loading run every day of the year, which is what the
-        // home page publishes as its operating claim.
+        // Matches the home page's claim that dispatch and loading run every day.
         openingHoursSpecification: [
           {
             '@type': 'OpeningHoursSpecification',
@@ -137,11 +126,7 @@ export function pageGraph({ canonical, title, description, image }) {
   };
 }
 
-/**
- * The trail a result shows in place of the raw URL. Positions are one-based
- * and the home page is always the first crumb, so a page only declares the
- * steps below it.
- */
+// Takes the steps below Home as [{ name, path }]; Home is added as crumb 1.
 export function breadcrumbGraph(trail) {
   return {
     '@context': 'https://schema.org',

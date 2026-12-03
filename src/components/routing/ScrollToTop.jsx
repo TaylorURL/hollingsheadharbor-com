@@ -2,21 +2,13 @@ import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { MAIN_CONTENT_ID } from '../../constants/navigation/NavigationConstants';
 
-// A link into a section of a route that has not been downloaded yet arrives
-// before the section exists, so the target is looked for repeatedly for this
-// long rather than once.
+// A hash link can arrive before its route's chunk has loaded the section, so look
+// for the target for this long.
 const HASH_LOOKUP_MS = 2000;
 const HASH_POLL_MS = 60;
 
-/**
- * A client-routed navigation replaces the page without moving the viewport or
- * the focus ring, which leaves a keyboard or screen reader user at the bottom
- * of the page they just left. The first render is skipped so that arriving on
- * a page does not pull focus off whatever the browser gave it.
- *
- * A link carrying a hash asks for a section rather than the page, so that one
- * moves to the section and leaves the focus on it.
- */
+/* Router navigations keep the old scroll and focus, so move both to the new page or the
+   hash target. Skips the first load so the browser's own focus stays. */
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
   const isFirstRender = useRef(true);
@@ -38,9 +30,7 @@ function ScrollToTop() {
     const deadline = Date.now() + HASH_LOOKUP_MS;
     let timer = 0;
 
-    // Polled on a timer rather than per frame: the section is waiting on a
-    // network round trip, so checking sixty times a second competes with the
-    // render that would produce it.
+    // A timer, not every frame: checking 60 times a second slows the render it waits for.
     const settle = () => {
       const target = document.getElementById(id);
       if (target) {

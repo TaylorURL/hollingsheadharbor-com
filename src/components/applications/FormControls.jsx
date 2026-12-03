@@ -9,12 +9,7 @@ function controlClasses(hasError, extra = '') {
   return `field-control ${hasError ? CONTROL_INVALID : CONTROL_IDLE} ${extra}`.trim();
 }
 
-/**
- * Every field gets its id from its `name`, so the error summary at the top of
- * the form can link straight to the control that needs fixing. A field with no
- * name falls back to a generated id, which is still unique but is not an
- * anchor anything can point at.
- */
+// The id comes from `name` so the error summary can link to the field.
 function useFieldId(name) {
   const generated = useId();
   return name ? `field-${name}` : generated;
@@ -32,15 +27,8 @@ function FieldHint({ id, children }) {
   );
 }
 
-/**
- * The icon beside the message says the same thing the red does, for a reader
- * who cannot separate the two. The message is reached through the control's
- * aria-describedby rather than announced on its own: a failed submit puts
- * thirty of these on the page at once, and thirty alerts firing together is
- * noise. The summary at the top of the form is the one that speaks, and
- * `announce` is for a message that appears outside a submit, with no summary
- * to carry it.
- */
+/* Not an alert by default: a failed submit shows many at once, and the summary at the top
+   announces them. Use `announce` for an error that appears outside a submit. */
 function FieldError({ id, announce, children }) {
   return (
     <p
@@ -136,12 +124,6 @@ export function TextAreaField({
   );
 }
 
-/**
- * The native select is kept, with its option list and its keyboard handling,
- * and only its chrome is replaced: appearance-none strips the platform arrow
- * so the field matches the inputs beside it, and the chevron is drawn back in
- * from the same icon set the rest of the page uses.
- */
 export function SelectField({
   name,
   label,
@@ -185,11 +167,7 @@ export function SelectField({
   );
 }
 
-/**
- * Segmented control used for every yes/no question. Rendering these as buttons
- * rather than a select keeps both answers visible, which matters on a form this
- * long — the applicant can see what they have and have not answered by scanning.
- */
+// Buttons, not a select, so a long form shows at a glance which questions are answered.
 export function ChoiceField({
   name,
   label,

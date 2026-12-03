@@ -24,14 +24,8 @@ import {
   emptyEmployer,
 } from '../../constants/applications/ApplicationConstants';
 
-/**
- * Every label the applicant reads, in the order the form asks for it. The
- * order is what the error summary and the focus-the-first-problem jump both
- * walk, so a field moved in the markup is moved here too.
- *
- * Questions keep their sentence case; the rest are field labels and are Title
- * Case like every other label in the product.
- */
+/* Keep this in the form's order: the error summary and the jump to the first error follow it.
+   Questions are in sentence case; field labels are in Title Case. */
 const FIELD_LABELS = {
   position: 'Which position are you applying for?',
   maritimeExperience: 'Do you have maritime job experience?',
@@ -89,15 +83,14 @@ const EMPLOYER_ERROR_KEYS = Array.from({ length: EMPLOYER_SLOTS }, (_, index) =>
 const TOP_LEVEL_KEYS = Object.keys(FIELD_LABELS);
 const HISTORY_START = TOP_LEVEL_KEYS.indexOf('physicalExam');
 
-// The employment history sits between the contact block and the personal
-// history block, so the summary lists its problems there too.
+// Employment history comes between the contact and personal history sections on the form.
 const ERROR_ORDER = [
   ...TOP_LEVEL_KEYS.slice(0, HISTORY_START),
   ...EMPLOYER_ERROR_KEYS,
   ...TOP_LEVEL_KEYS.slice(HISTORY_START),
 ];
 
-/** Errors are keyed with a dot; element ids are not, so they can be anchors. */
+// Error keys use a dot; element ids use a dash so they work as link anchors.
 function anchorId(errorKey) {
   return `field-${errorKey.replace('.', '-')}`;
 }
@@ -220,12 +213,8 @@ function readAsBase64(file) {
   });
 }
 
-/**
- * Checks a filled-out application and returns the problems as a map of field
- * name to the message shown under that field. An empty map means the form may
- * be submitted. Employer problems are keyed `employer<index>.<field>` so the
- * four repeated blocks stay in one flat map alongside the top-level fields.
- */
+/* Returns { field: message }; empty means the form can be sent. Employer fields are
+   keyed `employer<index>.<field>`. */
 function validate(values, employers) {
   const errors = {};
 
@@ -264,9 +253,8 @@ function validate(values, employers) {
     errors.agreed = 'You must agree to the terms to submit an application.';
   }
 
-  // Only the most recent employer is mandatory, so that applicants without a
-  // long history are not blocked. Any later slot that has been started still
-  // has to be completed.
+  // Only the most recent employer is required, so a short work history is not blocked.
+  // A later employer that has been started must be finished.
   employers.forEach((employer, index) => {
     const isStarted = Object.values(employer).some((field) => field.trim());
     if (index > 0 && !isStarted) return;
@@ -296,11 +284,7 @@ function SuccessPanel({ position, onReset }) {
   );
 }
 
-/**
- * Lists every problem once, at the top of the form, with a link to the control
- * that owns it. A form this long puts most of its errors off screen, so the
- * count alone leaves the applicant scrolling for the red.
- */
+// Links each error to its field: on a form this long, most errors are off screen.
 function ErrorSummary({ errors }) {
   const keys = ERROR_ORDER.filter((key) => errors[key]);
   if (keys.length === 0) return null;
@@ -474,9 +458,8 @@ function ApplicationForm({ defaultPosition = '' }) {
   // Bots fill every input they find; a real applicant never sees this one.
   const [honeypot, setHoneypot] = useState('');
 
-  // Send the applicant to the first thing that needs fixing, once the messages
-  // have rendered. A yes/no question is a fieldset, which cannot hold focus, so
-  // the first of its buttons takes it instead.
+  // Focus the first error after the messages render. A yes/no question is a fieldset,
+  // which can't take focus, so its first button does.
   useEffect(() => {
     const key = focusTarget.current;
     if (!key) return;

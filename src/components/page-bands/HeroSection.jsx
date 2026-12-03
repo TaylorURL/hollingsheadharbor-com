@@ -8,13 +8,8 @@ const CTA_ARROW = (
   />
 );
 
-/**
- * The heading is passed in as the child rather than as a string, so the h1 of a
- * page lives in the page's own file with the copy it announces. The primary
- * call to action is either a route link or an in-page action, so it takes
- * `ctaLink` or `onCtaClick` — pages that scroll to a section on the same route
- * use the latter, since a router link would not move the viewport.
- */
+/* Pass `onCtaClick` instead of `ctaLink` to scroll to a section on the same route:
+   a router link to the current route does not move the page. */
 function HeroSection({
   children,
   subtitle,
@@ -30,9 +25,8 @@ function HeroSection({
       className="relative flex min-h-[440px] items-center overflow-hidden border-b-4 border-red-600 pt-[var(--header-offset)] md:pt-[var(--header-offset-wide)] lg:min-h-[560px]"
     >
       <div className="absolute inset-0">
-        {/* Decorative backdrop, so the alt is empty: the gradient over it and
-            the headline on top of it carry the meaning. It is still the largest
-            paint on every page, which is why it loads eagerly and first. */}
+        {/* Decorative, so the alt is empty. Loaded first: it is the largest paint
+            on every page. */}
         <img
           src="/background.webp"
           srcSet="/background-768.webp 768w, /background-1280.webp 1280w, /background.webp 1920w"

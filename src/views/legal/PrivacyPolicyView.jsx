@@ -12,8 +12,7 @@ import {
 } from '../../constants/company/CompanyConstants';
 import useScrollAnimation from '../../hooks/scroll/useScrollAnimation';
 
-// The date the wording on this page last moved. A legal page with no date
-// leaves a reader unable to tell which version they agreed to.
+// Update when the wording changes, so a reader knows which version they agreed to.
 const LAST_UPDATED = '2026-08-26';
 
 const HERO = {
@@ -96,9 +95,6 @@ const POLICY_SECTIONS = [
   },
 ];
 
-// A clause of the policy is a plate on the document, not a card floating over
-// it: the light tone is the sunken panel and the dark one is the same shape cut
-// from navy, and both are held by a hairline rather than by a shadow.
 const SECTION_TONES = {
   navy: {
     card: 'panel-sunken',

@@ -1,26 +1,9 @@
 import { useId } from 'react';
 import SERVICE_MAP from '../../constants/harbors/ServiceMapConstants.json';
 
-/*
- * The drawn plates. Every one is set on the same 320x200 ground, which is what
- * lets the box, the clip, and the tinted backing be declared once here rather
- * than redrawn per plate.
- *
- * No plate names a colour. Shapes are currentColor at a fixed step of the
- * ladder below, and the two accents resolve through the same tokens the rest of
- * the project reads. So a plate composites onto whatever ground it is dropped
- * on and follows the light, dark, and gray themes: a plate carrying its own hex
- * is a pale slab on the two dark themes, and drifts out of the palette the
- * moment the brand anchors move.
- *
- * They are drawn inline rather than fetched as files because a plate is
- * currentColor all the way down, and an <img> resolves that against nothing.
- * Inlining also means the mega menu opens with its three plates already drawn,
- * since none of them is a separate fetch.
- */
+/* Plates use only currentColor and theme tokens, never a fixed colour, so they work in
+   every theme. They are inline SVG because an <img> cannot use currentColor. */
 
-// The tonal ladder. Five steps separate a near shape from a far one and are few
-// enough that the whole set reads as one hand.
 const INK = 1;
 const MID = 0.7;
 const FAR = 0.45;
@@ -33,30 +16,13 @@ const SAND = 'rgb(var(--sand-400))';
 const WHITE = 'rgb(var(--white))';
 const HULL = 'rgb(var(--hull))';
 
-/* The one plate that is not drawn by hand. The coastline, the six states and
-   the harbors are read from src/constants/harbors/ServiceMapConstants.json, which
-   scripts/build-service-map.mjs projects from public-domain Census outlines
-   and the harbor list, so the map moves when a harbor does and never has to
-   be redrawn.
-
-   It is also the one plate with a ground of its own. Every other plate lets
-   the band show through; on a map the water has to sit darker than the deck
-   around it, or the Gulf reads as more deck. The hull is the same token in
-   all three themes, which is what lets this plate name it. The land sits one
-   step above that so the Gulf and the lakes read as water. The states stand a step above the land, ruled once
-   along every border so a line shared by two states is no heavier than the
-   coast. The harbors are the only red on the plate: a disc with a white
-   centre, small enough that the two Nashville sites and the two on St. Andrew
-   Bay overlap where they actually are rather than being spread apart to be
-   counted. */
+/* The network map comes from ServiceMapConstants.json, made by `npm run map`; rerun it
+   after editing harbors. Borders are drawn once so shared borders are not drawn twice as thick. */
 const NETWORK_LAND = 0.1;
 const NETWORK_STATE = 0.22;
 const NETWORK_BORDER = 0.5;
 
 const PLATES = {
-  /* A towboat pushing a loaded tow, which is the whole of what the fleet does.
-     Only the lead barge is raked; the ones behind it are boxes, which is what
-     makes a string of them read as one tow rather than as separate boats. */
   towboat: (
     <>
       <rect y="148" width="320" height="52" fill="currentColor" fillOpacity={WASH} />
@@ -85,8 +51,6 @@ const PLATES = {
     </>
   ),
 
-  /* A bulk terminal: storage on the quay, and the loader reaching out over the
-     water to the barge it is filling. */
   harbor: (
     <>
       <rect y="148" width="320" height="52" fill="currentColor" fillOpacity={WASH} />
@@ -109,10 +73,6 @@ const PLATES = {
     </>
   ),
 
-  /* The helm, seen from inside the pilothouse. The handles running past the rim
-     are what make it a ship's wheel rather than a steering wheel at panel size,
-     and the horizon across the glass is what makes the frame behind it a
-     window. */
   crew: (
     <>
       <rect x="34" y="36" width="252" height="88" rx="2" fill="currentColor" fillOpacity={HAZE} />
@@ -142,8 +102,7 @@ const PLATES = {
     </>
   ),
 
-  /* The river system and the harbors on it. Each river is drawn twice, a wide
-     channel under a narrow one, which is what gives it a bank at this size. */
+  /* Each river is drawn twice, wide under narrow, to give it a bank. */
   waterways: (
     <>
       <path
@@ -204,7 +163,6 @@ const PLATES = {
     </>
   ),
 
-  /* The harbor network on the map it actually occupies. */
   network: (
     <>
       <path
@@ -245,20 +203,8 @@ const PLATES = {
   ),
 };
 
-/**
- * A plate is imagery for the block it sits in, not a mark standing in for a
- * single row, so it carries no label and stays out of the reading order — the
- * heading beside it already says what the block is.
- *
- * The clip is cut at the panel corner off the radius ladder rather than at a
- * tile's rounding, so a plate reads as one more plate in the set rather than as
- * a soft card dropped into it. The radius is in the plate's own units, so it
- * rides the viewBox and stays in proportion to the drawing at every size a
- * plate is called at. The clip also holds the rivers, which run off the edge of
- * their plate on purpose. Its id comes from the render rather than the plate
- * name: a page can draw a plate the menu also draws, and two elements
- * answering to one id send both clips to whichever landed first.
- */
+/* Hidden from screen readers: the heading beside it names the block. The clip id comes from
+   useId because a page and the menu can draw the same plate, and a shared id breaks one clip. */
 function ArtPlate({ name, className = '' }) {
   const clipId = `art-plate-${useId().replace(/[^\w-]/g, '')}`;
   const plate = PLATES[name];

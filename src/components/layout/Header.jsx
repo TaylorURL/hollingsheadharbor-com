@@ -14,12 +14,6 @@ import {
 
 const SCROLL_THRESHOLD_PX = 20;
 
-/*
- * The 2px rule that draws itself under a nav word is the only drawn structure
- * in the bar, and it is what keeps the words reading as a set of headings on a
- * sheet rather than as a row of controls. It arrives at the speed of a switch
- * rather than gliding to a stop.
- */
 function desktopNavLinkClasses({ isActive }) {
   const base =
     'pressable relative inline-flex items-center px-4 py-2 text-label font-semibold uppercase tracking-eyebrow after:absolute after:bottom-0 after:left-1/2 after:h-[2px] after:w-0 after:-translate-x-1/2 after:bg-red-600 after:transition-[width] after:duration-base after:ease-out hover:after:w-2/3';
@@ -45,12 +39,7 @@ function mobileNavLinkClasses({ isActive }) {
   return `pressable flex min-h-control items-center rounded-md px-4 py-3 text-base font-semibold ${state}`;
 }
 
-/**
- * The strip above the bar. It carries the number, the city, and the parent
- * brand — the things a visitor looks for before they look for a page. It is
- * shown from the medium breakpoint up; below it the same number is one tap away
- * on the bottom rail, where a thumb already is.
- */
+// Shown from md up; on smaller screens the phone number is on the bottom rail.
 function TopBar({ isScrolled }) {
   return (
     <div
@@ -106,13 +95,8 @@ function TopBar({ isScrolled }) {
   );
 }
 
-/**
- * The menu on a phone. It opens inside the fixed bar rather than hanging off
- * it the way the desktop panel does, so the bar's own shadow draws its bottom
- * edge and it carries none of its own. It scrolls inside its own box against
- * the visible viewport — a menu measured against the layout viewport puts its
- * last rows behind the browser's toolbar, which is where they stay.
- */
+/* Scrolls inside its own box, sized to the visible viewport: sized to the layout
+   viewport, its last rows end up behind the browser toolbar. */
 function MobileMenu({ id, isOpen, onClose }) {
   return (
     <div
@@ -197,8 +181,7 @@ function HamburgerButton({ controls, isOpen, onToggle }) {
       aria-controls={controls}
       className="pressable relative flex h-11 w-11 items-center justify-center rounded-md text-accent hover:bg-surface-accent lg:hidden"
     >
-      {/* Three bars with cut ends. A 2px rule with a round cap is a lozenge,
-          and three of them stacked is the softest mark on a phone screen. */}
+      {/* Square ends on purpose: round caps look soft at this size. */}
       <div className="relative flex h-5 w-6 flex-col justify-between">
         <span
           className={`block h-0.5 w-full origin-center bg-current transition-transform duration-base ease-out ${
@@ -220,12 +203,6 @@ function HamburgerButton({ controls, isOpen, onToggle }) {
   );
 }
 
-/**
- * The promoted half of a panel: the one thing the page is for, drawn rather
- * than listed. The plate is imagery for the whole panel, not a mark standing in
- * for any single row, so it carries no label and the rows beside it carry none
- * either.
- */
 function PanelFeature({ feature, onNavigate }) {
   return (
     <div className="panel-sunken flex gap-4 p-5">
@@ -251,7 +228,6 @@ function PanelFeature({ feature, onNavigate }) {
   );
 }
 
-/** The panel a top-level nav word opens under the bar. */
 function NavPanel({ id, item, isOpen, onNavigate }) {
   return (
     <div
@@ -298,10 +274,8 @@ function Header() {
   const barRef = useRef(null);
   const { pathname } = useLocation();
 
-  // A panel that survived the navigation it started would hang over the page
-  // the visitor just asked for. Adjusted during the render that follows the
-  // route change rather than in an effect, so it never paints open on the new
-  // page and then closes.
+  // Close menus on a route change during render, not in an effect, so they never
+  // show open on the new page for a frame.
   const [panelPath, setPanelPath] = useState(pathname);
   if (panelPath !== pathname) {
     setPanelPath(pathname);
@@ -344,11 +318,8 @@ function Header() {
               isScrolled ? 'h-[var(--header-height-scrolled)]' : 'h-[var(--header-height)]'
             }`}
           >
-            {/* No hover ground. The link's box is exactly the mark's box, and the
-                mark is a transparent PNG, so a tint paints between the letters
-                rather than behind the link and reads as a rendering fault. The
-                press the base layer already gives every anchor is the whole of
-                the feedback this one needs. */}
+            {/* No hover background: the logo is a transparent PNG, so a tint
+                would show between the letters. */}
             <Link
               to="/"
               className="pressable flex items-center"

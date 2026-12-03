@@ -1,13 +1,7 @@
-/**
- * The harbour's clock.
- *
- * The marina is in Dickinson and everything a visitor reads a date off is a
- * date there. Read on the visitor's own clock, the line naming the company
- * turns the year over hours before the company does.
- */
+/* Dates are read in the company's time zone, so the footer year turns over when the
+   company's does, not on the visitor's clock. */
 const ZONE = 'America/Chicago';
 
-/** The year here. */
 export function currentYear() {
   return Number(
     new Intl.DateTimeFormat('en-CA', { timeZone: ZONE, year: 'numeric' }).format(new Date())

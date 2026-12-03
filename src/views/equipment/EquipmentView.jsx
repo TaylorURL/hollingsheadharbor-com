@@ -16,11 +16,6 @@ const HERO = {
     'The fleet is towboats and barges, moving bulk cargo on the inland river system and the Gulf.',
 };
 
-/**
- * One line of a specification block: label left, value right, hairline under.
- * The value carries tabular figures so a column of tonnages and horsepowers
- * lines up down the card rather than ragging against the right edge.
- */
 function SpecRow({ label, value }) {
   return (
     <div className="flex items-baseline justify-between gap-4 border-b border-line py-2.5 last:border-0">
@@ -33,9 +28,6 @@ function SpecRow({ label, value }) {
 function EquipmentCard({ item }) {
   return (
     <article className="panel flex h-full flex-col overflow-hidden">
-      {/* The photograph is ruled off the copy rather than bleeding into it, so
-          the card reads as a plate with a caption block under it instead of as
-          a picture with text floating beneath. */}
       {item.image && (
         <img
           src={item.image}
@@ -129,15 +121,7 @@ function WhatWeOperateSection() {
   );
 }
 
-/**
- * What the page shows while the fleet list is empty. The plate takes
- * md:order-first, so it leads on a wide screen and falls under the copy on a
- * narrow one, where the ask is still read first.
- *
- * The block is a sunken panel rather than a raised one: it sits on the page's
- * own white, so a cool ground inside a drawn edge reads as a well cut into the
- * section instead of a card laid on top of it.
- */
+// Shown while EquipmentConstants.json is empty.
 function SpecsOnRequestSection() {
   return (
     <section className="section-deferred bg-surface py-16 md:py-20">

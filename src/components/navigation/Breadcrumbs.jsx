@@ -1,13 +1,8 @@
 import { Link } from 'react-router-dom';
 import Icon from '../icons/Icon';
 
-/**
- * The trail from the home page to this one. It is the one navigation element a
- * search result renders in place of the URL, so the visible trail and the
- * BreadcrumbList the head carries name the same steps in the same order.
- *
- * The last crumb is the page being read, so it is text rather than a link.
- */
+/* Keep this trail the same as the page's BreadcrumbList: search results show that
+   list in place of the URL. */
 function Breadcrumbs({ trail }) {
   const crumbs = [{ name: 'Home', path: '/' }, ...trail];
   const last = crumbs.length - 1;

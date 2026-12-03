@@ -1,8 +1,5 @@
-/**
- * Shared definitions for the employment application. The form, the client-side
- * validator, and the email the API renders all read from here, so a field only
- * has to be described once.
- */
+// The form, the client validator and the email api/apply.js sends all read this
+// file, so describe each field once, here.
 
 export const APPLICATION_ENDPOINT = '/api/apply';
 
@@ -100,10 +97,8 @@ export const PROBATIONARY_TEXT =
   'Likewise, should you decide to resign, you may do so at any time without any negative effect ' +
   'on your employment record.';
 
-/**
- * Every employer block carries the same fields, so the form renders four copies
- * of this list and the email walks it back in the same order.
- */
+// The form renders one copy of these fields per employer slot, and the email
+// lists them in the same order.
 export const EMPLOYER_FIELDS = [
   { name: 'name', label: 'Employer and Supervisor Name' },
   { name: 'street', label: 'Street Address' },
@@ -121,10 +116,7 @@ export function emptyEmployer() {
   return Object.fromEntries(EMPLOYER_FIELDS.map((field) => [field.name, '']));
 }
 
-/**
- * Sections are declared as data so the email sent to the hiring inbox prints
- * the application in the same order the applicant filled it out.
- */
+// The email prints the application in this order, the same order as the form.
 export const SUMMARY_SECTIONS = [
   {
     title: 'Position',

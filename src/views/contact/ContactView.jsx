@@ -23,20 +23,14 @@ const HERO = {
 function PhoneCard() {
   return (
     <div className="relative overflow-hidden rounded-md bg-navy-900 p-8 text-white md:p-10">
-      {/* A column rather than a plain block. The eyebrow and the number are both
-          inline-level boxes — the label so it can carry its leader line, the
-          number so its hit area stops at the digits — so left in normal flow
-          they set on the same line and the label lands beside the number
-          instead of over it. */}
+      {/* A flex column: the label and the number are both inline, so without it
+          the label sits beside the number instead of above it. */}
       <div className="relative flex flex-col items-start">
         <span className="eyebrow eyebrow-on-dark">Call us</span>
         <a
           href={`tel:${PHONE_NUMBER}`}
           className="pressable group mt-5 inline-flex items-center gap-4 hover:text-red-400"
         >
-          {/* The tile answers the pointer on its edge and its ink rather than
-              by filling with red. A square that swaps its whole ground reads as
-              a second control, and this one is a mark beside the number. */}
           <span className="icon-tile-dark transition-colors duration-base ease-out group-hover:border-red-500 group-hover:text-red-400">
             <Icon name="phone" className="h-5 w-5" strokeWidth={1.5} />
           </span>
@@ -122,9 +116,8 @@ function ReachUsSection() {
 }
 
 function WhereWeWorkSection() {
-  /* The rule along the top does the work a change of ground colour does
-     elsewhere on the page. This section and the one above it are both cut from
-     `bg-surface`, so without a hairline the two run together as one band. */
+  /* The top border keeps this section apart from the one above: both use
+     `bg-surface`, so without it they look like one. */
   return (
     <section
       id="where-we-work"

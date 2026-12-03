@@ -1,33 +1,10 @@
 import { useEffect, useState } from 'react';
 
-// A chunk that arrives inside this window never gets a placeholder, so a fast
-// connection sees the page appear rather than a skeleton blinking in and out.
+// A chunk that loads within this time never shows the placeholder, so it does not flash.
 const PLACEHOLDER_DELAY_MS = 200;
 
-/**
- * The shape of a route while its chunk is in flight: the hero band, at the
- * height and on the ground the real one uses, with a bar where each of its
- * three lines will be.
- *
- * The band is reserved whether or not the bars have appeared, so nothing below
- * moves when the page itself renders.
- *
- * The placeholder also holds a viewport's worth of height beneath the band. A
- * route body is taller than its hero, so a placeholder that stops at the band
- * leaves the footer sitting a few hundred pixels down the screen, and the
- * arriving page drives it off the bottom, one shift large enough to carry the
- * route's whole layout-shift score on its own.
- *
- * `withCta` reserves the button row for the routes whose hero carries one. The
- * band centres its contents, so a placeholder that is short by the height of
- * that row starts half of it too low and the whole hero jumps on arrival.
- *
- * The fractional figures below are not arbitrary: each one is the measured
- * size or offset of the element it stands in for in HeroSection.jsx. They are
- * only correct for as long as that file's own spacing holds, so a change to the
- * hero's type step, leading or margins has to be carried across to the matching
- * bar here in the same pass.
- */
+/* The exact sizes below are measured from HeroSection.jsx so nothing shifts when the page
+   loads; change them when that file's spacing changes. `withCta` matches heroes with buttons. */
 function RouteFallback({ withCta = false }) {
   const [isVisible, setIsVisible] = useState(false);
 

@@ -147,8 +147,7 @@ function CareersView() {
   useScrollAnimation();
   const [selectedPosition, setSelectedPosition] = useState('');
 
-  // Remounting the form is what makes the position stick when an applicant
-  // picks a card, since the choice seeds the form's own state.
+  // Changing the key remounts the form, so a picked position replaces its starting state.
   const [formKey, setFormKey] = useState(0);
 
   const scrollToApplication = () => {

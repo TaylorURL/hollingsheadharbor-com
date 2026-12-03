@@ -52,14 +52,8 @@ function CallToActionBanner() {
   );
 }
 
-/**
- * The name, address, and phone printed below are the ones the LocalBusiness
- * markup publishes, character for character. Local search matches citations on
- * exact strings, so a second spelling of either splits one business into two.
- *
- * Children close the band from inside the footer element, so a rail that names
- * no colour of its own inherits this ground rather than the page body's.
- */
+/* Name, address and phone must match the LocalBusiness markup exactly: local search
+   treats a second spelling as a second business. Children render inside the footer's background. */
 function Footer({ children }) {
   return (
     <footer className="bg-surface">
