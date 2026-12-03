@@ -3,7 +3,7 @@ import SectionBadge from '../components/ui/SectionBadge';
 import Icon from '../components/ui/Icon';
 import Seo from '../components/ui/Seo';
 import { SHARE_IMAGE } from '../constants/seo/SEOConstants';
-import { SITE_ORIGIN } from '../constants/urls';
+import { SITE_ORIGIN } from '../constants/company/CompanyConstants';
 
 function NotFound() {
   return (

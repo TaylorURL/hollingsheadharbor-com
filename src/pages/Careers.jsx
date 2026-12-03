@@ -8,7 +8,7 @@ import positions from '../data/positions.json';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import Seo from '../components/ui/Seo';
 import { SHARE_IMAGE } from '../constants/seo/SEOConstants';
-import { SITE_ORIGIN } from '../constants/urls';
+import { SITE_ORIGIN } from '../constants/company/CompanyConstants';
 import useScrollAnimation from '../hooks/useScrollAnimation';
 
 const HERO = {

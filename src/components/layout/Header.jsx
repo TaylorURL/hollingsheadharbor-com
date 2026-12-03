@@ -10,7 +10,7 @@ import {
   PHONE_DISPLAY,
   PHONE_NUMBER,
   SOCIAL_LINKS,
-} from '../../constants/urls';
+} from '../../constants/company/CompanyConstants';
 
 const SCROLL_THRESHOLD_PX = 20;
 

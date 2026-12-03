@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Icon from '../ui/Icon';
-import { PHONE_DISPLAY, PHONE_NUMBER } from '../../constants/urls';
+import { PHONE_DISPLAY, PHONE_NUMBER } from '../../constants/company/CompanyConstants';
 
 /**
  * The two things a visitor on a phone came for, pinned where a thumb already

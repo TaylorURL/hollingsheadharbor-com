@@ -11,7 +11,7 @@ import {
   PHONE_DISPLAY,
   PHONE_NUMBER,
   SITE_ORIGIN,
-} from '../constants/urls';
+} from '../constants/company/CompanyConstants';
 import useScrollAnimation from '../hooks/useScrollAnimation';
 
 // The date the wording on this page last moved. A legal page with no date
