@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import Icon from '../ui/Icon';
+import Icon from '../icons/Icon';
 import { PHONE_DISPLAY, PHONE_NUMBER } from '../../constants/company/CompanyConstants';
 
 /**

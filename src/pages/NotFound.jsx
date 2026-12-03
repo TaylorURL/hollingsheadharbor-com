@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import SectionBadge from '../components/ui/SectionBadge';
-import Icon from '../components/ui/Icon';
+import Icon from '../components/icons/Icon';
 import Seo from '../components/ui/Seo';
 import { SHARE_IMAGE } from '../constants/seo/SEOConstants';
 import { SITE_ORIGIN } from '../constants/company/CompanyConstants';

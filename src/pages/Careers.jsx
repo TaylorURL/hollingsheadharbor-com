@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import HeroSection from '../components/ui/HeroSection';
 import SectionBadge from '../components/ui/SectionBadge';
-import Icon from '../components/ui/Icon';
+import Icon from '../components/icons/Icon';
 import ApplicationForm from '../components/application/ApplicationForm';
 import positions from '../constants/careers/PositionConstants.json';
 import Breadcrumbs from '../components/ui/Breadcrumbs';

@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import Icon from '../ui/Icon';
+import Icon from '../icons/Icon';
 
 const CONTROL_IDLE = 'focus:border-accent focus:ring-accent/30';
 const CONTROL_INVALID =

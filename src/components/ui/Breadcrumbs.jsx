@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import Icon from './Icon';
+import Icon from '../icons/Icon';
 
 /**
  * The trail from the home page to this one. It is the one navigation element a

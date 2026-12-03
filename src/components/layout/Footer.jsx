@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import Icon from '../ui/Icon';
+import Icon from '../icons/Icon';
 import { SITE_NAV } from '../../constants/navigation/NavigationConstants';
 import {
   BUSINESS_LEGAL_NAME,
