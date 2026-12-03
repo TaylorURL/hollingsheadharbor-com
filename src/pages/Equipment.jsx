@@ -8,7 +8,7 @@ import { PHONE_DISPLAY, PHONE_NUMBER, SITE_ORIGIN } from '../constants/company/C
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import Seo from '../components/ui/Seo';
 import { SHARE_IMAGE } from '../constants/seo/SEOConstants';
-import useScrollAnimation from '../hooks/useScrollAnimation';
+import useScrollAnimation from '../hooks/scroll/useScrollAnimation';
 
 const HERO = {
   title: 'Equipment',

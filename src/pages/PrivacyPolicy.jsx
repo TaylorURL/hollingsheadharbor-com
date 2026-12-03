@@ -10,7 +10,7 @@ import {
   PHONE_NUMBER,
   SITE_ORIGIN,
 } from '../constants/company/CompanyConstants';
-import useScrollAnimation from '../hooks/useScrollAnimation';
+import useScrollAnimation from '../hooks/scroll/useScrollAnimation';
 
 // The date the wording on this page last moved. A legal page with no date
 // leaves a reader unable to tell which version they agreed to.
