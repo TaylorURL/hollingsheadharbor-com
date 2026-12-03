@@ -10,7 +10,7 @@ import {
   PHONE_NUMBER,
   SOCIAL_LINKS,
 } from '../../constants/company/CompanyConstants';
-import { currentYear } from '../../lib/localTime';
+import { currentYear } from '../../utils/time/LocalTimeUtility';
 
 const LEGAL_LINKS = [
   { to: '/privacy-policy', label: 'Privacy Policy' },
