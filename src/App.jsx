@@ -15,7 +15,7 @@ import { withBuildRefresh } from './utils/loading/ChunkRecoveryUtility';
  * over a chunk that has simply been renamed.
  */
 const HomeView = lazy(withBuildRefresh(() => import('./views/home/HomeView')));
-const About = lazy(withBuildRefresh(() => import('./pages/About')));
+const AboutView = lazy(withBuildRefresh(() => import('./views/about/AboutView')));
 const Equipment = lazy(withBuildRefresh(() => import('./pages/Equipment')));
 const Careers = lazy(withBuildRefresh(() => import('./pages/Careers')));
 const Contact = lazy(withBuildRefresh(() => import('./pages/Contact')));
@@ -59,7 +59,7 @@ function App() {
             path="about"
             element={
               <RouteView routeKey="about">
-                <About />
+                <AboutView />
               </RouteView>
             }
           />
