@@ -9,7 +9,7 @@ import {
   PHONE_DISPLAY,
   PHONE_NUMBER,
   SITE_ORIGIN,
-} from '../../constants/company/CompanyConstants';
+} from '../../constants/companies/CompanyConstants';
 import useScrollAnimation from '../../hooks/scroll/useScrollAnimation';
 
 // Update when the wording changes, so a reader knows which version they agreed to.

@@ -4,7 +4,11 @@ import SectionBadge from '../../components/page-bands/SectionBadge';
 import Icon from '../../components/icons/Icon';
 import ArtPlate from '../../components/art/ArtPlate';
 import equipment from '../../constants/equipment/EquipmentConstants.json';
-import { PHONE_DISPLAY, PHONE_NUMBER, SITE_ORIGIN } from '../../constants/company/CompanyConstants';
+import {
+  PHONE_DISPLAY,
+  PHONE_NUMBER,
+  SITE_ORIGIN,
+} from '../../constants/companies/CompanyConstants';
 import Breadcrumbs from '../../components/navigation/Breadcrumbs';
 import SEO from '../../components/seo/SEO';
 import { SHARE_IMAGE } from '../../constants/seo/SEOConstants';

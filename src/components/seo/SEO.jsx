@@ -5,7 +5,7 @@ import {
   breadcrumbGraph,
   pageGraph,
 } from '../../constants/seo/SEOConstants';
-import { BUSINESS_NAME } from '../../constants/company/CompanyConstants';
+import { BUSINESS_NAME } from '../../constants/companies/CompanyConstants';
 
 const MANAGED = 'data-seo';
 

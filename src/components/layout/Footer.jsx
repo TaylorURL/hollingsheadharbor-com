@@ -9,7 +9,7 @@ import {
   PHONE_DISPLAY,
   PHONE_NUMBER,
   SOCIAL_LINKS,
-} from '../../constants/company/CompanyConstants';
+} from '../../constants/companies/CompanyConstants';
 import { currentYear } from '../../utils/time/LocalTimeUtility';
 
 const LEGAL_LINKS = [

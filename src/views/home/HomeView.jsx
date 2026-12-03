@@ -6,7 +6,7 @@ import ArtPlate from '../../components/art/ArtPlate';
 import useScrollAnimation from '../../hooks/scroll/useScrollAnimation';
 import SEO from '../../components/seo/SEO';
 import { HOME_DESCRIPTION, HOME_TITLE, SHARE_IMAGE } from '../../constants/seo/SEOConstants';
-import { SERVICE_AREAS, SITE_ORIGIN } from '../../constants/company/CompanyConstants';
+import { SERVICE_AREAS, SITE_ORIGIN } from '../../constants/companies/CompanyConstants';
 import HARBORS from '../../constants/harbors/HarborConstants.json';
 
 const HERO = {

@@ -10,7 +10,7 @@ import {
   SERVICE_AREAS,
   SITE_ORIGIN,
   SOCIAL_LINKS,
-} from '../company/CompanyConstants';
+} from '../companies/CompanyConstants';
 
 export const SHARE_IMAGE = `${SITE_ORIGIN}/og-image.jpg`;
 export const LOGO_URL = `${SITE_ORIGIN}/logo.png`;

@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { SITE_ROUTES } from './src/constants/seo/SEOConstants.js';
-import { SITE_ORIGIN } from './src/constants/company/CompanyConstants.js';
+import { SITE_ORIGIN } from './src/constants/companies/CompanyConstants.js';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
 

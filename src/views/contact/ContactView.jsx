@@ -9,7 +9,7 @@ import {
   PHONE_NUMBER,
   SERVICE_AREAS,
   SITE_ORIGIN,
-} from '../../constants/company/CompanyConstants';
+} from '../../constants/companies/CompanyConstants';
 import Breadcrumbs from '../../components/navigation/Breadcrumbs';
 import SEO from '../../components/seo/SEO';
 import { SHARE_IMAGE } from '../../constants/seo/SEOConstants';

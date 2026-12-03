@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Icon from '../icons/Icon';
-import { PHONE_DISPLAY, PHONE_NUMBER } from '../../constants/company/CompanyConstants';
+import { PHONE_DISPLAY, PHONE_NUMBER } from '../../constants/companies/CompanyConstants';
 
 /* The rail is fixed, so the spacer keeps the end of the page out from under it.
    Both use --rail-offset; change the height there. */
