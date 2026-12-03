@@ -26,7 +26,7 @@ Every section and field is described once in `src/constants/applications/Applica
 
 ## The map
 
-`npm run map` draws `src/data/service-map.json` from Census Bureau outlines (us-atlas) and `harbors.json`, on the same projection the illustrations use. The atlas is downloaded when it runs and only the small output is committed. Rerun it after editing `harbors.json`.
+`npm run map` draws `src/constants/harbors/ServiceMapConstants.json` from Census Bureau outlines (us-atlas) and `harbors.json`, on the same projection the illustrations use. The atlas is downloaded when it runs and only the small output is committed. Rerun it after editing `harbors.json`.
 
 ```bash
 npm install

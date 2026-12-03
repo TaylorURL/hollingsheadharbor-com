@@ -1,5 +1,5 @@
 /**
- * Draws src/data/service-map.json: the land and the six service states as
+ * Draws src/constants/harbors/ServiceMapConstants.json: the land and the six service states as
  * SVG paths on the 320x200 plate every ArtPlate is set on, and the harbors
  * from src/constants/harbors/HarborConstants.json projected onto the same plate.
  *
@@ -15,7 +15,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const ATLAS = 'https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json';
 const HARBORS_FILE = new URL('../src/constants/harbors/HarborConstants.json', import.meta.url);
-const OUT = new URL('../src/data/service-map.json', import.meta.url);
+const OUT = new URL('../src/constants/harbors/ServiceMapConstants.json', import.meta.url);
 
 const W = 320;
 const H = 200;

@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import SERVICE_MAP from '../../data/service-map.json';
+import SERVICE_MAP from '../../constants/harbors/ServiceMapConstants.json';
 
 /*
  * The drawn plates. Every one is set on the same 320x200 ground, which is what
@@ -34,7 +34,7 @@ const WHITE = 'rgb(var(--white))';
 const HULL = 'rgb(var(--hull))';
 
 /* The one plate that is not drawn by hand. The coastline, the six states and
-   the harbors are read from src/data/service-map.json, which
+   the harbors are read from src/constants/harbors/ServiceMapConstants.json, which
    scripts/build-service-map.mjs projects from public-domain Census outlines
    and the harbor list, so the map moves when a harbor does and never has to
    be redrawn.
