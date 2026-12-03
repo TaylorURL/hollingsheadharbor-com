@@ -6,7 +6,7 @@ import ArtPlate from '../components/art/ArtPlate';
 import equipment from '../constants/equipment/EquipmentConstants.json';
 import { PHONE_DISPLAY, PHONE_NUMBER, SITE_ORIGIN } from '../constants/company/CompanyConstants';
 import Breadcrumbs from '../components/navigation/Breadcrumbs';
-import Seo from '../components/ui/Seo';
+import SEO from '../components/seo/SEO';
 import { SHARE_IMAGE } from '../constants/seo/SEOConstants';
 import useScrollAnimation from '../hooks/scroll/useScrollAnimation';
 
@@ -171,7 +171,7 @@ function Equipment() {
 
   return (
     <div className="page-enter">
-      <Seo
+      <SEO
         meta={{
           title: 'Equipment | Hollingshead Harbor Towboats and Barges',
           description:

@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom';
 import SectionBadge from '../components/page-bands/SectionBadge';
 import Icon from '../components/icons/Icon';
-import Seo from '../components/ui/Seo';
+import SEO from '../components/seo/SEO';
 import { SHARE_IMAGE } from '../constants/seo/SEOConstants';
 import { SITE_ORIGIN } from '../constants/company/CompanyConstants';
 
 function NotFound() {
   return (
     <section className="page-enter relative flex min-h-dvh items-center overflow-hidden bg-hull-deep pt-[var(--header-offset-wide)]">
-      <Seo
+      <SEO
         meta={{
           title: 'Page Not Found | Hollingshead Harbor',
           description:

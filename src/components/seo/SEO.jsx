@@ -50,7 +50,7 @@ function jsonLd(id, data) {
  * document: a head written once in index.html would describe the home page on
  * every route a visitor navigates to.
  */
-function Seo({ meta: routeMeta }) {
+function SEO({ meta: routeMeta }) {
   const { title, description, canonical, openGraph, breadcrumb, noindex } = routeMeta;
   const ogType = openGraph?.type ?? 'website';
   const ogImage = openGraph?.image ?? SHARE_IMAGE;
@@ -99,4 +99,4 @@ function Seo({ meta: routeMeta }) {
   return null;
 }
 
-export default Seo;
+export default SEO;

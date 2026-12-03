@@ -11,7 +11,7 @@ import {
   SITE_ORIGIN,
 } from '../constants/company/CompanyConstants';
 import Breadcrumbs from '../components/navigation/Breadcrumbs';
-import Seo from '../components/ui/Seo';
+import SEO from '../components/seo/SEO';
 import { SHARE_IMAGE } from '../constants/seo/SEOConstants';
 import useScrollAnimation from '../hooks/scroll/useScrollAnimation';
 
@@ -192,7 +192,7 @@ function Contact() {
 
   return (
     <div className="page-enter">
-      <Seo
+      <SEO
         meta={{
           title: 'Contact Hollingshead Harbor | Call or Email Us',
           description:

@@ -6,7 +6,7 @@ import Icon from '../components/icons/Icon';
 import ApplicationForm from '../components/application/ApplicationForm';
 import positions from '../constants/careers/PositionConstants.json';
 import Breadcrumbs from '../components/navigation/Breadcrumbs';
-import Seo from '../components/ui/Seo';
+import SEO from '../components/seo/SEO';
 import { SHARE_IMAGE } from '../constants/seo/SEOConstants';
 import { SITE_ORIGIN } from '../constants/company/CompanyConstants';
 import useScrollAnimation from '../hooks/scroll/useScrollAnimation';
@@ -163,7 +163,7 @@ function Careers() {
 
   return (
     <div className="page-enter">
-      <Seo
+      <SEO
         meta={{
           title: 'Careers | Wheelman and Deckhand Jobs on the Water',
           description:

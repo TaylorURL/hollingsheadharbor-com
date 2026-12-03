@@ -2,7 +2,7 @@ import HeroSection from '../components/page-bands/HeroSection';
 import SectionBadge from '../components/page-bands/SectionBadge';
 import Icon from '../components/icons/Icon';
 import Breadcrumbs from '../components/navigation/Breadcrumbs';
-import Seo from '../components/ui/Seo';
+import SEO from '../components/seo/SEO';
 import { SHARE_IMAGE } from '../constants/seo/SEOConstants';
 import {
   CONTACT_EMAIL,
@@ -156,7 +156,7 @@ function PrivacyPolicy() {
 
   return (
     <div className="page-enter">
-      <Seo
+      <SEO
         meta={{
           title: 'Privacy Policy | Hollingshead Harbor',
           description:

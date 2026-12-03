@@ -4,7 +4,7 @@ import SectionBadge from '../components/page-bands/SectionBadge';
 import Icon from '../components/icons/Icon';
 import ArtPlate from '../components/art/ArtPlate';
 import useScrollAnimation from '../hooks/scroll/useScrollAnimation';
-import Seo from '../components/ui/Seo';
+import SEO from '../components/seo/SEO';
 import { HOME_DESCRIPTION, HOME_TITLE, SHARE_IMAGE } from '../constants/seo/SEOConstants';
 import { SERVICE_AREAS, SITE_ORIGIN } from '../constants/company/CompanyConstants';
 import HARBORS from '../constants/harbors/HarborConstants.json';
@@ -329,7 +329,7 @@ function Home() {
 
   return (
     <div className="page-enter">
-      <Seo
+      <SEO
         meta={{
           title: HOME_TITLE,
           description: HOME_DESCRIPTION,
