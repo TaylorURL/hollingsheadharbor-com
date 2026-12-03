@@ -16,7 +16,7 @@ import { withBuildRefresh } from './utils/loading/ChunkRecoveryUtility';
  */
 const HomeView = lazy(withBuildRefresh(() => import('./views/home/HomeView')));
 const AboutView = lazy(withBuildRefresh(() => import('./views/about/AboutView')));
-const Equipment = lazy(withBuildRefresh(() => import('./pages/Equipment')));
+const EquipmentView = lazy(withBuildRefresh(() => import('./views/equipment/EquipmentView')));
 const CareersView = lazy(withBuildRefresh(() => import('./views/careers/CareersView')));
 const ContactView = lazy(withBuildRefresh(() => import('./views/contact/ContactView')));
 const PrivacyPolicy = lazy(withBuildRefresh(() => import('./pages/PrivacyPolicy')));
@@ -67,7 +67,7 @@ function App() {
             path="equipment"
             element={
               <RouteView routeKey="equipment">
-                <Equipment />
+                <EquipmentView />
               </RouteView>
             }
           />

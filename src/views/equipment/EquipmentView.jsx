@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom';
-import HeroSection from '../components/page-bands/HeroSection';
-import SectionBadge from '../components/page-bands/SectionBadge';
-import Icon from '../components/icons/Icon';
-import ArtPlate from '../components/art/ArtPlate';
-import equipment from '../constants/equipment/EquipmentConstants.json';
-import { PHONE_DISPLAY, PHONE_NUMBER, SITE_ORIGIN } from '../constants/company/CompanyConstants';
-import Breadcrumbs from '../components/navigation/Breadcrumbs';
-import SEO from '../components/seo/SEO';
-import { SHARE_IMAGE } from '../constants/seo/SEOConstants';
-import useScrollAnimation from '../hooks/scroll/useScrollAnimation';
+import HeroSection from '../../components/page-bands/HeroSection';
+import SectionBadge from '../../components/page-bands/SectionBadge';
+import Icon from '../../components/icons/Icon';
+import ArtPlate from '../../components/art/ArtPlate';
+import equipment from '../../constants/equipment/EquipmentConstants.json';
+import { PHONE_DISPLAY, PHONE_NUMBER, SITE_ORIGIN } from '../../constants/company/CompanyConstants';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs';
+import SEO from '../../components/seo/SEO';
+import { SHARE_IMAGE } from '../../constants/seo/SEOConstants';
+import useScrollAnimation from '../../hooks/scroll/useScrollAnimation';
 
 const HERO = {
   title: 'Equipment',
@@ -166,7 +166,7 @@ function SpecsOnRequestSection() {
   );
 }
 
-function Equipment() {
+function EquipmentView() {
   useScrollAnimation();
 
   return (
@@ -191,4 +191,4 @@ function Equipment() {
   );
 }
 
-export default Equipment;
+export default EquipmentView;
