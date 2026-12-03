@@ -1,16 +1,5 @@
-/**
- * Draws src/constants/harbors/ServiceMapConstants.json: the land and the six service states as
- * SVG paths on the 320x200 plate every ArtPlate is set on, and the harbors
- * from src/constants/harbors/HarborConstants.json projected onto the same plate.
- *
- * The outlines come from us-atlas, which is the Census Bureau's cartographic
- * boundary file, so they are public domain and nothing here is traced from a
- * map somebody owns. The atlas is fetched when this runs and not kept: the
- * output is small and checked in, and this script is how it is regenerated
- * when a harbor is added or the framing moves.
- *
- *   node scripts/build-service-map.mjs
- */
+/* Writes src/constants/harbors/ServiceMapConstants.json from public-domain Census outlines
+   (us-atlas, downloaded each run) and HarborConstants.json. Rerun with `npm run map`. */
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const ATLAS = 'https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json';
@@ -20,30 +9,22 @@ const OUT = new URL('../src/constants/harbors/ServiceMapConstants.json', import.
 const W = 320;
 const H = 200;
 
-// The window onto the map. Longitude from the middle of Texas to the
-// Carolina coast, latitude from the Florida peninsula to the top of the
-// Michigan mitten, so every harbor sits inside with the water that reaches
-// it: the Gulf, the Tennessee and Cumberland, and the lower Great Lakes. The
-// span is set so the frame comes out at the plate's own 8:5.
+// Frames every harbor and its waters at the plate's 8:5 shape; a harbor outside it
+// stops the script below.
 const LON = [-104.6, -73.4];
 const LAT = [27.4, 43.2];
 
-// Plate carree with the longitude scale corrected at the middle latitude, so
-// the region is not stretched sideways. At this size a true conic projection
-// would move nothing by more than a pixel.
+// Flat projection scaled at the middle latitude; a true conic would differ by under a pixel.
 const MID = (LAT[0] + LAT[1]) / 2;
 const SX = W / (LON[1] - LON[0]);
 const SY = SX / Math.cos((MID * Math.PI) / 180);
 const project = ([lon, lat]) => [(lon - LON[0]) * SX, (LAT[1] - lat) * SY];
 
-// The clip is a little wider than the plate so a coastline that leaves the
-// frame does so under the plate's own clip rather than at a visible edge.
+// Wider than the plate, so ArtPlate's own clip hides where coastlines are cut.
 const BLEED = 6;
 const CLIP = [-BLEED, -BLEED, W + BLEED, H + BLEED];
 
-// Anything under this many pixels of detail is thrown away. The plate is 320
-// wide; a coastline drawn finer than half a pixel is data the reader cannot
-// see and the bundle still has to carry.
+// In plate pixels: detail finer than half a pixel can't be seen, so it is dropped.
 const TOLERANCE = 0.5;
 
 const STATES = { AL: 'Alabama', FL: 'Florida', MI: 'Michigan', OH: 'Ohio', TN: 'Tennessee', TX: 'Texas' };
@@ -181,10 +162,7 @@ function clipLine(points) {
   return runs;
 }
 
-// Every border of the service states drawn once. A state's own ring carries
-// the border it shares with its neighbour, so stroking each state doubles
-// the shared lines; the arcs are shared in the topology, and taking each one
-// once gives a line of one weight everywhere.
+// Each border arc once: stroking every state would draw shared borders twice as thick.
 function meshOf(geometries) {
   const seen = new Set();
   const parts = [];

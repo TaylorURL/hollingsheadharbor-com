@@ -1,10 +1,5 @@
-/**
- * The palette is not defined here. Every value comes from the token block in
- * src/styles/index.css, which is the one place a colour, radius, shadow, or layer is
- * written down — so the dark and gray themes redefine one file and this config
- * follows. Tokens hold space-separated RGB channels, which is what lets an
- * opacity modifier such as `bg-surface/60` apply to a variable.
- */
+// Colours are set in src/styles/index.css, not here. Tokens are RGB channels so
+// opacity modifiers like `bg-surface/60` work.
 const channel = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 
 const ramp = (prefix, steps) =>
@@ -47,9 +42,7 @@ export default {
           strong: channel('accent-strong'),
           contrast: channel('accent-contrast'),
         },
-        // The hairlines arrive already mixed, as the theme's ink at low alpha,
-        // so they are referenced whole rather than as channels: there is no
-        // second opacity to apply to a value that is already an alpha.
+        // Already see-through colours, not channels, so opacity modifiers don't apply.
         line: {
           DEFAULT: 'var(--line)',
           strong: 'var(--line-strong)',
@@ -62,11 +55,8 @@ export default {
         },
       },
 
-      // Archivo sets the headings and Inter sets everything a reader reads at
-      // length. Both are grotesques, which is the register the inland-marine
-      // trade is written in; a display serif reads as consumer-facing beside
-      // it. Archivo falls back to Inter rather than to the system stack, so a
-      // heading waiting on its face is already set in a face the document has.
+      // Archivo falls back to Inter, so a heading waiting on its font already uses one
+      // the page has.
       fontFamily: {
         sans: ['Inter', 'Inter Fallback', 'system-ui', '-apple-system', 'sans-serif'],
         display: ['Archivo', 'Inter', 'Inter Fallback', 'system-ui', 'sans-serif'],
@@ -79,9 +69,6 @@ export default {
         caption: ['0.75rem', { lineHeight: '1.125rem', letterSpacing: '0em', fontWeight: '400' }],
         label: ['0.8125rem', { lineHeight: '1.25rem', letterSpacing: '0em', fontWeight: '600' }],
         prose: ['0.9375rem', { lineHeight: '1.6', letterSpacing: '0em', fontWeight: '400' }],
-        // The sentence under a heading. One step above body and no more: a lead
-        // set at 18px with relaxed leading is a brochure paragraph, and the
-        // whole page tips soft the moment eleven sections open with one.
         lead: ['1.0625rem', { lineHeight: '1.55', letterSpacing: '-0.003em', fontWeight: '400' }],
         control: [
           'var(--control-font-size)',
@@ -111,12 +98,8 @@ export default {
         full: 'var(--radius-full)',
       },
 
-      // Almost nothing. A card on this site is held by its border, not by the
-      // distance it floats: the shadow is one hairline of contact and a two
-      // pixel spread, which is what a plate laid on a plate looks like. These
-      // are for the elements that genuinely stand off the page — the fixed bar,
-      // the mobile rail, the back-to-top button — and a static card should be
-      // carrying `panel` instead of either of them.
+      // Only for things that float: the fixed header, the mobile rail, back-to-top.
+      // A static card uses `panel` instead.
       boxShadow: {
         card: '0 1px 1px rgb(var(--shadow-ink) / 0.04), 0 1px 3px -1px rgb(var(--shadow-ink) / 0.07)',
         'card-hover':
@@ -143,12 +126,6 @@ export default {
         toast: 'var(--z-toast)',
       },
 
-      // The dark ground a band is cut from. It runs top to bottom rather than on
-      // the diagonal, and between two steps rather than three: a plate lit from
-      // above is lighter at its top edge, and that is the whole of the effect
-      // being reached for. A 135-degree three-stop wash is a decoration laid
-      // over a panel, and it reads as one the moment a photograph or a drawn
-      // plate sits next to it.
       backgroundImage: {
         'hull-deep': 'linear-gradient(180deg, rgb(var(--hull-mid)) 0%, rgb(var(--hull)) 100%)',
       },
