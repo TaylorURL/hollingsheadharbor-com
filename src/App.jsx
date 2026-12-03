@@ -18,7 +18,7 @@ const HomeView = lazy(withBuildRefresh(() => import('./views/home/HomeView')));
 const AboutView = lazy(withBuildRefresh(() => import('./views/about/AboutView')));
 const Equipment = lazy(withBuildRefresh(() => import('./pages/Equipment')));
 const CareersView = lazy(withBuildRefresh(() => import('./views/careers/CareersView')));
-const Contact = lazy(withBuildRefresh(() => import('./pages/Contact')));
+const ContactView = lazy(withBuildRefresh(() => import('./views/contact/ContactView')));
 const PrivacyPolicy = lazy(withBuildRefresh(() => import('./pages/PrivacyPolicy')));
 const Terms = lazy(withBuildRefresh(() => import('./pages/Terms')));
 const NotFound = lazy(withBuildRefresh(() => import('./pages/NotFound')));
@@ -83,7 +83,7 @@ function App() {
             path="contact"
             element={
               <RouteView routeKey="contact">
-                <Contact />
+                <ContactView />
               </RouteView>
             }
           />

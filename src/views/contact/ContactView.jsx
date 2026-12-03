@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import HeroSection from '../components/page-bands/HeroSection';
-import SectionBadge from '../components/page-bands/SectionBadge';
-import Icon from '../components/icons/Icon';
+import HeroSection from '../../components/page-bands/HeroSection';
+import SectionBadge from '../../components/page-bands/SectionBadge';
+import Icon from '../../components/icons/Icon';
 import {
   CONTACT_EMAIL,
   OFFICES,
@@ -9,11 +9,11 @@ import {
   PHONE_NUMBER,
   SERVICE_AREAS,
   SITE_ORIGIN,
-} from '../constants/company/CompanyConstants';
-import Breadcrumbs from '../components/navigation/Breadcrumbs';
-import SEO from '../components/seo/SEO';
-import { SHARE_IMAGE } from '../constants/seo/SEOConstants';
-import useScrollAnimation from '../hooks/scroll/useScrollAnimation';
+} from '../../constants/company/CompanyConstants';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs';
+import SEO from '../../components/seo/SEO';
+import { SHARE_IMAGE } from '../../constants/seo/SEOConstants';
+import useScrollAnimation from '../../hooks/scroll/useScrollAnimation';
 
 const HERO = {
   title: 'Contact us',
@@ -187,7 +187,7 @@ function HiringSection() {
   );
 }
 
-function Contact() {
+function ContactView() {
   useScrollAnimation();
 
   return (
@@ -213,4 +213,4 @@ function Contact() {
   );
 }
 
-export default Contact;
+export default ContactView;
