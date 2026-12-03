@@ -4,7 +4,7 @@ import HeroSection from '../components/ui/HeroSection';
 import SectionBadge from '../components/ui/SectionBadge';
 import Icon from '../components/ui/Icon';
 import ApplicationForm from '../components/application/ApplicationForm';
-import positions from '../data/positions.json';
+import positions from '../constants/careers/PositionConstants.json';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import Seo from '../components/ui/Seo';
 import { SHARE_IMAGE } from '../constants/seo/SEOConstants';
