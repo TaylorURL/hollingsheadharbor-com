@@ -14,7 +14,6 @@ const GROUND = 0.06;
 const RED = 'rgb(var(--accent-contrast))';
 const SAND = 'rgb(var(--sand-400))';
 const WHITE = 'rgb(var(--white))';
-const HULL = 'rgb(var(--hull))';
 
 /* The network map comes from ServiceMapConstants.json, made by `npm run map`; rerun it
    after editing harbors. Borders are drawn once so shared borders are not drawn twice as thick. */
