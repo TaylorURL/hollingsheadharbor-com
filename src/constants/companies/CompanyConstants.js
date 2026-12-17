@@ -10,6 +10,14 @@ export const TWITTER_URL = 'https://x.com/SRMCONCRETE';
 export const LINKEDIN_URL = 'https://www.linkedin.com/company/srmconcrete';
 export const FACEBOOK_URL = 'https://www.facebook.com/srmconcrete/';
 
+// The company object the analytics-tracker reads for social data. It must exist
+// for the external Supabase function to run without throwing `ok is not defined`.
+export const ok = {
+  FACEBOOK_URL,
+  TWITTER_URL,
+  LINKEDIN_URL,
+};
+
 // The one number the site publishes. Every phone link reads from here.
 export const PHONE_NUMBER = '8327414125';
 export const PHONE_DISPLAY = '(832) 741-4125';
