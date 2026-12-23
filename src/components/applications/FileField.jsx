@@ -25,7 +25,7 @@ export function FileField({ name, label, file, onChange, accept, hint, error }) 
           className="sr-only"
         />
         {file ? (
-          <span className="flex items-center gap-2 text-sm text-ink-muted">
+          <span className="flex items-center gap-2 text-base text-ink-muted">
             {file.name}
             <button
               type="button"
@@ -37,7 +37,7 @@ export function FileField({ name, label, file, onChange, accept, hint, error }) 
             </button>
           </span>
         ) : (
-          <span className="text-sm text-ink-muted">No file chosen</span>
+          <span className="text-base text-ink-muted">No file chosen</span>
         )}
       </div>
     </FieldShell>

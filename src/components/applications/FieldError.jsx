@@ -7,7 +7,7 @@ export function FieldError({ id, announce, children }) {
     <p
       id={id}
       role={announce ? 'alert' : undefined}
-      className="mt-2 flex items-center gap-2 text-xs font-medium text-danger-ink"
+      className="mt-2 flex items-center gap-2 text-caption font-medium text-danger-ink"
     >
       <Icon name="close" className="h-4 w-4 shrink-0" />
       {children}

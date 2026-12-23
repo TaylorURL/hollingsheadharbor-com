@@ -5,6 +5,7 @@ import {
   BUSINESS_LEGAL_NAME,
   BUSINESS_NAME,
   CONTACT_EMAIL,
+  MAIN_WEBSITE_URL,
   OFFICES,
   PHONE_DISPLAY,
   PHONE_NUMBER,
@@ -17,125 +18,109 @@ const LEGAL_LINKS = [
   { to: '/terms', label: 'Terms of Use' },
 ];
 
-function SocialLink({ href, label, icon }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={label}
-      className="pressable flex h-10 w-10 items-center justify-center rounded-sm border border-line bg-surface-cool text-accent hover:border-line-strong hover:text-accent-contrast"
-    >
-      <Icon name={icon} className="h-5 w-5" />
-    </a>
-  );
-}
-
-function CallToActionBanner() {
-  return (
-    <div className="relative overflow-hidden bg-navy-900 text-white">
-      <div className="container-page relative flex flex-col items-center justify-between gap-6 py-12 md:flex-row">
-        <div className="text-center md:text-left">
-          <span className="eyebrow eyebrow-on-dark">Now hiring</span>
-          <h2 className="mt-3 section-title text-white">Wheelmen and deckhands</h2>
-          <p className="mt-2 text-prose text-white/70">Apply online in about fifteen minutes.</p>
-        </div>
-        <Link to="/careers" className="btn-primary group">
-          Apply for a Job
-          <Icon
-            name="arrow-right"
-            className="h-4 w-4 transition-transform duration-base ease-out group-hover:translate-x-0.5"
-          />
-        </Link>
-      </div>
-    </div>
-  );
-}
+const LINK = 'pressable underline-offset-4 hover:underline';
+const TAP_ROW = 'inline-flex min-h-control items-center md:min-h-0';
 
 /* Name, address and phone must match the LocalBusiness markup exactly: local search
    treats a second spelling as a second business. Children render inside the footer's background. */
 function Footer({ children }) {
   return (
-    <footer className="bg-surface">
-      <CallToActionBanner />
-
-      <div className="border-t-4 border-red-600">
-        <div className="container-page py-12">
-          <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
-            <div className="max-w-sm">
-              <img
-                src="/logo.png"
-                srcSet="/logo-380.png 380w, /logo.png 760w"
-                sizes="200px"
-                alt={BUSINESS_NAME}
-                width="760"
-                height="200"
-                loading="lazy"
-                decoding="async"
-                className="h-14 w-auto"
-              />
-              <p className="mt-5 text-prose text-ink-muted">
-                Moving bulk cargo through 13 harbors across 6 states. The marine arm of SRM,
-                family-owned since 1999.
-              </p>
-              <div className="mt-6 flex gap-3">
-                {SOCIAL_LINKS.map((link) => (
-                  <SocialLink key={link.label} {...link} />
-                ))}
-              </div>
-            </div>
-
-            <nav
-              aria-label="Footer"
-              className="flex flex-wrap gap-x-8 gap-y-3 text-label text-ink-body lg:justify-end"
-            >
-              {SITE_NAV.map((link) => (
-                <Link key={link.to} to={link.to} className="pressable hover:text-accent-contrast">
-                  {link.label}
-                </Link>
-              ))}
-              {LEGAL_LINKS.map((link) => (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  className="pressable font-medium text-ink-muted hover:text-accent-contrast"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
-          </div>
-
-          <div className="mt-12 border-t border-line pt-8">
-            <p className="text-label text-ink">{BUSINESS_LEGAL_NAME}</p>
-            <div className="mt-4 flex flex-col gap-x-8 gap-y-3 text-caption text-ink-muted sm:flex-row sm:flex-wrap">
-              {OFFICES.map((office) => (
-                <address key={office.id} className="not-italic">
-                  <span className="font-semibold text-ink-body">{office.name}: </span>
-                  {office.addressLines.join(', ')}
-                </address>
-              ))}
+    <footer className="border-t border-line bg-surface">
+      <div className="container-page grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_auto] lg:gap-12 lg:py-14">
+        <div className="max-w-sm">
+          <img
+            src="/logo.png"
+            srcSet="/logo-380.png 380w, /logo.png 760w"
+            sizes="190px"
+            alt={BUSINESS_NAME}
+            width="760"
+            height="200"
+            loading="lazy"
+            decoding="async"
+            className="h-[50px] w-auto"
+          />
+          <p className="mt-5 text-prose text-ink-muted">
+            Moving bulk cargo through 13 harbors across 6 states. The marine arm of SRM,
+            family-owned since 1999.
+          </p>
+          <div className="-ml-3 mt-3 flex">
+            {SOCIAL_LINKS.map((link) => (
               <a
-                href={`tel:${PHONE_NUMBER}`}
-                className="pressable font-semibold text-accent hover:text-accent-contrast"
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={link.label}
+                className="pressable flex h-11 w-11 items-center justify-center rounded-sm text-accent hover:bg-surface-accent"
               >
-                {PHONE_DISPLAY}
+                <Icon name={link.icon} className="h-5 w-5" />
               </a>
-              <a href={`mailto:${CONTACT_EMAIL}`} className="pressable hover:text-accent-contrast">
-                {CONTACT_EMAIL}
-              </a>
-            </div>
+            ))}
           </div>
         </div>
+
+        <div>
+          <p className="text-base font-semibold text-ink">{BUSINESS_LEGAL_NAME}</p>
+          <p className="mt-1 md:mt-3">
+            <a
+              href={`tel:${PHONE_NUMBER}`}
+              className={`${LINK} ${TAP_ROW} font-semibold text-accent`}
+            >
+              {PHONE_DISPLAY}
+            </a>
+          </p>
+          <p className="md:mt-2">
+            <a href={`mailto:${CONTACT_EMAIL}`} className={`${LINK} ${TAP_ROW} text-ink-body`}>
+              {CONTACT_EMAIL}
+            </a>
+          </p>
+        </div>
+
+        <div className="space-y-5">
+          {OFFICES.map((office) => (
+            <address key={office.id} className="not-italic text-ink-body">
+              <span className="block font-semibold text-ink">{office.name}</span>
+              {office.addressLines.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </address>
+          ))}
+        </div>
+
+        <nav aria-label="Footer">
+          <ul className="grid grid-cols-2 gap-x-8 md:block md:space-y-2">
+            {SITE_NAV.map((link) => (
+              <li key={link.to}>
+                <Link to={link.to} className={`${LINK} ${TAP_ROW} text-ink-body`}>
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
 
-      <div className="border-t border-line bg-surface-cool">
-        <div className="container-page flex flex-col items-center justify-between gap-2 py-5 text-caption text-ink-subtle md:flex-row">
+      <div className="border-t border-line">
+        <div className="container-page flex flex-col gap-x-8 gap-y-1 py-4 text-caption text-ink-muted md:flex-row md:items-center md:justify-between">
           <span>
             &copy; {currentYear()} {BUSINESS_NAME}. All rights reserved.
           </span>
-          <span>
-            The marine arm of <span className="font-semibold text-ink-body">Smyrna Ready Mix</span>
+          <span className="flex flex-wrap items-center gap-x-6">
+            {LEGAL_LINKS.map((link) => (
+              <Link key={link.to} to={link.to} className={`${LINK} ${TAP_ROW}`}>
+                {link.label}
+              </Link>
+            ))}
+            <a
+              href={MAIN_WEBSITE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${LINK} ${TAP_ROW}`}
+            >
+              Smyrna Ready Mix Website
+            </a>
           </span>
         </div>
       </div>

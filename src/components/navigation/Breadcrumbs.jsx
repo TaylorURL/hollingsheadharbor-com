@@ -8,17 +8,20 @@ function Breadcrumbs({ trail }) {
   const last = crumbs.length - 1;
 
   return (
-    <nav aria-label="Breadcrumb" className="border-b border-line bg-surface-cool">
-      <ol className="container-page flex flex-wrap items-center gap-2 py-3 text-caption text-ink-muted">
+    <nav aria-label="Breadcrumb">
+      <ol className="container-page flex flex-wrap items-center gap-1.5 text-caption text-ink-muted">
         {crumbs.map((crumb, index) => (
-          <li key={crumb.path} className="flex items-center gap-2">
-            {index > 0 && <Icon name="chevron-right" className="h-3 w-3 text-ink-subtle" />}
+          <li key={crumb.path} className="flex items-center gap-1.5">
+            {index > 0 && <Icon name="chevron-right" className="h-3.5 w-3.5 text-ink-subtle" />}
             {index === last ? (
-              <span aria-current="page" className="font-semibold text-ink-body">
+              <span aria-current="page" className="py-3 text-ink-body">
                 {crumb.name}
               </span>
             ) : (
-              <Link to={crumb.path} className="pressable hover:text-accent-contrast">
+              <Link
+                to={crumb.path}
+                className="pressable inline-flex min-h-control items-center pr-1 underline-offset-4 hover:underline"
+              >
                 {crumb.name}
               </Link>
             )}

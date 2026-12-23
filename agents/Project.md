@@ -6,6 +6,35 @@ Website for Hollingshead Harbor: React on Vite, served by Vercel, with Vercel fu
 
 - Jobs, equipment and harbors are JSON in `src/constants/careers/`, `src/constants/equipment/` and `src/constants/harbors/`. Add a job, boat or harbor there; it needs no code change.
 
+## How the pages look
+
+- Red fill (`btn-primary`) marks the job action only: Apply for a Job, and Submit on the form. The header and the phone bar show it on every page with the phone number beside it as `btn-outline`. The phone bar hides while the application is on screen.
+- A call button inside a page is navy (`btn-secondary`), a second action beside it is `btn-outline`, and a page section holds at most one filled button.
+- Keep the ground white. Navy and red from the logo are the only colors; red also marks harbors and the current menu item. Separate sections with `border-line` or `surface-cool`, never a dark band, a gradient or a color wash over a photograph.
+- Use `page-title` for the one h1, `section-title` for h2, body text of 16px or more, and `max-w-measure` for paragraphs. No spaced-out capitals, no small label over a heading, no centered text blocks.
+- Start an inner page with breadcrumbs, the h1 on white, then content. Its main action or answer shows without scrolling at 390 and 1440 wide.
+- Build structure from ruled lists and columns, not cards, icon tiles or boxes. Corners are `rounded-md`, and content has no shadow.
+- Show a photograph at its own shape with nothing on top, never wider than its real pixels: 660 for `marine-operations`, 653 for `company-team`.
+- Section padding is `py-14 md:py-20` at most, inside `container-page`.
+- Only the chart moves. Nothing waits for a script or a scroll to be readable.
+- Links in text use `text-link`. Menu items and buttons are in Title Case, headings in sentence case. Every control is 44px on a phone, works by Tab and needs no hover.
+- Hiring gets no closing band on inner pages. Home and Contact each keep one compact line.
+- Check the header at 1024, 1280 and 1440, and check that a jump to any section lands clear of it.
+
+## The built page
+
+- `npm run build` puts the whole stylesheet inside `dist/index.html` (`inlineStyles` in `vite.config.js`), so the heading paints before any other file arrives. No CSS file is served.
+- Vercel answers every page path with that one `index.html`, the not found page included, so all of them carry the styles.
+- The site sends no Content-Security-Policy. One added in `vercel.json` or `middleware.js` must allow the inline styles and the inline scripts in `index.html`, or every page loads unstyled.
+
+## What the copy may say
+
+- 1999 is when the family concrete company was founded. Never give it, or any count of years, as time spent in the harbors.
+- The chart shows where the harbors are and the water they sit on: inland rivers, the Gulf coast and the Great Lakes. Never say the company sails a given route or hires boats out on the Great Lakes.
+- Never name an owner for the towboat in the photograph.
+- Never invent a boat, size, rate of pay, customer or harbor photograph.
+- Keep Mike Hollingshead's quote and title word for word.
+
 ## The application
 
 - Describe each section and field once, in `src/constants/applications/ApplicationConstants.js`. The form renders from it, the client validator checks against it, and the email walks it in the same order.
@@ -25,9 +54,16 @@ Website for Hollingshead Harbor: React on Vite, served by Vercel, with Vercel fu
 | `CAREERS_INBOX`  | Where applications go (comma-separated for more than one) |
 | `CAREERS_FROM`   | From address, on a domain verified with Resend            |
 
-## The map
+## The chart
 
-`npm run map` redraws `src/constants/harbors/ServiceMapConstants.json` from Census Bureau outlines (us-atlas) and `HarborConstants.json`, on the same projection the illustrations use. It downloads the atlas each run; commit only the output. Rerun it after editing `HarborConstants.json`.
+- `src/constants/harbors/WaterwayConstants.json` holds the coast, rivers, routes and each harbor's place on the home page chart, all in one projection. A harbor needs an entry there with the same `name` as in `HarborConstants.json`; without one it is listed but not charted.
+- `lanes` in the same file are the open-water links across the Great Lakes, drawn dashed.
+- `ChartLabelConstants.js` sets how far the chart moves in on each harbor, which names go down first and the sides each name prefers. A name with no clear room is left off; the list beside the chart always has all of them.
+- `LazyHarborChart` loads the chart and its map data as one file after the first paint. Use it, never `HarborChart` itself, or the map data joins the page's own file and holds up the heading.
+- `PAGE_MODULES` and `PAGE_PICTURES` in `vite.config.js` name what each path preloads; home is in the main bundle. A new page needs a line there and in `src/views/PageViews.js`; a new first picture needs one there.
+- `waterway` in `HarborConstants.json` darkens every route whose name it contains.
+
+- To rebuild `WaterwayConstants.json` after a harbor is added or moved, run `node scripts/WaterwayService.js <cache folder>` with a cache folder outside the repo; it downloads about 60 MB. It draws from the Army Corps' National Waterway Network and Natural Earth, both free to use. The Lake Erie lane is drawn by hand in the script.
 
 ## Commands
 

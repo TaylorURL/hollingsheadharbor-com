@@ -1,25 +1,35 @@
 [
-  { "name": "Decatur Harbor", "city": "Decatur", "state": "AL", "lat": 34.63427, "lon": -87.03413 },
+  {
+    "name": "Decatur Harbor",
+    "city": "Decatur",
+    "state": "AL",
+    "lat": 34.63427,
+    "lon": -87.03413,
+    "waterway": "Tennessee River"
+  },
   {
     "name": "Panama City Harbor",
     "city": "Panama City",
     "state": "FL",
     "lat": 30.14332,
-    "lon": -85.62145
+    "lon": -85.62145,
+    "waterway": "Watson Bayou, St. Andrew Bay"
   },
   {
     "name": "Pensacola Harbor",
     "city": "Pensacola",
     "state": "FL",
     "lat": 30.40424,
-    "lon": -87.24712
+    "lon": -87.24712,
+    "waterway": "Bayou Chico, Pensacola Bay"
   },
   {
     "name": "Port St. Joe Harbor",
     "city": "Port St. Joe",
     "state": "FL",
     "lat": 29.82743,
-    "lon": -85.30789
+    "lon": -85.30789,
+    "waterway": "St. Joseph Bay"
   },
   {
     "name": "Southport Harbor",
@@ -28,48 +38,68 @@
     "lat": 30.27261,
     "lon": -85.64972
   },
-  { "name": "Detroit Harbor", "city": "Detroit", "state": "MI", "lat": 42.28876, "lon": -83.10421 },
+  {
+    "name": "Detroit Harbor",
+    "city": "Detroit",
+    "state": "MI",
+    "lat": 42.28876,
+    "lon": -83.10421,
+    "waterway": "Detroit River at the River Rouge"
+  },
   {
     "name": "Ashtabula Harbor",
     "city": "Ashtabula",
     "state": "OH",
     "lat": 41.90126,
-    "lon": -80.79685
+    "lon": -80.79685,
+    "waterway": "Ashtabula River, Lake Erie"
   },
   {
     "name": "Fairport Harbor",
     "city": "Painesville",
     "state": "OH",
     "lat": 41.76036,
-    "lon": -81.28152
+    "lon": -81.28152,
+    "waterway": "Grand River, Lake Erie"
   },
   {
     "name": "Downtown Harbor",
     "city": "Nashville",
     "state": "TN",
     "lat": 36.17686,
-    "lon": -86.78205
+    "lon": -86.78205,
+    "waterway": "Cumberland River"
   },
   {
     "name": "Hollingshead Harbor",
     "city": "Nashville",
     "state": "TN",
     "lat": 36.20658,
-    "lon": -86.88447
+    "lon": -86.88447,
+    "waterway": "Cumberland River"
   },
-  { "name": "Baytown Harbor", "city": "Baytown", "state": "TX", "lat": 29.76431, "lon": -94.91954 },
+  {
+    "name": "Baytown Harbor",
+    "city": "Baytown",
+    "state": "TX",
+    "lat": 29.76431,
+    "lon": -94.91954,
+    "waterway": "Cedar Bayou, Galveston Bay"
+  },
   {
     "name": "Freeport Harbor",
     "city": "Freeport",
     "state": "TX",
     "lat": 28.96898,
-    "lon": -95.28494
+    "lon": -95.28494,
+    "waterway": "Gulf Intracoastal Waterway"
   },
   {
     "name": "San Leon Harbor",
     "city": "San Leon",
     "state": "TX",
     "lat": 29.46652,
-    "lon": -94.96277
+    "lon": -94.96277,
+    "waterway": "Dickinson Bayou, Galveston Bay"
   }
 ]

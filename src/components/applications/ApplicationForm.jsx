@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import Icon from '../icons/Icon';
 import { CheckboxField } from './CheckboxField';
 import { ChoiceField } from './ChoiceField';
+import { EmploymentHistory } from './EmploymentHistory';
 import { FieldGrid } from './FieldGrid';
 import { FileField } from './FileField';
+import { FormProgress } from './FormProgress';
 import { FormSection } from './FormSection';
 import { SelectField } from './SelectField';
 import { TextAreaField } from './TextAreaField';
@@ -21,6 +23,7 @@ import {
   US_STATES,
   emptyEmployer,
 } from '../../constants/applications/ApplicationConstants';
+import { PHONE_DISPLAY, PHONE_NUMBER } from '../../constants/companies/CompanyConstants';
 
 /* Keep this in the form's order: the error summary and the jump to the first error follow it.
    Questions are in sentence case; field labels are in Title Case. */
@@ -264,50 +267,130 @@ function validate(values, employers) {
   return errors;
 }
 
+const PARTS = [
+  { id: 'part-position', title: 'Position' },
+  { id: 'part-contact', title: 'Contact Information' },
+  { id: 'part-employment', title: 'Employment History' },
+  { id: 'part-personal', title: 'Personal History' },
+  { id: 'part-sign', title: 'Read and Sign' },
+];
+const PART_IDS = PARTS.map((part) => part.id);
+
+const CONTACT_START = TOP_LEVEL_KEYS.indexOf('firstName');
+const SIGN_START = TOP_LEVEL_KEYS.indexOf('agreed');
+
+function partOf(errorKey) {
+  const position = TOP_LEVEL_KEYS.indexOf(errorKey);
+  if (position === -1) return 2;
+  if (position < CONTACT_START) return 0;
+  if (position < HISTORY_START) return 1;
+  return position < SIGN_START ? 3 : 4;
+}
+
+/* `left` counts what still stops the form from being sent; `wrong` counts the messages the
+   last attempt left on screen. */
+function partProgress(unanswered, errors) {
+  const count = (keys, index) => keys.filter((key) => partOf(key) === index).length;
+  return PARTS.map((part, index) => ({
+    ...part,
+    left: count(Object.keys(unanswered), index),
+    wrong: count(Object.keys(errors), index),
+  }));
+}
+
+function goToField(errorKey) {
+  const element = document.getElementById(anchorId(errorKey));
+  const control = element?.tagName === 'FIELDSET' ? element.querySelector('button') : element;
+  control?.focus({ preventScroll: true });
+  control?.scrollIntoView({ block: 'center' });
+}
+
+// `data-sent` tells the careers page to drop its introduction to the form.
 function SuccessPanel({ position, onReset }) {
+  const panelRef = useRef(null);
+  const headingRef = useRef(null);
+  useEffect(() => {
+    headingRef.current?.focus({ preventScroll: true });
+    panelRef.current?.scrollIntoView({ block: 'start' });
+  }, []);
+
   return (
-    <div className="panel p-8 text-center md:p-10">
-      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-sm bg-accent text-ink-on-accent">
-        <Icon name="check" className="h-6 w-6" strokeWidth={1.5} />
-      </div>
-      <h3 className="mt-6 font-display text-3xl font-bold text-ink">Application received</h3>
-      <p className="mx-auto mt-4 max-w-md text-prose text-ink-muted">
+    <div
+      ref={panelRef}
+      data-sent=""
+      role="status"
+      className="scroll-mt-[2rem] pb-16 lg:scroll-mt-[2.5rem] lg:pb-32"
+    >
+      <Icon name="check-circle" className="h-12 w-12 text-accent" strokeWidth={1.5} />
+      <h2
+        ref={headingRef}
+        tabIndex={-1}
+        className="mt-5 font-display text-3xl font-bold text-ink focus:outline-none"
+      >
+        Application received
+      </h2>
+      <p className="mt-3 max-w-lg text-lead text-ink-body">
         We have your {position.toLowerCase()} application. Our hiring office will contact you about
         next steps.
       </p>
-      <button type="button" onClick={onReset} className="btn-outline mt-8">
+      <p className="mt-3 max-w-lg text-prose text-ink-body">
+        Questions before then? Call{' '}
+        <a href={`tel:${PHONE_NUMBER}`} className="text-link whitespace-nowrap">
+          {PHONE_DISPLAY}
+        </a>
+        .
+      </p>
+      <button type="button" onClick={onReset} className="btn-outline mt-7">
         Submit Another Application
       </button>
     </div>
   );
 }
 
-// Links each error to its field: on a form this long, most errors are off screen.
-function ErrorSummary({ errors }) {
+const LISTED_ERRORS_MAX = 6;
+
+/* A few errors are listed one by one. Past that, one line per part: a list of thirty fields
+   would push the form itself off the screen. */
+function ErrorSummary({ errors, ref }) {
   const keys = ERROR_ORDER.filter((key) => errors[key]);
   if (keys.length === 0) return null;
 
+  const lines =
+    keys.length <= LISTED_ERRORS_MAX
+      ? keys.map((key) => ({ key, label: labelForError(key), note: errors[key] }))
+      : PARTS.map((part, index) => {
+          const inPart = keys.filter((key) => partOf(key) === index);
+          return { key: inPart[0], label: part.title, note: `${inPart.length} to fix` };
+        }).filter((line) => line.key);
+
   return (
     <div
+      ref={ref}
       role="alert"
-      className="rounded-md border border-danger bg-danger-surface p-5 text-sm text-danger-ink"
+      tabIndex={-1}
+      className="mt-6 scroll-mt-[5.5rem] border-l-2 border-danger bg-danger-surface px-5 py-4 focus:outline-none lg:mt-0 lg:scroll-mt-[2rem]"
     >
-      <p className="flex items-center gap-2 font-semibold">
-        <Icon name="close" className="h-4 w-4 shrink-0" />
+      <p className="text-base font-semibold text-danger-ink">
         {keys.length === 1
-          ? 'One field needs fixing before this application can be sent.'
-          : `${keys.length} fields need fixing before this application can be sent.`}
+          ? 'One answer needs fixing before we can take this application.'
+          : `${keys.length} answers need fixing before we can take this application.`}
       </p>
-      <ul className="mt-3 space-y-2">
-        {keys.map((key) => (
-          <li key={key}>
+      <ul className="mt-1.5">
+        {lines.map((line) => (
+          <li key={line.key}>
             <a
-              href={`#${anchorId(key)}`}
-              className="pressable font-medium underline underline-offset-4 hover:no-underline"
+              href={`#${anchorId(line.key)}`}
+              onClick={(event) => {
+                event.preventDefault();
+                goToField(line.key);
+              }}
+              className="pressable flex min-h-control flex-wrap items-center gap-x-3 py-1.5 text-base text-ink-body md:min-h-0"
             >
-              {labelForError(key)}
+              <span className="font-semibold text-accent underline decoration-accent/35 underline-offset-4">
+                {line.label}
+              </span>
+              <span>{line.note}</span>
             </a>
-            <span className="text-ink-muted">: {errors[key]}</span>
           </li>
         ))}
       </ul>
@@ -315,24 +398,20 @@ function ErrorSummary({ errors }) {
   );
 }
 
-function EmployerBlock({ index, employer, errors, onChange }) {
+function EmployerBlock({ index, employer, errors, onChange, action }) {
   const set = (field) => (value) => onChange(index, field, value);
   const errorFor = (field) => errors[`employer${index}.${field}`];
   const isOptional = index > 0;
   const fieldName = (field) => `employer${index}-${field}`;
 
   return (
-    <div className="rounded-md border border-line bg-surface-sunken p-5 md:p-6">
-      <div className="mb-5 flex items-baseline gap-3">
-        <span className="font-display text-lg font-bold tracking-tight text-ink">
-          {employerBlockTitle(index)}
-        </span>
-        {isOptional && (
-          <span className="text-micro uppercase tracking-eyebrow text-ink-subtle">Optional</span>
-        )}
+    <div>
+      <div className="mb-4 flex min-h-control items-center justify-between gap-3">
+        <h4 className="font-display text-xl font-bold text-ink">{employerBlockTitle(index)}</h4>
+        {action}
       </div>
 
-      <div className="space-y-5">
+      <div className="space-y-6">
         <TextField
           name={fieldName('name')}
           label={EMPLOYER_LABELS.name}
@@ -440,8 +519,8 @@ function EmployerBlock({ index, employer, errors, onChange }) {
   );
 }
 
-function ApplicationForm({ defaultPosition = '' }) {
-  const [values, setValues] = useState({ ...INITIAL_VALUES, position: defaultPosition });
+function ApplicationForm({ progressSlot = null }) {
+  const [values, setValues] = useState(INITIAL_VALUES);
   const [employers, setEmployers] = useState(() =>
     Array.from({ length: EMPLOYER_SLOTS }, emptyEmployer)
   );
@@ -451,23 +530,18 @@ function ApplicationForm({ defaultPosition = '' }) {
   const [status, setStatus] = useState('idle');
   const [submitError, setSubmitError] = useState('');
   const formRef = useRef(null);
-  const focusTarget = useRef(null);
+  const summaryRef = useRef(null);
+  const hasNewErrors = useRef(false);
 
   // Bots fill every input they find; a real applicant never sees this one.
   const [honeypot, setHoneypot] = useState('');
 
-  // Focus the first error after the messages render. A yes/no question is a fieldset,
-  // which can't take focus, so its first button does.
+  // A failed submit goes to the summary, once it has rendered; its links go to the fields.
   useEffect(() => {
-    const key = focusTarget.current;
-    if (!key) return;
-    focusTarget.current = null;
-
-    const element = document.getElementById(anchorId(key));
-    if (!element) return;
-    const control = element.tagName === 'FIELDSET' ? element.querySelector('button') : element;
-    control?.focus({ preventScroll: true });
-    control?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (!hasNewErrors.current) return;
+    hasNewErrors.current = false;
+    summaryRef.current?.focus({ preventScroll: true });
+    summaryRef.current?.scrollIntoView({ block: 'start' });
   }, [errors]);
 
   const set = (field) => (value) => {
@@ -506,7 +580,7 @@ function ApplicationForm({ defaultPosition = '' }) {
   };
 
   const reset = () => {
-    setValues({ ...INITIAL_VALUES, position: defaultPosition });
+    setValues(INITIAL_VALUES);
     setEmployers(Array.from({ length: EMPLOYER_SLOTS }, emptyEmployer));
     setResume(null);
     setErrors({});
@@ -520,8 +594,7 @@ function ApplicationForm({ defaultPosition = '' }) {
     setErrors(found);
 
     if (Object.keys(found).length > 0) {
-      focusTarget.current = ERROR_ORDER.find((key) => found[key]);
-      formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      hasNewErrors.current = true;
       return;
     }
 
@@ -549,7 +622,7 @@ function ApplicationForm({ defaultPosition = '' }) {
       }
 
       setStatus('success');
-      window.scrollTo({ top: formRef.current?.offsetTop ?? 0, behavior: 'smooth' });
+      window.scrollTo({ top: formRef.current?.offsetTop ?? 0 });
     } catch (error) {
       setStatus('error');
       setSubmitError(error.message);
@@ -564,11 +637,20 @@ function ApplicationForm({ defaultPosition = '' }) {
     );
   }
 
+  const wrongCount = Object.keys(errors).length;
+
   return (
-    <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-5">
-      <ErrorSummary errors={errors} />
+    <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-7 lg:space-y-14">
+      <FormProgress
+        parts={partProgress(validate(values, employers), errors)}
+        ids={PART_IDS}
+        slot={progressSlot}
+      />
+      <ErrorSummary ref={summaryRef} errors={errors} />
 
       <FormSection
+        id="part-position"
+        number={1}
         title="Position"
         description="The job you are applying for, and the credentials you hold."
       >
@@ -646,7 +728,7 @@ function ApplicationForm({ defaultPosition = '' }) {
         />
       </FormSection>
 
-      <FormSection title="Your contact information">
+      <FormSection id="part-contact" number={2} title="Your contact information">
         <FieldGrid>
           <TextField
             name="firstName"
@@ -774,21 +856,27 @@ function ApplicationForm({ defaultPosition = '' }) {
       </FormSection>
 
       <FormSection
+        id="part-employment"
+        number={3}
         title="Employment history"
         description="Start with your current or most recent employer, including the name of your supervisor."
       >
-        {employers.map((employer, index) => (
-          <EmployerBlock
-            key={index}
-            index={index}
-            employer={employer}
-            errors={errors}
-            onChange={setEmployerField}
-          />
-        ))}
+        <EmploymentHistory
+          employers={employers}
+          onChange={setEmployerField}
+          renderEmployer={(index, action) => (
+            <EmployerBlock
+              index={index}
+              employer={employers[index]}
+              errors={errors}
+              onChange={setEmployerField}
+              action={action}
+            />
+          )}
+        />
       </FormSection>
 
-      <FormSection title="Personal history">
+      <FormSection id="part-personal" number={4} title="Personal history">
         <FieldGrid>
           <ChoiceField
             name="physicalExam"
@@ -828,7 +916,7 @@ function ApplicationForm({ defaultPosition = '' }) {
           error={errors.hadInjury}
         />
         {values.hadInjury === 'Yes' && (
-          <div className="space-y-5 rounded-md border border-line bg-surface-sunken p-5 md:p-6">
+          <div className="space-y-6 border-l-2 border-line-strong pl-4 md:pl-6">
             <FieldGrid>
               <TextField
                 name="injuryDate"
@@ -898,7 +986,7 @@ function ApplicationForm({ defaultPosition = '' }) {
           error={errors.convicted}
         />
         {values.convicted === 'Yes' && (
-          <div className="space-y-5 rounded-md border border-line bg-surface-sunken p-5 md:p-6">
+          <div className="space-y-6 border-l-2 border-line-strong pl-4 md:pl-6">
             <TextField
               name="convictionDate"
               label={FIELD_LABELS.convictionDate}
@@ -931,10 +1019,10 @@ function ApplicationForm({ defaultPosition = '' }) {
         )}
       </FormSection>
 
-      <FormSection title="Read and sign">
-        <div className="rounded-md border border-line bg-surface-sunken p-5 text-prose text-ink-body md:p-6">
+      <FormSection id="part-sign" number={5} title="Read and sign">
+        <div className="max-w-measure text-prose text-ink-body">
           <p>{CERTIFICATION_TEXT}</p>
-          <h4 className="mt-6 font-display text-base font-bold text-ink">
+          <h4 className="mt-6 text-prose font-semibold text-ink">
             Probationary status of new employees
           </h4>
           <p className="mt-2">{PROBATIONARY_TEXT}</p>
@@ -995,33 +1083,46 @@ function ApplicationForm({ defaultPosition = '' }) {
         />
       </div>
 
-      {submitError && (
-        <div
-          role="alert"
-          className="rounded-md border border-danger bg-danger-surface p-5 text-sm font-medium text-danger-ink"
-        >
-          {submitError} Please try again.
+      <div className="border-t border-line-strong pt-8">
+        {submitError && status !== 'submitting' && (
+          <div
+            role="alert"
+            className="mb-6 border-l-2 border-danger bg-danger-surface px-5 py-4 text-base text-ink-body"
+          >
+            <p className="font-semibold text-danger-ink">{submitError} Please try again.</p>
+            <p className="mt-1">
+              Everything you entered is still here. If it keeps happening, call{' '}
+              <a href={`tel:${PHONE_NUMBER}`} className="text-link whitespace-nowrap">
+                {PHONE_DISPLAY}
+              </a>
+              .
+            </p>
+          </div>
+        )}
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+          <button
+            type="submit"
+            disabled={status === 'submitting'}
+            aria-busy={status === 'submitting'}
+            className="btn-primary min-w-[13rem] px-8 disabled:cursor-wait disabled:opacity-70"
+          >
+            {status === 'submitting' ? 'Submitting…' : 'Submit Application'}
+          </button>
+          <p className="text-base text-ink-muted" aria-live="polite">
+            {status === 'submitting' && 'Keep this page open until it is sent.'}
+            {status !== 'submitting' && wrongCount > 0 && (
+              <span className="font-semibold text-danger-ink">
+                {wrongCount === 1 ? 'One answer' : `${wrongCount} answers`} still to fix.
+              </span>
+            )}
+            {status !== 'submitting' && wrongCount === 0 && (
+              <>
+                Fields marked <span className="font-semibold text-accent-contrast">*</span> are
+                required.
+              </>
+            )}
+          </p>
         </div>
-      )}
-
-      <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-        <button
-          type="submit"
-          disabled={status === 'submitting'}
-          aria-busy={status === 'submitting'}
-          className="btn-primary group px-8 disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {status === 'submitting' ? 'Submitting…' : 'Submit Application'}
-          {status !== 'submitting' && (
-            <Icon
-              name="arrow-right"
-              className="h-4 w-4 transition-transform duration-base ease-out group-hover:translate-x-0.5"
-            />
-          )}
-        </button>
-        <p className="text-sm text-ink-subtle">
-          Fields marked <span className="font-semibold text-accent-contrast">*</span> are required.
-        </p>
       </div>
     </form>
   );

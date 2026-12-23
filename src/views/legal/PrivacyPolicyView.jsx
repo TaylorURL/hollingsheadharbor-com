@@ -1,24 +1,8 @@
-import HeroSection from '../../components/page-bands/HeroSection';
-import SectionBadge from '../../components/page-bands/SectionBadge';
-import Icon from '../../components/icons/Icon';
-import Breadcrumbs from '../../components/navigation/Breadcrumbs';
-import SEO from '../../components/seo/SEO';
-import { SHARE_IMAGE } from '../../constants/seo/SEOConstants';
-import {
-  CONTACT_EMAIL,
-  PHONE_DISPLAY,
-  PHONE_NUMBER,
-  SITE_ORIGIN,
-} from '../../constants/companies/CompanyConstants';
-import useScrollAnimation from '../../hooks/scroll/useScrollAnimation';
+import LegalPage from './parts/LegalPage';
+import { SITE_ORIGIN } from '../../constants/companies/CompanyConstants';
 
 // Update when the wording changes, so a reader knows which version they agreed to.
 const LAST_UPDATED = '2026-08-26';
-
-const HERO = {
-  title: 'Privacy policy',
-  subtitle: 'This is how information reaching this site is collected, used, and protected.',
-};
 
 const OVERVIEW_POINTS = [
   'What personally identifiable information is collected from you through the website, how it is used, and with whom it may be shared.',
@@ -36,8 +20,7 @@ const ACCESS_OPTIONS = [
 
 const POLICY_SECTIONS = [
   {
-    icon: 'document',
-    tone: 'navy',
+    id: 'information-use',
     title: 'Information collection, use, and sharing',
     paragraphs: [
       'We are the sole owners of the information collected on this site. We only have access to/collect information that you voluntarily give us via email or other direct contact from you. We will not sell or rent this information to anyone.',
@@ -49,34 +32,28 @@ const POLICY_SECTIONS = [
     emphasizeIndex: 3,
   },
   {
-    icon: 'chat',
-    tone: 'red',
+    id: 'sms-terms',
     title: 'SMS terms of service',
-    invert: true,
     paragraphs: [
       'By opting into SMS from a web form or other medium, you are agreeing to receive SMS messages from Hollingshead Harbor.',
       'This includes SMS messages for conversations (external) and conversations (between employees). Message frequency varies. Message and data rates may apply.',
     ],
-    footer: (
+    closing: (
       <>
-        <p className="text-prose text-white/80">
+        <p>
           See privacy policy at{' '}
-          <a
-            href={`${SITE_ORIGIN}/privacy-policy`}
-            className="pressable font-semibold text-white underline-offset-4 hover:underline"
-          >
+          <a href={`${SITE_ORIGIN}/privacy-policy`} className="text-link">
             hollingsheadharbor.com/privacy-policy
           </a>
         </p>
-        <div className="mt-5 rounded-sm border border-white/15 bg-white/10 p-4 text-prose font-semibold text-white">
+        <p className="font-semibold text-ink">
           Message HELP for help. Reply STOP to any message to opt out.
-        </div>
+        </p>
       </>
     ),
   },
   {
-    icon: 'eye',
-    tone: 'navy',
+    id: 'your-access',
     title: 'Your access to and control over information',
     paragraphs: [
       'You may opt out of any future contacts from us at any time. You can do the following at any time by contacting us via the email address or phone number given on our website:',
@@ -84,8 +61,7 @@ const POLICY_SECTIONS = [
     bullets: ACCESS_OPTIONS,
   },
   {
-    icon: 'lock',
-    tone: 'navy',
+    id: 'security',
     title: 'Security',
     paragraphs: [
       'We take precautions to protect your information. When you submit sensitive information via the website, your information is protected both online and offline.',
@@ -95,133 +71,36 @@ const POLICY_SECTIONS = [
   },
 ];
 
-const SECTION_TONES = {
-  navy: {
-    card: 'panel-sunken',
-    iconWrap: 'icon-tile-solid',
-    title: 'text-ink',
-    body: 'text-ink-body',
-    emphasis: 'text-ink font-semibold',
-  },
-  red: {
-    card: 'rounded-md border border-navy-700 bg-navy-900 text-white',
-    iconWrap: 'icon-tile-dark',
-    title: 'text-white',
-    body: 'text-white/80',
-    emphasis: 'text-white font-semibold',
-  },
+const QUESTIONS = {
+  id: 'questions',
+  title: 'Questions or concerns?',
+  text: 'If you feel that we are not abiding by this privacy policy, please contact us directly:',
 };
 
-function PolicySection({ section }) {
-  const tone = SECTION_TONES[section.tone] ?? SECTION_TONES.navy;
-  return (
-    <article className={`scroll-animate mb-4 p-6 md:p-8 ${tone.card}`}>
-      <h2 className="flex items-center gap-4 font-display text-xl font-bold md:text-2xl">
-        <span className={tone.iconWrap}>
-          <Icon name={section.icon} className="h-5 w-5" strokeWidth={1.5} />
-        </span>
-        <span className={tone.title}>{section.title}</span>
-      </h2>
-
-      <div className={`mt-5 space-y-4 text-lead ${tone.body}`}>
-        {section.paragraphs.map((paragraph, index) => (
-          <p key={paragraph} className={index === section.emphasizeIndex ? tone.emphasis : ''}>
-            {paragraph}
-          </p>
-        ))}
-      </div>
-
-      {section.bullets && (
-        <ul className="mt-5 space-y-2.5">
-          {section.bullets.map((bullet) => (
-            <li key={bullet} className={`flex items-start gap-3 ${tone.body}`}>
-              <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-accent-contrast" />
-              <span>{bullet}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {section.footer && <div className="mt-5">{section.footer}</div>}
-    </article>
-  );
-}
-
 function PrivacyPolicyView() {
-  useScrollAnimation();
-
   return (
-    <div className="page-enter">
-      <SEO
-        meta={{
-          title: 'Privacy Policy | Hollingshead Harbor',
-          description:
-            'What this site collects, how it is used and shared, the SMS terms that apply, and how to see, correct, or delete the data Hollingshead Harbor holds.',
-          canonical: `${SITE_ORIGIN}/privacy-policy`,
-          openGraph: { type: 'website', image: SHARE_IMAGE },
-          breadcrumb: [{ name: 'Privacy Policy', path: '/privacy-policy' }],
-        }}
-      />
-      <HeroSection subtitle={HERO.subtitle}>
-        <h1 className="hero-title">{HERO.title}</h1>
-      </HeroSection>
-      <Breadcrumbs trail={[{ name: 'Privacy Policy', path: '/privacy-policy' }]} />
-
-      <section className="bg-surface py-16 md:py-20">
-        <div className="container-page max-w-3xl">
-          <div className="scroll-animate mb-10">
-            <SectionBadge>Overview</SectionBadge>
-            <p className="mt-4 text-caption text-ink-subtle">
-              Last updated{' '}
-              <time dateTime={LAST_UPDATED}>
-                {new Date(`${LAST_UPDATED}T00:00:00`).toLocaleDateString('en-US', {
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
-                })}
-              </time>
-            </p>
-            <p className="mt-5 text-lead text-ink-body">
-              This privacy notice discloses the privacy practices for{' '}
-              <span className="font-semibold text-accent">hollingsheadharbor.com</span>. It applies
-              solely to information collected by this website and notifies you of the following:
-            </p>
-            <ul className="mt-5 space-y-2.5">
-              {OVERVIEW_POINTS.map((point) => (
-                <li key={point} className="flex items-start gap-3 text-ink-body">
-                  <span aria-hidden="true" className="mt-3 h-px w-4 shrink-0 bg-red-600" />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {POLICY_SECTIONS.map((section) => (
-            <PolicySection key={section.title} section={section} />
-          ))}
-
-          <div className="scroll-animate panel p-6 md:p-8">
-            <h2 className="font-display text-xl font-bold text-ink md:text-2xl">
-              Questions or concerns?
-            </h2>
-            <p className="mt-3 text-prose text-ink-body">
-              If you feel that we are not abiding by this privacy policy, please contact us
-              directly:
-            </p>
-            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-              <a href={`tel:${PHONE_NUMBER}`} className="btn-primary">
-                <Icon name="phone" className="h-5 w-5" />
-                {PHONE_DISPLAY}
-              </a>
-              <a href={`mailto:${CONTACT_EMAIL}`} className="btn-outline">
-                <Icon name="mail" className="h-5 w-5" />
-                Email Us
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
+    <LegalPage
+      title="Privacy policy"
+      lead="This is how information reaching this site is collected, used, and protected."
+      name="Privacy Policy"
+      path="/privacy-policy"
+      seo={{
+        title: 'Privacy Policy | Hollingshead Harbor',
+        description:
+          'What this site collects, how it is used and shared, the SMS terms that apply, and how to see, correct, or delete the data Hollingshead Harbor holds.',
+      }}
+      lastUpdated={LAST_UPDATED}
+      intro={
+        <>
+          This privacy notice discloses the privacy practices for{' '}
+          <span className="font-semibold text-ink">hollingsheadharbor.com</span>. It applies solely
+          to information collected by this website and notifies you of the following:
+        </>
+      }
+      points={OVERVIEW_POINTS}
+      sections={POLICY_SECTIONS}
+      questions={QUESTIONS}
+    />
   );
 }
 

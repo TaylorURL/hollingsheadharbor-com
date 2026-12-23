@@ -78,14 +78,6 @@ function SEO({ meta: routeMeta }) {
     jsonLd('business', businessGraph());
   }, []);
 
-  // Read from the --chrome-tint token so the colour is set in one place, the CSS.
-  useEffect(() => {
-    const tint = getComputedStyle(document.documentElement)
-      .getPropertyValue('--chrome-tint')
-      .trim();
-    if (tint) meta('theme-color', `rgb(${tint})`);
-  }, []);
-
   return null;
 }
 

@@ -25,33 +25,84 @@ function sitemapPlugin() {
   };
 }
 
-/* Preloads the home chunk so the browser fetches it alongside the main bundle, not after.
-   The name has a hash, so it is read from the bundle; keep the path below matched to HomeView. */
-function preloadHomeChunk() {
+// The chunk each page needs, by path; home is in the main bundle. Keep it matched to PAGES in src/views/PageViews.js.
+const PAGE_MODULES = {
+  '/about': 'about/AboutView',
+  '/equipment': 'equipment/EquipmentView',
+  '/careers': 'careers/CareersView',
+  '/contact': 'contact/ContactView',
+  '/privacy-policy': 'legal/PrivacyPolicyView',
+  '/terms': 'legal/TermsView',
+};
+
+// A picture in a page's first screen, with the srcset and sizes its <img> uses.
+const PAGE_PICTURES = {
+  '/about': [
+    '/company-team-400.webp 400w, /company-team.webp 653w',
+    '(min-width: 1280px) 550px, (min-width: 1024px) 44vw, 92vw',
+  ],
+  '/equipment': [
+    '/towboat-barges-768.webp 768w, /towboat-barges-1280.webp 1280w, /towboat-barges.webp 1920w',
+    '(min-width: 1280px) 1216px, (min-width: 768px) 94vw, 128vw',
+  ],
+  '/careers': [
+    '/towboat-band-768.webp 768w, /towboat-band-1280.webp 1280w, /towboat-band.webp 1920w',
+    '(min-width: 1280px) 1216px, (min-width: 768px) 94vw, 740px',
+  ],
+};
+
+/* Every page is served the same index.html, so a short script in it names the files the current
+   path needs and the browser fetches them alongside the main bundle, not after it. */
+function preloadPageFiles() {
   return {
-    name: 'hollingshead-preload-home',
+    name: 'hollingshead-preload-page',
     apply: 'build',
     transformIndexHtml: {
       order: 'post',
       handler(_html, ctx) {
-        const chunk = Object.values(ctx.bundle ?? {}).find(
-          (file) => file.type === 'chunk' && file.facadeModuleId?.endsWith('/views/home/HomeView.jsx')
-        );
-        if (!chunk) return [];
-        return [
-          {
-            tag: 'link',
-            attrs: { rel: 'modulepreload', crossorigin: true, href: `/${chunk.fileName}` },
-            injectTo: 'head',
-          },
-        ];
+        const bundle = ctx.bundle ?? {};
+        const chunks = Object.values(bundle).filter((file) => file.type === 'chunk');
+        const entry = chunks.find((chunk) => chunk.isEntry);
+        const loaded = new Set([entry?.fileName, ...(entry?.imports ?? [])]);
+        const files = {};
+        for (const [path, module] of Object.entries(PAGE_MODULES)) {
+          const page = chunks.find((chunk) =>
+            chunk.facadeModuleId?.endsWith(`/views/${module}.jsx`)
+          );
+          if (!page) throw new Error(`No chunk for ${path}: ${module}`);
+          files[path] = [page.fileName, ...page.imports]
+            .filter((name) => !loaded.has(name))
+            .map((name) => `/${name}`);
+        }
+        const script = `(function(){var path=location.pathname.replace(/\\/$/,'')||'/';function add(rel,set){var link=document.createElement('link');link.rel=rel;for(var key in set)link.setAttribute(key,set[key]);document.head.appendChild(link)}var picture=${JSON.stringify(PAGE_PICTURES)}[path];if(picture)add('preload',{as:'image',imagesrcset:picture[0],imagesizes:picture[1],fetchpriority:'high'});(${JSON.stringify(files)}[path]||[]).forEach(function(href){add('modulepreload',{href:href,crossorigin:''})})})()`;
+        return [{ tag: 'script', children: script, injectTo: 'head' }];
+      },
+    },
+  };
+}
+
+/* Puts the stylesheet inside index.html, so the heading there paints as soon as the page arrives
+   and does not wait for a second file. */
+function inlineStyles() {
+  return {
+    name: 'hollingshead-inline-styles',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) {
+        return html.replace(/<link rel="stylesheet"[^>]* href="\/([^"]+)">/g, (_link, fileName) => {
+          const file = ctx.bundle?.[fileName];
+          if (!file) throw new Error(`No stylesheet ${fileName}`);
+          delete ctx.bundle[fileName];
+          return `<style>${file.source}</style>`;
+        });
       },
     },
   };
 }
 
 export default defineConfig({
-  plugins: [react(), sitemapPlugin(), preloadHomeChunk()],
+  plugins: [react(), sitemapPlugin(), preloadPageFiles(), inlineStyles()],
   // The footer rail shows this version, read from package.json.
   define: {
     __BUILD_VERSION__: JSON.stringify(pkg.version),

@@ -4,7 +4,7 @@ import { FieldError } from './FieldError';
 export function FieldShell({ id, label, required, error, hint, announceError, children }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-2 block text-sm font-semibold text-accent-strong">
+      <label htmlFor={id} className="mb-2 block text-base font-semibold text-ink">
         {label}
         {required && (
           <span className="ml-1 text-accent-contrast" aria-hidden="true">

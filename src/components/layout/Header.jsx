@@ -1,72 +1,186 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import Icon from '../icons/Icon';
-import ArtPlate from '../art/ArtPlate';
 import useScrolledPast from '../../hooks/scroll/useScrolledPast';
-import { SITE_NAV } from '../../constants/navigation/NavigationConstants';
 import {
-  HQ_CITY,
+  APPLICATION_PATH,
+  CAREERS_PATH,
+  SITE_NAV,
+} from '../../constants/navigation/NavigationConstants';
+import {
   MAIN_WEBSITE_URL,
   PHONE_DISPLAY,
   PHONE_NUMBER,
   SOCIAL_LINKS,
 } from '../../constants/companies/CompanyConstants';
 
-const SCROLL_THRESHOLD_PX = 20;
+const MOBILE_MENU_ID = 'mobile-menu';
+const DESKTOP_QUERY = '(min-width: 1024px)';
 
-function desktopNavLinkClasses({ isActive }) {
-  const base =
-    'pressable relative inline-flex items-center px-4 py-2 text-label font-semibold uppercase tracking-eyebrow after:absolute after:bottom-0 after:left-1/2 after:h-[2px] after:w-0 after:-translate-x-1/2 after:bg-red-600 after:transition-[width] after:duration-base after:ease-out hover:after:w-2/3';
-  const state = isActive
-    ? 'text-accent-contrast hover:text-danger-ink after:w-2/3'
-    : 'text-accent/85 hover:text-accent-strong';
-  return `${base} ${state}`;
+// The logo is the Home link on a wide screen; the phone menu and footer still list Home.
+const DESKTOP_NAV = SITE_NAV.filter((link) => link.to !== '/');
+
+const panelId = (link) => `nav-panel-${link.to.slice(1)}`;
+
+function desktopLinkClasses({ isActive }) {
+  return `pressable flex min-h-control items-center text-base font-semibold text-accent decoration-2 underline-offset-[10px] hover:underline hover:decoration-accent/30 ${
+    isActive ? 'underline decoration-red-600 hover:decoration-red-600' : ''
+  }`;
 }
 
-function desktopNavTriggerClasses(isOpen) {
-  const base =
-    'pressable relative flex items-center gap-1.5 px-4 py-2 text-label font-semibold uppercase tracking-eyebrow after:absolute after:bottom-0 after:left-1/2 after:h-[2px] after:w-0 after:-translate-x-1/2 after:bg-red-600 after:transition-[width] after:duration-base after:ease-out hover:after:w-2/3';
-  const state = isOpen
-    ? 'text-accent-contrast hover:text-danger-ink after:w-2/3'
-    : 'text-accent/85 hover:text-accent-strong';
-  return `${base} ${state}`;
+/* The label goes to the page and the chevron opens its sections. A mouse also opens them by
+   pointing; a click right after pointing must not close what the pointing opened. */
+function DesktopNavItem({ link, opened, onOpen, onClose }) {
+  if (!link.sections) {
+    return (
+      <li>
+        <NavLink to={link.to} className={desktopLinkClasses}>
+          {link.label}
+        </NavLink>
+      </li>
+    );
+  }
+
+  const isOpen = opened?.to === link.to;
+  return (
+    <li
+      className="relative"
+      onPointerEnter={(event) => event.pointerType === 'mouse' && onOpen(link.to, 'pointer')}
+      onPointerLeave={(event) =>
+        event.pointerType === 'mouse' && opened?.by === 'pointer' && onClose()
+      }
+    >
+      <div className="flex items-center">
+        <NavLink to={link.to} className={desktopLinkClasses} onClick={onClose}>
+          {link.label}
+        </NavLink>
+        <button
+          type="button"
+          aria-label={`${link.label} Sections`}
+          aria-expanded={isOpen}
+          aria-controls={panelId(link)}
+          onClick={() => (isOpen && opened.by === 'click' ? onClose() : onOpen(link.to, 'click'))}
+          className="pressable -mr-2 flex h-11 w-7 items-center justify-center text-accent"
+        >
+          <Icon
+            name="chevron-down"
+            className={`h-4 w-4 transition-transform duration-base ease-out ${
+              isOpen ? 'rotate-180' : ''
+            }`}
+          />
+        </button>
+      </div>
+      <div
+        id={panelId(link)}
+        className={`absolute left-1/2 top-full w-72 -translate-x-1/2 pt-2 transition-opacity duration-fast ${
+          isOpen ? 'visible opacity-100' : 'invisible opacity-0'
+        }`}
+      >
+        <ul className="rounded-md border border-line bg-surface p-2 shadow-menu">
+          {link.sections.map((section) => (
+            <li key={section.id}>
+              <Link
+                to={`${link.to}#${section.id}`}
+                onClick={onClose}
+                className="pressable block rounded-sm px-3 py-2.5 hover:bg-surface-accent"
+              >
+                <span className="block text-base font-semibold text-accent">{section.label}</span>
+                <span className="block text-caption text-ink-muted">{section.blurb}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </li>
+  );
 }
 
-function mobileNavLinkClasses({ isActive }) {
-  const state = isActive
-    ? 'bg-danger-surface text-accent-contrast hover:bg-danger-surface/70'
-    : 'text-ink-body hover:bg-surface-accent hover:text-accent-strong';
-  return `pressable flex min-h-control items-center rounded-md px-4 py-3 text-base font-semibold ${state}`;
+function MobileNavItem({ link, isExpanded, onToggle, onClose }) {
+  const sectionsId = `mobile-sections-${link.to.slice(1)}`;
+  return (
+    <li className="border-b border-line">
+      <div className="flex items-stretch">
+        <NavLink
+          to={link.to}
+          onClick={onClose}
+          className={({ isActive }) =>
+            `pressable flex min-h-14 flex-1 items-center font-display text-xl font-bold ${
+              isActive ? 'text-accent-contrast' : 'text-accent'
+            }`
+          }
+        >
+          {link.label}
+        </NavLink>
+        {link.sections && (
+          <button
+            type="button"
+            aria-label={`${link.label} Sections`}
+            aria-expanded={isExpanded}
+            aria-controls={sectionsId}
+            onClick={onToggle}
+            className="pressable -mr-3 flex w-14 items-center justify-center text-accent"
+          >
+            <Icon
+              name="chevron-down"
+              className={`h-5 w-5 transition-transform duration-base ease-out ${
+                isExpanded ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+        )}
+      </div>
+      {link.sections && (
+        <ul id={sectionsId} hidden={!isExpanded} className="pb-3">
+          {link.sections.map((section) => (
+            <li key={section.id}>
+              <Link
+                to={`${link.to}#${section.id}`}
+                onClick={onClose}
+                className="pressable flex min-h-control items-center text-base text-ink-body"
+              >
+                {section.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </li>
+  );
 }
 
-// Shown from md up; on smaller screens the phone number is on the bottom rail.
-function TopBar({ isScrolled }) {
+// Stops above the phone rail, so Apply and Call stay in reach while the menu is open.
+function MobileMenu({ isOpen, onClose }) {
+  const [expanded, setExpanded] = useState(null);
+
   return (
     <div
-      className={`hidden bg-navy-900 text-caption text-white/85 transition-[padding] duration-base ease-out md:block ${
-        isScrolled ? 'py-1' : 'py-2'
+      id={MOBILE_MENU_ID}
+      className={`fixed inset-x-0 bottom-[var(--rail-offset)] top-[var(--header-offset)] overflow-y-auto overscroll-contain bg-surface transition-opacity duration-base lg:hidden ${
+        isOpen ? 'visible opacity-100' : 'invisible opacity-0'
       }`}
     >
-      <div className="container-page flex items-center justify-between">
-        <div className="flex items-center gap-6">
+      <nav aria-label="Phone Menu" className="container-page pb-8 pt-2">
+        <ul>
+          {SITE_NAV.map((link) => (
+            <MobileNavItem
+              key={link.to}
+              link={link}
+              isExpanded={expanded === link.to}
+              onToggle={() => setExpanded((open) => (open === link.to ? null : link.to))}
+              onClose={onClose}
+            />
+          ))}
+        </ul>
+        <div className="mt-5 flex items-center justify-between gap-4">
           <a
-            href={`tel:${PHONE_NUMBER}`}
-            className="pressable flex items-center gap-2 hover:text-white"
+            href={MAIN_WEBSITE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-link flex min-h-control items-center"
           >
-            <Icon name="phone" className="h-4 w-4" />
-            <span>{PHONE_DISPLAY}</span>
+            Smyrna Ready Mix Website
           </a>
-          <span className="flex items-center gap-2 text-white/65">
-            <Icon name="pin" className="h-4 w-4" />
-            <span>{HQ_CITY}</span>
-          </span>
-        </div>
-        <div className="flex items-center gap-4">
-          <span className="text-micro uppercase tracking-eyebrow text-white/70">
-            SRM Marine Transportation
-          </span>
-          <span className="h-4 w-px bg-white/15" aria-hidden="true" />
-          <div className="flex items-center gap-2">
+          <div className="-mr-2.5 flex">
             {SOCIAL_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -74,211 +188,54 @@ function TopBar({ isScrolled }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={link.label}
-                className="pressable flex h-7 w-7 items-center justify-center rounded-sm border border-white/15 bg-white/10 hover:border-white/45 hover:text-white"
+                className="pressable flex h-11 w-11 items-center justify-center text-accent"
               >
-                <Icon name={link.icon} className="h-3 w-3" />
+                <Icon name={link.icon} className="h-5 w-5" />
               </a>
             ))}
-            <span className="ml-1 h-4 w-px bg-white/15" aria-hidden="true" />
-            <a
-              href={MAIN_WEBSITE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pressable text-micro uppercase tracking-eyebrow hover:text-white"
-            >
-              Main Site
-            </a>
           </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* Scrolls inside its own box, sized to the visible viewport: sized to the layout
-   viewport, its last rows end up behind the browser toolbar. */
-function MobileMenu({ id, isOpen, onClose }) {
-  return (
-    <div
-      id={id}
-      aria-hidden={!isOpen}
-      className={`overflow-hidden transition-[max-height,visibility] duration-slow ease-out lg:hidden ${
-        isOpen ? 'visible max-h-[var(--mobile-menu-max-height)]' : 'invisible max-h-0'
-      }`}
-    >
-      <nav
-        aria-label="Primary"
-        className="max-h-[var(--mobile-menu-max-height)] overflow-y-auto overscroll-contain border-t border-line bg-surface px-4 pb-[calc(var(--rail-offset)+1.5rem)] pt-5"
-      >
-        {SITE_NAV.map((link) => (
-          <div key={link.to} className="mb-1">
-            <NavLink to={link.to} className={mobileNavLinkClasses} onClick={onClose}>
-              {link.label}
-            </NavLink>
-            {link.sections && (
-              <div className="ml-4 mt-1 border-l border-line pl-3">
-                {link.sections.map((section) => (
-                  <Link
-                    key={section.id}
-                    to={`${link.to}#${section.id}`}
-                    onClick={onClose}
-                    className="pressable flex min-h-control items-center rounded-sm px-3 text-label text-ink-muted hover:bg-surface-accent hover:text-accent-strong"
-                  >
-                    {section.label}
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-        ))}
-
-        <div className="mt-6 border-t border-line pt-6">
-          <div className="mb-4 flex items-center justify-between px-2">
-            <a
-              href={`tel:${PHONE_NUMBER}`}
-              className="pressable flex min-h-control items-center gap-2 text-label text-accent hover:text-accent-contrast"
-            >
-              <Icon name="phone" className="h-4 w-4 text-accent-contrast" />
-              <span>{PHONE_DISPLAY}</span>
-            </a>
-            <div className="flex items-center gap-2">
-              {SOCIAL_LINKS.slice(0, 2).map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={link.label}
-                  className="pressable icon-tile hover:border-accent hover:text-accent-contrast"
-                >
-                  <Icon name={link.icon} className="h-4 w-4" />
-                </a>
-              ))}
-            </div>
-          </div>
-          <a
-            href={MAIN_WEBSITE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={onClose}
-            className="btn-secondary w-full"
-          >
-            Main Website
-          </a>
         </div>
       </nav>
     </div>
   );
 }
 
-function HamburgerButton({ controls, isOpen, onToggle }) {
+function MenuButton({ isOpen, onToggle, ref }) {
+  const bar = 'absolute left-0 h-0.5 w-6 bg-current transition duration-base ease-out';
   return (
     <button
+      ref={ref}
       type="button"
       onClick={onToggle}
-      aria-label="Toggle Menu"
+      aria-label={isOpen ? 'Close Menu' : 'Open Menu'}
       aria-expanded={isOpen}
-      aria-controls={controls}
-      className="pressable relative flex h-11 w-11 items-center justify-center rounded-md text-accent hover:bg-surface-accent lg:hidden"
+      aria-controls={MOBILE_MENU_ID}
+      className="pressable -mr-2.5 flex h-11 w-11 items-center justify-center text-accent lg:hidden"
     >
-      {/* Square ends on purpose: round caps look soft at this size. */}
-      <div className="relative flex h-5 w-6 flex-col justify-between">
-        <span
-          className={`block h-0.5 w-full origin-center bg-current transition-transform duration-base ease-out ${
-            isOpen ? 'translate-y-2 rotate-45' : ''
-          }`}
-        />
-        <span
-          className={`block h-0.5 w-full bg-current transition-opacity duration-fast ${
-            isOpen ? 'opacity-0' : ''
-          }`}
-        />
-        <span
-          className={`block h-0.5 w-full origin-center bg-current transition-transform duration-base ease-out ${
-            isOpen ? '-translate-y-2 -rotate-45' : ''
-          }`}
-        />
-      </div>
+      <span className="relative block h-4 w-6" aria-hidden="true">
+        <span className={`${bar} top-0 ${isOpen ? 'translate-y-[7px] rotate-45' : ''}`} />
+        <span className={`${bar} top-[7px] ${isOpen ? 'opacity-0' : ''}`} />
+        <span className={`${bar} top-[14px] ${isOpen ? '-translate-y-[7px] -rotate-45' : ''}`} />
+      </span>
     </button>
   );
 }
 
-function PanelFeature({ feature, onNavigate }) {
-  return (
-    <div className="panel-sunken flex gap-4 p-5">
-      <ArtPlate name={feature.art} className="h-[112px] w-[180px] shrink-0 text-accent" />
-      <div>
-        <span className="block font-display text-lg font-bold leading-snug text-ink">
-          {feature.title}
-        </span>
-        <span className="mt-2 block text-prose text-ink-muted">{feature.body}</span>
-        <Link
-          to={feature.to}
-          onClick={onNavigate}
-          className="pressable group mt-4 inline-flex min-h-control items-center gap-2 text-label text-accent-contrast hover:text-danger-ink"
-        >
-          {feature.action}
-          <Icon
-            name="arrow-right"
-            className="h-4 w-4 transition-transform duration-base ease-out group-hover:translate-x-0.5"
-          />
-        </Link>
-      </div>
-    </div>
-  );
-}
-
-function NavPanel({ id, item, isOpen, onNavigate }) {
-  return (
-    <div
-      id={id}
-      className={`nav-panel absolute inset-x-0 top-full border-b border-line bg-surface shadow-card-hover transition-[opacity,transform] duration-base ease-out ${
-        isOpen ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'
-      }`}
-    >
-      <div className="container-page grid gap-10 py-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-        <div>
-          <span className="eyebrow">{item.label}</span>
-          <div className="mt-4 grid gap-1 sm:grid-cols-2">
-            {item.sections.map((section) => (
-              <Link
-                key={section.id}
-                to={`${item.to}#${section.id}`}
-                onClick={onNavigate}
-                className="pressable group rounded-sm p-3.5 hover:bg-surface-accent"
-              >
-                <span className="flex items-center gap-2 font-display text-base font-bold text-ink">
-                  {section.label}
-                  <Icon
-                    name="arrow-right"
-                    className="h-4 w-4 text-accent-contrast transition-transform duration-base ease-out group-hover:translate-x-0.5"
-                  />
-                </span>
-                <span className="mt-1 block text-prose text-ink-muted">{section.blurb}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-        <PanelFeature feature={item.feature} onNavigate={onNavigate} />
-      </div>
-    </div>
-  );
-}
-
-const MOBILE_MENU_ID = 'mobile-menu';
-
-function Header() {
+function Header({ onMenuChange }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openPanel, setOpenPanel] = useState(null);
-  const isScrolled = useScrolledPast(SCROLL_THRESHOLD_PX);
-  const barRef = useRef(null);
-  const { pathname } = useLocation();
+  const isScrolled = useScrolledPast(8);
+  const navRef = useRef(null);
+  const menuButtonRef = useRef(null);
+  const { pathname, key } = useLocation();
+  const isCareers = pathname === CAREERS_PATH;
 
-  // Close menus on a route change during render, not in an effect, so they never
-  // show open on the new page for a frame.
-  const [panelPath, setPanelPath] = useState(pathname);
-  if (panelPath !== pathname) {
-    setPanelPath(pathname);
+  // Close menus on a navigation during render, not in an effect, so they never show
+  // open on the new page for a frame. The key also changes for a link to a section of
+  // the same page, which the path does not.
+  const [menuKey, setMenuKey] = useState(key);
+  if (menuKey !== key) {
+    setMenuKey(key);
     setOpenPanel(null);
     setIsMenuOpen(false);
   }
@@ -286,117 +243,107 @@ function Header() {
   useEffect(() => {
     if (!openPanel) return undefined;
     const onKey = (event) => {
-      if (event.key === 'Escape') setOpenPanel(null);
+      if (event.key !== 'Escape') return;
+      // Focus inside the panel would be lost with it, so it goes back to the chevron.
+      const panel = document.getElementById(panelId(openPanel));
+      if (panel?.contains(document.activeElement))
+        panel.parentElement.querySelector('button').focus();
+      setOpenPanel(null);
     };
-    const onPointer = (event) => {
-      if (!barRef.current?.contains(event.target)) setOpenPanel(null);
+    const onOutside = (event) => {
+      if (!navRef.current?.contains(event.target)) setOpenPanel(null);
     };
     document.addEventListener('keydown', onKey);
-    document.addEventListener('pointerdown', onPointer);
+    document.addEventListener('pointerdown', onOutside);
+    document.addEventListener('focusin', onOutside);
     return () => {
       document.removeEventListener('keydown', onKey);
-      document.removeEventListener('pointerdown', onPointer);
+      document.removeEventListener('pointerdown', onOutside);
+      document.removeEventListener('focusin', onOutside);
     };
   }, [openPanel]);
 
+  // The page behind the phone menu stays where it was, and turning to a wide screen
+  // closes the menu so the page is not left locked with no button to free it.
+  useEffect(() => {
+    if (!isMenuOpen) return undefined;
+    const root = document.documentElement;
+    const wide = window.matchMedia(DESKTOP_QUERY);
+    const close = () => setIsMenuOpen(false);
+    const onKey = (event) => {
+      if (event.key !== 'Escape') return;
+      menuButtonRef.current?.focus();
+      close();
+    };
+    root.style.overflow = 'hidden';
+    onMenuChange(true);
+    wide.addEventListener('change', close);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      root.style.overflow = '';
+      onMenuChange(false);
+      wide.removeEventListener('change', close);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [isMenuOpen, onMenuChange]);
+
   return (
     <header
-      className={`site-header transition-shadow duration-base ease-out ${
-        isScrolled ? 'shadow-card-hover' : 'shadow-card'
+      className={`site-header border-b bg-surface transition-colors duration-base ${
+        isScrolled || isMenuOpen ? 'border-line-strong' : 'border-line'
       }`}
     >
-      <TopBar isScrolled={isScrolled} />
+      <div className="container-page flex h-[calc(var(--header-height)-1px)] items-center justify-between gap-6 md:h-[calc(var(--header-height-wide)-1px)]">
+        <Link to="/" className="pressable shrink-0" aria-label="Hollingshead Harbor Home">
+          <img
+            src="/logo.png"
+            srcSet="/logo-380.png 380w, /logo.png 760w"
+            sizes="190px"
+            alt="Hollingshead Harbor"
+            width="760"
+            height="200"
+            className="h-11 w-auto md:h-[50px]"
+          />
+        </Link>
 
-      <div
-        ref={barRef}
-        data-scrolled={isScrolled}
-        className="site-header-surface relative border-b border-line"
-      >
-        <div className="container-page">
-          <div
-            className={`flex items-center justify-between transition-[height] duration-base ease-out ${
-              isScrolled ? 'h-[var(--header-height-scrolled)]' : 'h-[var(--header-height)]'
-            }`}
-          >
-            {/* No hover background: the logo is a transparent PNG, so a tint
-                would show between the letters. */}
-            <Link
-              to="/"
-              className="pressable flex items-center"
-              aria-label="Hollingshead Harbor Home"
-            >
-              <img
-                src="/logo.png"
-                srcSet="/logo-380.png 380w, /logo.png 760w"
-                sizes="(min-width: 1024px) 240px, 200px"
-                alt="Hollingshead Harbor"
-                width="760"
-                height="200"
-                fetchPriority="high"
-                className={`w-auto transition-[height] duration-base ease-out ${
-                  isScrolled ? 'h-10' : 'h-14'
-                }`}
+        <nav ref={navRef} className="ml-auto hidden lg:block" aria-label="Primary">
+          <ul className="flex items-center gap-4 xl:gap-8">
+            {DESKTOP_NAV.map((link) => (
+              <DesktopNavItem
+                key={link.to}
+                link={link}
+                opened={openPanel}
+                onOpen={(to, by) => setOpenPanel({ to, by })}
+                onClose={() => setOpenPanel(null)}
               />
-            </Link>
+            ))}
+          </ul>
+        </nav>
 
-            <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
-              {SITE_NAV.map((link) =>
-                link.sections ? (
-                  <button
-                    key={link.to}
-                    type="button"
-                    aria-expanded={openPanel === link.to}
-                    aria-haspopup="true"
-                    aria-controls={`nav-panel-${link.to.slice(1)}`}
-                    onClick={() => setOpenPanel((open) => (open === link.to ? null : link.to))}
-                    className={desktopNavTriggerClasses(openPanel === link.to)}
-                  >
-                    {link.label}
-                    <Icon
-                      name="chevron-down"
-                      className={`h-3.5 w-3.5 transition-transform duration-base ease-out ${
-                        openPanel === link.to ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </button>
-                ) : (
-                  <NavLink key={link.to} to={link.to} className={desktopNavLinkClasses}>
-                    {link.label}
-                  </NavLink>
-                )
-              )}
-            </nav>
-
-            <div className="hidden items-center gap-3 lg:flex">
-              <Link to="/careers" className="btn-primary group px-5 py-3">
-                Apply for a Job
-                <Icon
-                  name="arrow-right"
-                  className="h-4 w-4 transition-transform duration-base ease-out group-hover:translate-x-0.5"
-                />
-              </Link>
-            </div>
-
-            <HamburgerButton
-              controls={MOBILE_MENU_ID}
-              isOpen={isMenuOpen}
-              onToggle={() => setIsMenuOpen((prev) => !prev)}
-            />
-          </div>
+        <div className="hidden items-center gap-2 lg:flex xl:gap-3">
+          <Link to={isCareers ? APPLICATION_PATH : CAREERS_PATH} className="btn-primary px-4">
+            Apply for a Job
+          </Link>
+          <a
+            href={`tel:${PHONE_NUMBER}`}
+            aria-label={`Call ${PHONE_DISPLAY}`}
+            className="btn-outline px-4"
+          >
+            <Icon name="phone" className="h-4 w-4" />
+            <span>
+              Call<span className="hidden xl:inline"> {PHONE_DISPLAY}</span>
+            </span>
+          </a>
         </div>
 
-        {SITE_NAV.filter((link) => link.sections).map((link) => (
-          <NavPanel
-            key={link.to}
-            id={`nav-panel-${link.to.slice(1)}`}
-            item={link}
-            isOpen={openPanel === link.to}
-            onNavigate={() => setOpenPanel(null)}
-          />
-        ))}
+        <MenuButton
+          ref={menuButtonRef}
+          isOpen={isMenuOpen}
+          onToggle={() => setIsMenuOpen((open) => !open)}
+        />
       </div>
 
-      <MobileMenu id={MOBILE_MENU_ID} isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
+      <MobileMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
     </header>
   );
 }

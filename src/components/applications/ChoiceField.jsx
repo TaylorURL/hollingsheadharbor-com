@@ -17,7 +17,7 @@ export function ChoiceField({
   const id = useFieldID(name);
   return (
     <fieldset id={id} aria-describedby={describedBy(id, hint, error) || undefined}>
-      <legend className="mb-2 block text-sm font-semibold text-accent-strong">
+      <legend className="mb-2 block text-base font-semibold text-ink">
         {label}
         {required && (
           <span className="ml-1 text-accent-contrast" aria-hidden="true">
