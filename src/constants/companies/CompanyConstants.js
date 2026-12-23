@@ -1,4 +1,4 @@
-export const SITE_ORIGIN = 'https://www.hollingsheadharbor.com';
+export const SITE_ORIGIN = 'https://hollingsheadharbor.com';
 
 export const BUSINESS_NAME = 'Hollingshead Harbor';
 export const BUSINESS_LEGAL_NAME = 'Hollingshead Harbor, LLC';
