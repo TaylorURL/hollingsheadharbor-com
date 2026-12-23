@@ -1,7 +1,5 @@
 import { Link } from 'react-router-dom';
-import HeroSection from '../../components/page-bands/HeroSection';
-import SectionBadge from '../../components/page-bands/SectionBadge';
-import Icon from '../../components/icons/Icon';
+import LazyHarborChart from '../../components/harbors/LazyHarborChart';
 import {
   CONTACT_EMAIL,
   OFFICES,
@@ -10,143 +8,136 @@ import {
   SERVICE_AREAS,
   SITE_ORIGIN,
 } from '../../constants/companies/CompanyConstants';
+import { QUOTE_DETAILS } from '../../constants/quotes/QuoteConstants';
+import HARBORS from '../../constants/harbors/HarborConstants.json';
 import Breadcrumbs from '../../components/navigation/Breadcrumbs';
 import SEO from '../../components/seo/SEO';
 import { SHARE_IMAGE } from '../../constants/seo/SEOConstants';
-import useScrollAnimation from '../../hooks/scroll/useScrollAnimation';
+import { shortHarborName } from '../../utils/harbors/HarborNameUtility';
 
-const HERO = {
-  title: 'Contact us',
-  subtitle: 'One number reaches both offices. These are the phone, email, and addresses for each.',
-};
+const HARBORS_BY_STATE = SERVICE_AREAS.map((state) => ({
+  ...state,
+  harbors: HARBORS.filter((harbor) => harbor.state === state.code).map(shortHarborName),
+}));
 
-function PhoneCard() {
+const CHART_EDGE_PX = 6;
+
+// The side margins hold the names of the outermost harbors.
+const chartLayout = ({ width, height }) => ({
+  frame: { left: 74, right: width - 94, top: 24, bottom: height - 24 },
+  focus: { x: width / 2, y: height / 2 },
+  area: {
+    left: CHART_EDGE_PX,
+    right: width - CHART_EDGE_PX,
+    top: CHART_EDGE_PX,
+    bottom: height - CHART_EDGE_PX,
+  },
+  blocked: [],
+});
+
+function ContactLines() {
   return (
-    <div className="relative overflow-hidden rounded-md bg-navy-900 p-8 text-white md:p-10">
-      {/* A flex column: the label and the number are both inline, so without it
-          the label sits beside the number instead of above it. */}
-      <div className="relative flex flex-col items-start">
-        <span className="eyebrow eyebrow-on-dark">Call us</span>
-        <a
-          href={`tel:${PHONE_NUMBER}`}
-          className="pressable group mt-5 inline-flex items-center gap-4 hover:text-red-400"
-        >
-          <span className="icon-tile-dark transition-colors duration-base ease-out group-hover:border-red-500 group-hover:text-red-400">
-            <Icon name="phone" className="h-5 w-5" strokeWidth={1.5} />
-          </span>
-          <span className="figure-tabular font-display text-3xl font-bold tracking-tight md:text-4xl">
-            {PHONE_DISPLAY}
-          </span>
-        </a>
-      </div>
-    </div>
-  );
-}
-
-function OfficeCard({ office }) {
-  return (
-    <div className="panel p-6">
-      <span className="icon-tile">
-        <Icon name="pin" className="h-5 w-5" strokeWidth={1.5} />
-      </span>
-      <h3 className="mt-5 font-display text-xl font-bold text-ink">{office.name}</h3>
-      <address className="mt-3 text-prose not-italic text-ink-muted">
-        {office.addressLines.map((line) => (
-          <span key={line} className="block">
-            {line}
-          </span>
-        ))}
-      </address>
-    </div>
-  );
-}
-
-function ReachUsSection() {
-  return (
-    <section
-      id="reach-us"
-      className="scroll-mt-[var(--header-offset-wide)] bg-surface py-16 md:py-20"
-    >
-      <div className="container-page">
-        <div className="mx-auto max-w-2xl text-center scroll-animate">
-          <SectionBadge color="red">Get in touch</SectionBadge>
-          <h2 className="mt-5 section-title">How to reach us</h2>
-          <p className="mt-4 section-lead">
-            Call {PHONE_DISPLAY} or email {CONTACT_EMAIL}. One number reaches both the Murfreesboro
-            main office and the San Leon office.
-          </p>
-          <p className="mx-auto mt-4 max-w-xl text-prose text-ink-muted">
-            For a quote, have the load point, the discharge point, the commodity, and the tonnage
-            ready. Those four decide the routing and the equipment.
-          </p>
-          <p className="mx-auto mt-3 max-w-xl text-prose text-ink-muted">
-            For a move already under way, the boat or barge name reaches the people running it.
-          </p>
-        </div>
-
-        <div className="mx-auto mt-12 max-w-5xl space-y-4">
-          <div className="scroll-animate">
-            <PhoneCard />
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {OFFICES.map((office, index) => (
-              <div key={office.id} className={`scroll-animate stagger-${index + 1}`}>
-                <OfficeCard office={office} />
-              </div>
-            ))}
-          </div>
-
-          <div className="scroll-animate panel-sunken p-8 text-center">
-            <span className="icon-tile mx-auto">
-              <Icon name="mail" className="h-5 w-5" strokeWidth={1.5} />
-            </span>
-            <h3 className="mt-5 font-display text-xl font-bold text-ink">Email</h3>
+    <>
+      <p className="section-lead mt-3">One number reaches both offices.</p>
+      <a
+        href={`tel:${PHONE_NUMBER}`}
+        className="pressable figure-tabular -ml-[0.04em] mt-3 inline-block whitespace-nowrap font-display text-[clamp(2.25rem,12.8vw,7.5rem)] font-bold leading-[1.1] tracking-tight text-accent underline-offset-8 hover:underline md:mt-5"
+      >
+        {PHONE_DISPLAY}
+      </a>
+      <dl className="mt-3 grid grid-cols-[auto_auto] justify-between gap-x-4 border-t border-line-strong md:mt-8 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr] lg:gap-x-12">
+        <div className="col-span-2 border-b border-line py-3 md:py-5 lg:col-span-1 lg:border-b-0">
+          <dt className="font-display text-lg font-bold text-ink md:text-xl">Email</dt>
+          <dd>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="pressable mt-2 inline-block text-prose font-semibold text-accent hover:text-accent-contrast"
+              className="text-link inline-flex min-h-control items-center text-lead font-semibold md:min-h-0 md:pt-1"
             >
               {CONTACT_EMAIL}
             </a>
-          </div>
+          </dd>
         </div>
+        {OFFICES.map((office) => (
+          <div key={office.id} className="py-4 md:py-5">
+            <dt className="font-display text-lg font-bold text-ink md:text-xl">{office.name}</dt>
+            <dd>
+              <address className="mt-1 text-prose not-italic text-ink-body">
+                {office.addressLines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </address>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </>
+  );
+}
+
+function QuoteDetails() {
+  return (
+    <div className="mt-10 grid gap-6 md:mt-16 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+      <div>
+        <h2 className="section-title">What to have ready for a quote</h2>
+        <p className="section-lead mt-4 max-w-measure">
+          These four decide the routing and the equipment.
+        </p>
+        <p className="mt-4 max-w-measure text-prose text-ink-body">
+          For a move already under way, give the boat or barge name to reach the people running it.
+        </p>
       </div>
-    </section>
+      <dl className="border-t border-line-strong">
+        {QUOTE_DETAILS.map((item) => (
+          <div
+            key={item.term}
+            className="grid grid-cols-[9.5rem_1fr] items-baseline gap-4 border-b border-line py-3.5 md:grid-cols-[13rem_1fr]"
+          >
+            <dt className="font-display text-lg font-bold text-ink md:text-xl">{item.term}</dt>
+            <dd className="text-prose text-ink-body">{item.detail}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }
 
 function WhereWeWorkSection() {
-  /* The top border keeps this section apart from the one above: both use
-     `bg-surface`, so without it they look like one. */
   return (
-    <section
-      id="where-we-work"
-      className="scroll-mt-[var(--header-offset-wide)] border-t border-line bg-surface py-16 md:py-20"
-    >
-      <div className="container-page">
-        <div className="mx-auto max-w-measure scroll-animate">
-          <SectionBadge color="red">Where we work</SectionBadge>
-          <h2 className="mt-5 section-title">The states the harbor network reaches</h2>
-          <p className="mt-6 section-lead">
-            The harbor network reaches {SERVICE_AREAS.length} states, on the inland river system and
-            the Gulf Intracoastal Waterway.
+    <section id="where-we-work" className="border-t border-line bg-surface py-14 md:py-20">
+      <div className="container-page grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+        <div>
+          <h2 className="section-title">The states the harbor network reaches</h2>
+          <p className="section-lead mt-4 max-w-measure">
+            The harbor network reaches {SERVICE_AREAS.length} states, on the inland rivers, the Gulf
+            coast and the Great Lakes.
           </p>
-          <p className="mt-5 text-prose text-ink-muted">
+          <p className="mt-4 max-w-measure text-prose text-ink-body">
             A move anywhere in it starts on the same number, and dispatch takes it from there.
           </p>
-          <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {SERVICE_AREAS.map((area) => (
-              <li
-                key={area.code}
-                className="flex items-center gap-3 rounded-sm border border-line bg-surface-raised px-4 py-2.5"
+          <dl className="mt-6 border-t border-line-strong">
+            {HARBORS_BY_STATE.map((state) => (
+              <div
+                key={state.code}
+                className="grid grid-cols-[7rem_1fr] items-baseline gap-4 border-b border-line py-3.5 md:grid-cols-[9rem_1fr]"
               >
-                <span className="font-display text-sm font-bold tracking-tight text-accent-contrast">
-                  {area.code}
-                </span>
-                <span className="text-sm text-ink-muted">{area.name}</span>
-              </li>
+                <dt className="font-display text-lg font-bold text-ink">{state.name}</dt>
+                <dd className="flex flex-wrap gap-x-1.5 text-prose text-ink-body">
+                  {state.harbors.map((name, index) => (
+                    <span key={name}>
+                      {name}
+                      {index < state.harbors.length - 1 && ','}
+                    </span>
+                  ))}
+                </dd>
+              </div>
             ))}
-          </ul>
+          </dl>
+        </div>
+        {/* A picture only: the list beside it names every harbor. */}
+        <div className="pointer-events-none relative h-96 overflow-hidden rounded-md border border-line md:h-[36rem] lg:h-auto lg:min-h-[34rem]">
+          <LazyHarborChart harbors={HARBORS} layoutFor={chartLayout} />
         </div>
       </div>
     </section>
@@ -155,36 +146,22 @@ function WhereWeWorkSection() {
 
 function HiringSection() {
   return (
-    <section
-      id="hiring"
-      className="scroll-mt-[var(--header-offset-wide)] bg-surface-cool py-16 md:py-20"
-    >
-      <div className="container-page">
-        <div className="mx-auto max-w-3xl text-center scroll-animate">
-          <SectionBadge color="red">Looking for work</SectionBadge>
-          <h2 className="mt-5 section-title">We're hiring</h2>
-          <p className="mt-4 section-lead">
-            Wheelman and deckhand applications are handled on the careers page.
-          </p>
-          <Link to="/careers" className="btn-primary group mt-8">
-            Apply for a Job
-            <Icon
-              name="arrow-right"
-              className="h-4 w-4 transition-transform duration-base ease-out group-hover:translate-x-0.5"
-              strokeWidth={1.5}
-            />
-          </Link>
-        </div>
+    <section id="hiring" className="border-t border-line bg-surface">
+      <div className="container-page flex flex-col items-start gap-4 py-7 sm:flex-row sm:items-center sm:justify-between">
+        <h2 className="font-display text-xl font-bold md:text-2xl">
+          We are hiring wheelmen and deckhands
+        </h2>
+        <Link to="/careers" className="btn-outline">
+          See Open Positions
+        </Link>
       </div>
     </section>
   );
 }
 
 function ContactView() {
-  useScrollAnimation();
-
   return (
-    <div className="page-enter">
+    <div className="pt-[var(--header-offset)] md:pt-[var(--header-offset-wide)]">
       <SEO
         meta={{
           title: 'Contact Hollingshead Harbor | Call or Email Us',
@@ -195,11 +172,14 @@ function ContactView() {
           breadcrumb: [{ name: 'Contact Us', path: '/contact' }],
         }}
       />
-      <HeroSection subtitle={HERO.subtitle}>
-        <h1 className="hero-title">{HERO.title}</h1>
-      </HeroSection>
       <Breadcrumbs trail={[{ name: 'Contact Us', path: '/contact' }]} />
-      <ReachUsSection />
+      <div className="container-page pb-14 md:pb-20">
+        <h1 className="page-title lg:pt-3">Contact us</h1>
+        <section id="reach-us" aria-label="Phone and Offices" className="scroll-mt-[1rem]">
+          <ContactLines />
+          <QuoteDetails />
+        </section>
+      </div>
       <WhereWeWorkSection />
       <HiringSection />
     </div>

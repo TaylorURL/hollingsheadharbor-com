@@ -1,125 +1,97 @@
 import { Link } from 'react-router-dom';
-import HeroSection from '../../components/page-bands/HeroSection';
-import SectionBadge from '../../components/page-bands/SectionBadge';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs';
 import Icon from '../../components/icons/Icon';
-import ArtPlate from '../../components/art/ArtPlate';
+import SEO from '../../components/seo/SEO';
 import equipment from '../../constants/equipment/EquipmentConstants.json';
 import {
   PHONE_DISPLAY,
   PHONE_NUMBER,
   SITE_ORIGIN,
 } from '../../constants/companies/CompanyConstants';
-import Breadcrumbs from '../../components/navigation/Breadcrumbs';
-import SEO from '../../components/seo/SEO';
 import { SHARE_IMAGE } from '../../constants/seo/SEOConstants';
-import useScrollAnimation from '../../hooks/scroll/useScrollAnimation';
+import FleetSection from './parts/FleetSection';
 
-const HERO = {
-  title: 'Equipment',
-  subtitle:
-    'The fleet is towboats and barges, moving bulk cargo on the inland river system and the Gulf.',
-};
+const OPERATED = [
+  { term: 'Towboats', detail: 'For hire, sized to your route and tonnage.' },
+  {
+    term: 'Dry Cargo Barges',
+    detail: 'For bulk dry cargo, on charter for a short run or for the season.',
+  },
+  {
+    term: 'Harbors',
+    detail: 'In Alabama, Florida, Michigan, Ohio, Tennessee and Texas.',
+  },
+];
 
-function SpecRow({ label, value }) {
+const FIT_FACTORS = [
+  { term: 'Draft', detail: 'how deep the loaded hull sits in the water' },
+  { term: 'Air Draft', detail: 'how high the boat stands above the water' },
+  { term: 'Tonnage', detail: 'how much cargo there is to move' },
+  { term: 'Lock Clearance', detail: 'the room inside each lock on the way' },
+  { term: 'Bridge Clearance', detail: 'the room under each bridge on the way' },
+];
+
+const SENT_BACK = [
+  { term: 'Dimensions', detail: 'of the boat and each barge' },
+  { term: 'Horsepower', detail: 'of the boat' },
+  { term: 'Availability', detail: 'of both, for your route' },
+];
+
+function RuledList({ items, className = '' }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 border-b border-line py-2.5 last:border-0">
-      <span className="text-micro uppercase tracking-eyebrow text-ink-subtle">{label}</span>
-      <span className="figure-tabular text-right text-label text-ink">{value}</span>
-    </div>
+    <dl className={`border-t border-line-strong ${className}`}>
+      {items.map((item) => (
+        <div
+          key={item.term}
+          className="grid grid-cols-[9.5rem_1fr] items-baseline gap-4 border-b border-line py-3.5 md:grid-cols-[13rem_1fr] lg:max-xl:grid-cols-[11rem_1fr]"
+        >
+          <dt className="font-display text-lg font-bold text-ink md:text-xl">{item.term}</dt>
+          <dd className="text-balance text-prose text-ink-body">{item.detail}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
-function EquipmentCard({ item }) {
+function OperatedSection() {
   return (
-    <article className="panel flex h-full flex-col overflow-hidden">
-      {item.image && (
-        <img
-          src={item.image}
-          srcSet={item.srcset}
-          sizes="(min-width: 1024px) 400px, 90vw"
-          alt={`${item.name}, part of the Hollingshead Harbor fleet`}
-          width="800"
-          height="600"
-          loading="lazy"
-          decoding="async"
-          className="aspect-[4/3] w-full border-b border-line object-cover"
-        />
-      )}
-      <div className="flex flex-1 flex-col p-6">
-        {item.category && (
-          <span className="text-micro uppercase tracking-eyebrow text-accent-contrast">
-            {item.category}
-          </span>
-        )}
-        <h3 className="mt-2 font-display text-2xl font-bold text-ink">{item.name}</h3>
-        {item.description && <p className="mt-3 text-prose text-ink-muted">{item.description}</p>}
-        {item.specs && Object.keys(item.specs).length > 0 && (
-          <div className="mt-6">
-            {Object.entries(item.specs).map(([label, value]) => (
-              <SpecRow key={label} label={label} value={value} />
-            ))}
-          </div>
-        )}
+    <section className="container-page grid gap-6 pb-14 pt-8 md:pb-20 md:pt-12 lg:grid-cols-[23rem_1fr] lg:gap-16 xl:gap-24">
+      <div>
+        <h2 className="section-title">What we operate</h2>
+        <p className="section-lead mt-4">
+          Hollingshead Harbor runs towboats and dry cargo barges through 13 harbors across 6 states.
+        </p>
+        <Link to="/about" className="text-link mt-1 inline-flex min-h-control items-center">
+          About Hollingshead Harbor
+        </Link>
       </div>
-    </article>
-  );
-}
-
-function FleetSection() {
-  return (
-    <section className="section-deferred bg-surface py-16 md:py-20">
-      <div className="container-page">
-        <div className="mx-auto max-w-2xl text-center scroll-animate">
-          <SectionBadge color="red">The fleet</SectionBadge>
-          <h2 className="mt-5 section-title">What we run</h2>
-          <p className="mt-4 section-lead">
-            Dimensions, horsepower, and capacity for each vessel and barge in the fleet.
-          </p>
-        </div>
-
-        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {equipment.map((item, index) => (
-            <div key={item.id} className={`scroll-animate stagger-${(index % 4) + 1}`}>
-              <EquipmentCard item={item} />
-            </div>
-          ))}
-        </div>
-      </div>
+      <RuledList items={OPERATED} className="self-start" />
     </section>
   );
 }
 
-function WhatWeOperateSection() {
+function FitSection() {
   return (
-    <section className="section-deferred bg-surface-cool py-16 md:py-20">
-      <div className="container-page">
-        <div className="mx-auto max-w-measure scroll-animate">
-          <SectionBadge color="red">What we operate</SectionBadge>
-          <h2 className="mt-5 section-title">Towboats and barges, on rivers and the Gulf</h2>
-          <p className="mt-6 section-lead">
-            Hollingshead Harbor runs towboats and dry cargo barges through 13 harbors across 6
-            states.
+    <section className="border-t border-line py-14 md:py-20">
+      <div className="container-page grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16">
+        <div>
+          <h2 className="section-title">What decides which boat and barges fit</h2>
+          <p className="section-lead mt-4">
+            We assign equipment to the route, by these five things.
           </p>
-          <p className="mt-5 text-prose text-ink-muted">
-            The work is bulk dry cargo, vessel charter, and barge charter, on the inland river
-            system and the Gulf Intracoastal Waterway.
-          </p>
-          <p className="mt-5 text-prose text-ink-muted">
-            Equipment is assigned to a route rather than picked off a shelf.
-          </p>
-          <p className="mt-5 text-prose text-ink-muted">
-            Draft, air draft, tonnage, and the lock and bridge clearances along the way decide which
-            boat and which barges fit.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/contact" className="btn-outline">
-              Contact Us
-            </Link>
-            <Link to="/about" className="btn-outline">
-              About Hollingshead Harbor
-            </Link>
-          </div>
+          <RuledList items={FIT_FACTORS} className="mt-6" />
         </div>
+        <img
+          src="/marine-operations-660.webp"
+          srcSet="/marine-operations-400.webp 400w, /marine-operations-660.webp 660w"
+          sizes="(min-width: 1280px) 550px, (min-width: 1024px) 44vw, 92vw"
+          alt="A green material handler loading an open dry cargo barge from a river bulkhead"
+          width="660"
+          height="630"
+          loading="lazy"
+          decoding="async"
+          className="w-full max-w-[660px] rounded-md"
+        />
       </div>
     </section>
   );
@@ -128,26 +100,27 @@ function WhatWeOperateSection() {
 // Shown while EquipmentConstants.json is empty.
 function SpecsOnRequestSection() {
   return (
-    <section className="section-deferred bg-surface py-16 md:py-20">
-      <div className="container-page">
-        <div className="panel-sunken mx-auto grid max-w-4xl items-center gap-8 p-8 md:grid-cols-2 md:gap-10 md:p-10 scroll-animate">
-          <div>
-            <h2 className="section-title">Specifications on request</h2>
-            <p className="mt-4 section-lead">
-              Call or email with your route and tonnage. We will send dimensions, horsepower, and
-              availability for the equipment that fits.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href={`tel:${PHONE_NUMBER}`} className="btn-primary">
-                <Icon name="phone" className="h-4 w-4" />
-                {PHONE_DISPLAY}
-              </a>
-              <Link to="/contact" className="btn-outline">
-                Contact Us
-              </Link>
-            </div>
+    <section className="border-t border-line py-14 md:py-20">
+      <div className="container-page grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-16">
+        <div>
+          <h2 className="section-title">Specifications on request</h2>
+          <p className="section-lead mt-4 max-w-measure">
+            Call or email with your route and tonnage. We will send the details of the equipment
+            that fits.
+          </p>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <a href={`tel:${PHONE_NUMBER}`} className="btn-secondary">
+              <Icon name="phone" className="h-4 w-4" />
+              Call {PHONE_DISPLAY}
+            </a>
+            <Link to="/contact" className="btn-outline">
+              Contact Us
+            </Link>
           </div>
-          <ArtPlate name="towboat" className="w-full text-accent md:order-first" />
+        </div>
+        <div>
+          <h3 className="mb-3 text-base font-semibold text-ink-muted">What we send back</h3>
+          <RuledList items={SENT_BACK} />
         </div>
       </div>
     </section>
@@ -155,10 +128,8 @@ function SpecsOnRequestSection() {
 }
 
 function EquipmentView() {
-  useScrollAnimation();
-
   return (
-    <div className="page-enter">
+    <div className="pt-[var(--header-offset)] md:pt-[var(--header-offset-wide)]">
       <SEO
         meta={{
           title: 'Equipment | Hollingshead Harbor Towboats and Barges',
@@ -169,12 +140,31 @@ function EquipmentView() {
           breadcrumb: [{ name: 'Equipment', path: '/equipment' }],
         }}
       />
-      <HeroSection subtitle={HERO.subtitle}>
-        <h1 className="hero-title">{HERO.title}</h1>
-      </HeroSection>
       <Breadcrumbs trail={[{ name: 'Equipment', path: '/equipment' }]} />
-      <WhatWeOperateSection />
-      {equipment.length > 0 ? <FleetSection /> : <SpecsOnRequestSection />}
+
+      <div className="container-page">
+        <h1 className="page-title lg:pt-3">Equipment</h1>
+        <p className="section-lead mt-3 max-w-measure text-balance">
+          The fleet is towboats and barges, moving bulk cargo on the inland river system and the
+          Gulf.
+        </p>
+        {/* vite.config.js preloads this picture; keep the sizes there matched.
+            The phone crop runs from the boat's stern to the third barge. */}
+        <img
+          src="/towboat-barges.webp"
+          srcSet="/towboat-barges-768.webp 768w, /towboat-barges-1280.webp 1280w, /towboat-barges.webp 1920w"
+          sizes="(min-width: 1280px) 1216px, (min-width: 768px) 94vw, 128vw"
+          alt="A white towboat pushing a long string of barges piled with stone past low green marsh"
+          width="1920"
+          height="600"
+          fetchPriority="high"
+          className="mt-5 aspect-[47/20] w-full rounded-md object-cover object-[22%_50%] md:mt-6 md:aspect-auto md:h-auto"
+        />
+      </div>
+
+      <OperatedSection />
+      <FitSection />
+      {equipment.length > 0 ? <FleetSection equipment={equipment} /> : <SpecsOnRequestSection />}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import Header from './Header';
 import Footer from './Footer';
@@ -6,7 +7,11 @@ import SplitRail from '@taylorurl/split-rail';
 import MobileRail from './MobileRail';
 import { MAIN_CONTENT_ID } from '../../constants/navigation/NavigationConstants';
 
+/* A page can put the phone rail away with the setter it gets from useOutletContext.
+   The open phone menu ends above the rail, so the rail shows whenever the menu does. */
 function Layout() {
+  const [isRailHidden, setIsRailHidden] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   return (
     <div className="flex min-h-dvh flex-col">
       <a
@@ -15,15 +20,15 @@ function Layout() {
       >
         Skip to Main Content
       </a>
-      <Header />
+      <Header onMenuChange={setIsMenuOpen} />
       <main id={MAIN_CONTENT_ID} tabIndex={-1} className="flex-grow focus:outline-none">
-        <Outlet />
+        <Outlet context={setIsRailHidden} />
       </main>
+      <BackToTop />
       <Footer>
         <SplitRail version={__BUILD_VERSION__} />
       </Footer>
-      <MobileRail />
-      <BackToTop />
+      <MobileRail isHidden={isRailHidden && !isMenuOpen} />
     </div>
   );
 }

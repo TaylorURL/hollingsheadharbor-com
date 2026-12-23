@@ -10,7 +10,7 @@ const HASH_POLL_MS = 60;
 /* Router navigations keep the old scroll and focus, so move both to the new page or the
    hash target. Skips the first load so the browser's own focus stays. */
 function ScrollToTop() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
   const isFirstRender = useRef(true);
 
   useEffect(() => {
@@ -34,7 +34,7 @@ function ScrollToTop() {
     const settle = () => {
       const target = document.getElementById(id);
       if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        target.scrollIntoView({ block: 'start' });
         target.setAttribute('tabindex', '-1');
         target.focus({ preventScroll: true });
         return;
@@ -44,7 +44,8 @@ function ScrollToTop() {
 
     settle();
     return () => window.clearTimeout(timer);
-  }, [pathname, hash]);
+    // The key changes on every navigation, so a link pressed twice works twice.
+  }, [pathname, hash, key]);
 
   return null;
 }

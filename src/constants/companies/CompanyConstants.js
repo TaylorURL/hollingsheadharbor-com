@@ -23,7 +23,6 @@ export const PHONE_NUMBER = '8327414125';
 export const PHONE_DISPLAY = '(832) 741-4125';
 export const PHONE_E164 = '+18327414125';
 export const CONTACT_EMAIL = 'info@hollingsheadharbor.com';
-export const HQ_CITY = 'Murfreesboro, TN';
 export const HQ_ADDRESS_LINES = ['1000 Hollingshead Circle', 'Murfreesboro, TN 37129'];
 
 // `icon` must name an entry in the Icon registry (src/components/icons/Icon.jsx).

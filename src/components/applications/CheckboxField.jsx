@@ -26,7 +26,7 @@ export function CheckboxField({ name, label, checked, onChange, required, error 
           aria-describedby={error ? `${id}-error` : undefined}
           className="mt-1 h-5 w-5 shrink-0 rounded-sm border-line-field"
         />
-        <span className="text-sm font-semibold text-accent-strong">
+        <span className="text-base font-semibold text-ink">
           {label}
           {required && (
             <span className="ml-1 text-accent-contrast" aria-hidden="true">
