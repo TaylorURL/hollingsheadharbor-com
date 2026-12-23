@@ -15,20 +15,20 @@ Dispatch and loading run every day of the year.
 
 ## Pages
 
-- [Home](https://www.hollingsheadharbor.com/): the harbor network, what the
+- [Home](https://hollingsheadharbor.com/): the harbor network, what the
   company moves, and how to start a shipment.
-- [About](https://www.hollingsheadharbor.com/about): how the company began, the
+- [About](https://hollingsheadharbor.com/about): how the company began, the
   services it runs, its values, and the SRM family of companies.
-- [Equipment](https://www.hollingsheadharbor.com/equipment): the towboats and
+- [Equipment](https://hollingsheadharbor.com/equipment): the towboats and
   barges in the fleet, and how to get dimensions and availability.
-- [Careers](https://www.hollingsheadharbor.com/careers): open wheelman and
+- [Careers](https://hollingsheadharbor.com/careers): open wheelman and
   deckhand positions, and the full employment application.
-- [Contact](https://www.hollingsheadharbor.com/contact): phone, email, and the
+- [Contact](https://hollingsheadharbor.com/contact): phone, email, and the
   addresses of both offices.
 
 ## Legal
 
-- [Privacy Policy](https://www.hollingsheadharbor.com/privacy-policy): what the
+- [Privacy Policy](https://hollingsheadharbor.com/privacy-policy): what the
   site collects, how it is used, and the SMS terms.
-- [Terms of Use](https://www.hollingsheadharbor.com/terms): the terms that apply
+- [Terms of Use](https://hollingsheadharbor.com/terms): the terms that apply
   to using the website.

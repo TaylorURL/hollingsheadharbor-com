@@ -57,4 +57,4 @@ User-agent: Applebot-Extended
 Allow: /
 Disallow: /api/
 
-Sitemap: https://www.hollingsheadharbor.com/sitemap.xml
+Sitemap: https://hollingsheadharbor.com/sitemap.xml
