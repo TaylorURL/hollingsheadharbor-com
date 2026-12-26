@@ -7,7 +7,6 @@ import MenuButton from '../navigation/MenuButton';
 import useDismiss from '../../hooks/navigation/useDismiss';
 import usePhoneMenu from '../../hooks/navigation/usePhoneMenu';
 import useMediaQuery from '../../hooks/layout/useMediaQuery';
-import HARBORS from '../../constants/harbors/HarborConstants.json';
 import {
   APPLICATION_PATH,
   CAREERS_PATH,
@@ -84,12 +83,7 @@ function PhoneMenu({ isOpen, isHome, homeHarbor, onClose }) {
             </li>
           ))}
         </ul>
-        <h2
-          aria-current={isHome ? 'page' : undefined}
-          className={`pb-3 pt-5 font-display text-xl font-bold ${isHome ? 'text-accent-contrast' : 'text-accent'}`}
-        >
-          {HARBORS.length} Harbors
-        </h2>
+        <h2 className="pb-3 pt-5 font-display text-xl font-bold text-accent">Harbors</h2>
         {isOpen && (isHome ? <HomeHarborMenu selectedName={homeHarbor} /> : <HarborMenu />)}
         <OutsideLinks />
       </nav>
@@ -129,8 +123,8 @@ function Header({ onMenuChange, homeHarbor }) {
           <ul className="flex h-full items-stretch gap-4 xl:gap-8">
             <li>
               {isHome ? (
-                <Link to="/" aria-current="page" className={itemClasses(true)}>
-                  {HARBORS.length} Harbors
+                <Link to="/" className={itemClasses(false)}>
+                  Harbors
                 </Link>
               ) : (
                 <button
@@ -141,7 +135,7 @@ function Header({ onMenuChange, homeHarbor }) {
                   onClick={() => setIsPanelOpen((open) => !open)}
                   className={itemClasses(isPanelOpen)}
                 >
-                  {HARBORS.length} Harbors
+                  Harbors
                   <Icon
                     name="chevron-down"
                     className={`h-4 w-4 transition-transform duration-base ease-out ${isPanelOpen ? 'rotate-180' : ''}`}
