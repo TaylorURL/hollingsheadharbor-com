@@ -1,14 +1,13 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation, useOutletContext } from 'react-router-dom';
+import HarborList from '../../../components/harbors/HarborList';
 import LazyHarborChart from '../../../components/harbors/LazyHarborChart';
 import Icon from '../../../components/icons/Icon';
 import useMediaQuery from '../../../hooks/layout/useMediaQuery';
 import HARBORS from '../../../constants/harbors/HarborConstants.json';
-import {
-  CONTACT_EMAIL,
-  PHONE_NUMBER,
-  SERVICE_AREAS,
-} from '../../../constants/companies/CompanyConstants';
-import { shortHarborName } from '../../../utils/harbors/HarborNameUtility';
+import { CONTACT_EMAIL, PHONE_NUMBER } from '../../../constants/companies/CompanyConstants';
+import { harborNameFrom } from '../../../utils/harbors/HarborLinkUtility';
+import { stateName } from '../../../utils/harbors/HarborNameUtility';
 
 const WIDE_QUERY = '(min-width: 1024px)';
 
@@ -78,58 +77,6 @@ const CLUMP_GAP_PX = 16;
 
 const harborButtonId = (name) => `harbor-${name.toLowerCase().replace(/[^a-z]+/g, '-')}`;
 
-// Grouped by state in SERVICE_AREAS order; a state with no harbors is left out.
-const HARBORS_BY_STATE = SERVICE_AREAS.map((state) => ({
-  ...state,
-  harbors: HARBORS.filter((harbor) => harbor.state === state.code),
-})).filter((state) => state.harbors.length > 0);
-
-const stateName = (code) => SERVICE_AREAS.find((state) => state.code === code)?.name ?? code;
-
-function HarborList({ selected, onSelect }) {
-  return (
-    <ul className="border-t border-line-strong" aria-label="Harbors by State">
-      {HARBORS_BY_STATE.map((state) => (
-        <li
-          key={state.code}
-          className="flex border-b border-line lg:min-h-[2.5rem] lg:items-center"
-        >
-          <span className="w-[5.75rem] shrink-0 py-2.5 text-base text-ink-muted lg:w-28 lg:py-0">
-            {state.name}
-          </span>
-          <ul className="flex flex-wrap gap-x-1">
-            {state.harbors.map((harbor) => {
-              const isSelected = harbor.name === selected?.name;
-              return (
-                <li key={harbor.name}>
-                  <button
-                    type="button"
-                    id={harborButtonId(harbor.name)}
-                    data-harbor-button=""
-                    aria-pressed={isSelected}
-                    onClick={() => onSelect(harbor.name)}
-                    className={`pressable flex min-h-control items-center gap-2 rounded-sm px-2 text-base font-semibold lg:min-h-[2.25rem] ${
-                      isSelected
-                        ? 'bg-accent text-ink-on-accent'
-                        : 'text-accent hover:bg-surface-accent'
-                    }`}
-                  >
-                    <span
-                      className="h-2 w-2 shrink-0 rounded-full bg-red-600 ring-1 ring-white"
-                      aria-hidden="true"
-                    />
-                    {shortHarborName(harbor)}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 function ShowAllButton({ onClear, ...props }) {
   return (
     <button
@@ -191,8 +138,21 @@ function tabThrough(event) {
 }
 
 function ChartSection() {
-  const [selectedName, setSelectedName] = useState(null);
+  const { key, search } = useLocation();
+  const [selectedName, setSelectedName] = useState(() => harborNameFrom(search));
   const [group, setGroup] = useState(null);
+
+  // The header's harbor links change the address, and the key too when one is pressed again.
+  const [shownKey, setShownKey] = useState(key);
+  if (shownKey !== key) {
+    setShownKey(key);
+    setSelectedName(harborNameFrom(search));
+    setGroup(null);
+  }
+
+  const { setHomeHarbor } = useOutletContext();
+  useEffect(() => setHomeHarbor(selectedName), [selectedName, setHomeHarbor]);
+
   const isWide = useMediaQuery(WIDE_QUERY);
   const chartRef = useRef(null);
   const selected = HARBORS.find((harbor) => harbor.name === selectedName) ?? null;
@@ -283,7 +243,7 @@ function ChartSection() {
             One connected network of rivers, coast and lakes joins all 13. Choose a harbor to see
             its waterway.
           </p>
-          <HarborList selected={selected} onSelect={select} />
+          <HarborList selected={selected} onSelect={select} idFor={harborButtonId} />
         </div>
       </div>
     </section>

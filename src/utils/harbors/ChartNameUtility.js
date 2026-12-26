@@ -3,6 +3,7 @@
 
 const GAP_PX = 12;
 const DOT_REACH_PX = 9;
+const LINE_GAP_PX = 6;
 
 const SIDES = {
   right: (w, h) => [GAP_PX, -h / 2],
@@ -44,10 +45,11 @@ const boxAt = (left, top, width, height) => ({
 
 /* `marks` are harbors, the most important first: { key, text, spot, side, font, height }.
    `names` are waters and states, centered on their spot: { key, text, spot, turn, font, height }.
-   `lines` are spots along the lines no harbor's name may cross.
+   `lines` are spots along the lines no harbor's name may cross, and `routeLines` along those no
+   state's name may touch and a harbor's name crosses only when every side does.
    Returns a Map from key to the name's [left, top] beside its spot. A name with no room inside
    `area`, or none clear of `blocked` and the names before it, is left out. */
-export function placeNames({ marks, names, lines, area, blocked }) {
+export function placeNames({ marks, names, lines, routeLines = [], area, blocked }) {
   const dots = marks.map((mark) =>
     boxAt(
       mark.spot.x - DOT_REACH_PX,
@@ -63,7 +65,14 @@ export function placeNames({ marks, names, lines, area, blocked }) {
     if (!mark.text) return;
     const width = widthOf(mark.text, mark.font);
     const others = dots.filter((_, other) => other !== index);
-    for (const side of new Set([mark.side, ...Object.keys(SIDES)])) {
+    const sides = [...new Set([mark.side, ...Object.keys(SIDES)])];
+    const isClear = (side) => {
+      const [left, top] = SIDES[side](width, mark.height);
+      const box = boxAt(mark.spot.x + left, mark.spot.y + top, width, mark.height);
+      return !routeLines.some((spot) => holds(box, spot));
+    };
+    const clear = sides.filter(isClear);
+    for (const side of new Set([...clear, ...sides])) {
       const [left, top] = SIDES[side](width, mark.height);
       const box = boxAt(mark.spot.x + left, mark.spot.y + top, width, mark.height);
       if (
@@ -84,6 +93,8 @@ export function placeNames({ marks, names, lines, area, blocked }) {
     const across = width * Math.cos(turn) + name.height * Math.sin(turn);
     const down = width * Math.sin(turn) + name.height * Math.cos(turn);
     const box = boxAt(name.spot.x - across / 2, name.spot.y - down / 2, across, down);
+    const reach = boxAt(box.left - LINE_GAP_PX, box.top, across + 2 * LINE_GAP_PX, down);
+    if (!name.isWater && routeLines.some((spot) => holds(reach, spot))) continue;
     if (isInside(box, area) && ![...taken, ...dots].some((used) => overlaps(box, used))) {
       taken.push(box);
       placed.set(name.key, [0, 0]);
