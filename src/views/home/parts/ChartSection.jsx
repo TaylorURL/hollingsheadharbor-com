@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation, useOutletContext } from 'react-router-dom';
 import HarborList from '../../../components/harbors/HarborList';
 import LazyHarborChart from '../../../components/harbors/LazyHarborChart';
 import Icon from '../../../components/icons/Icon';
@@ -149,6 +149,9 @@ function ChartSection() {
     setSelectedName(harborNameFrom(search));
     setGroup(null);
   }
+
+  const { setHomeHarbor } = useOutletContext();
+  useEffect(() => setHomeHarbor(selectedName), [selectedName, setHomeHarbor]);
 
   const isWide = useMediaQuery(WIDE_QUERY);
   const chartRef = useRef(null);

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import HarborList from '../harbors/HarborList';
 import LazyHarborChart from '../harbors/LazyHarborChart';
@@ -45,7 +45,15 @@ function HarborNote({ harbor }) {
 function HarborMenu({ isWide = false }) {
   const [selectedName, setSelectedName] = useState(null);
   const selected = HARBORS.find((harbor) => harbor.name === selectedName) ?? null;
-  const toggle = (name) => setSelectedName((open) => (open === name ? null : name));
+  const chartRef = useRef(null);
+
+  // On a phone the chart sits above the list, so a choice brings it into view.
+  const toggle = (name) => {
+    setSelectedName((open) => (open === name ? null : name));
+    if (!isWide) {
+      requestAnimationFrame(() => chartRef.current?.scrollIntoView({ block: 'nearest' }));
+    }
+  };
 
   return (
     <div
@@ -56,6 +64,7 @@ function HarborMenu({ isWide = false }) {
       }
     >
       <div
+        ref={chartRef}
         className={`relative border-line md:order-last ${
           isWide
             ? 'border-x'
@@ -84,9 +93,10 @@ function HarborMenu({ isWide = false }) {
 
 /* On the home page a choice goes to the chart already there, so the phone menu holds no second
    one. Choosing leaves the menu, because the address changes. */
-export function HomeHarborMenu() {
+export function HomeHarborMenu({ selectedName }) {
   const navigate = useNavigate();
-  return <HarborList onSelect={(name) => navigate(harborPath(name))} />;
+  const selected = HARBORS.find((harbor) => harbor.name === selectedName);
+  return <HarborList selected={selected} onSelect={(name) => navigate(harborPath(name))} />;
 }
 
 export default HarborMenu;

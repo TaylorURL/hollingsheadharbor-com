@@ -7,10 +7,12 @@ import SplitRail from '@taylorurl/split-rail';
 import MobileRail from './MobileRail';
 import { MAIN_CONTENT_ID } from '../../constants/navigation/NavigationConstants';
 
-/* A page can put the phone rail away with the setter it gets from useOutletContext.
+/* A page can put the phone rail away, and the home page says which harbor its chart shows, with
+   the setters they get from useOutletContext.
    The open phone menu ends above the rail, so the rail shows whenever the menu does. */
 function Layout() {
   const [isRailHidden, setIsRailHidden] = useState(false);
+  const [homeHarbor, setHomeHarbor] = useState(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   return (
     <div className="flex min-h-dvh flex-col">
@@ -20,9 +22,9 @@ function Layout() {
       >
         Skip to Main Content
       </a>
-      <Header onMenuChange={setIsMenuOpen} />
+      <Header onMenuChange={setIsMenuOpen} homeHarbor={homeHarbor} />
       <main id={MAIN_CONTENT_ID} tabIndex={-1} className="flex-grow focus:outline-none">
-        <Outlet context={setIsRailHidden} />
+        <Outlet context={{ setIsRailHidden, setHomeHarbor }} />
       </main>
       <BackToTop />
       <Footer>

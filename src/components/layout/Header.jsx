@@ -31,7 +31,7 @@ const itemClasses = (isCurrent) =>
 
 function OutsideLinks() {
   return (
-    <div className="mt-4 flex items-center justify-between gap-4 border-t border-line pt-2">
+    <div className="mt-4 flex items-center justify-between gap-4">
       <a
         href={MAIN_WEBSITE_URL}
         target="_blank"
@@ -58,7 +58,7 @@ function OutsideLinks() {
   );
 }
 
-function PhoneMenu({ isOpen, isHome, onClose }) {
+function PhoneMenu({ isOpen, isHome, homeHarbor, onClose }) {
   return (
     <div
       id={PHONE_MENU_ID}
@@ -84,17 +84,20 @@ function PhoneMenu({ isOpen, isHome, onClose }) {
             </li>
           ))}
         </ul>
-        <h2 className="pb-3 pt-5 font-display text-xl font-bold text-accent">
+        <h2
+          aria-current={isHome ? 'page' : undefined}
+          className={`pb-3 pt-5 font-display text-xl font-bold ${isHome ? 'text-accent-contrast' : 'text-accent'}`}
+        >
           {HARBORS.length} Harbors
         </h2>
-        {isOpen && (isHome ? <HomeHarborMenu /> : <HarborMenu />)}
+        {isOpen && (isHome ? <HomeHarborMenu selectedName={homeHarbor} /> : <HarborMenu />)}
         <OutsideLinks />
       </nav>
     </div>
   );
 }
 
-function Header({ onMenuChange }) {
+function Header({ onMenuChange, homeHarbor }) {
   const [isPanelOpen, setIsPanelOpen] = useState(false);
   const { isOpen, setIsOpen, buttonRef } = usePhoneMenu(onMenuChange);
   const headerRef = useRef(null);
@@ -194,7 +197,12 @@ function Header({ onMenuChange }) {
         {isPanelOpen && isWide && <HarborMenu isWide />}
       </div>
 
-      <PhoneMenu isOpen={isOpen} isHome={isHome} onClose={() => setIsOpen(false)} />
+      <PhoneMenu
+        isOpen={isOpen}
+        isHome={isHome}
+        homeHarbor={homeHarbor}
+        onClose={() => setIsOpen(false)}
+      />
     </header>
   );
 }

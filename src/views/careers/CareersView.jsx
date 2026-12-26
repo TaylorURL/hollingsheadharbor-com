@@ -35,7 +35,7 @@ function PositionRow({ position }) {
 function CareersView() {
   const [progressSlot, setProgressSlot] = useState(null);
   const applicationRef = useRef(null);
-  const setIsRailHidden = useOutletContext();
+  const { setIsRailHidden } = useOutletContext();
 
   // The rail's own button would compete with Submit and take an applicant back to the start.
   useLayoutEffect(() => {
