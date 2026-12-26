@@ -37,7 +37,7 @@ Website for Hollingshead Harbor: React on Vite, served by Vercel, with Vercel fu
 
 ## The header
 
-- 13 Harbors opens a smaller chart on every page but home. Home has the full chart, so there the item leads to it and the phone menu shows only the list. Never put two harbor charts on screen together.
+- Harbors opens a smaller chart on every page but home. Home has the full chart, so there the item leads to it, never marked as the current page, and the phone menu shows only the list. Never put two harbor charts on screen together.
 - `harborPath` in `HarborLinkUtility.js` is the home page with a harbor already chosen. `HarborList` is the one list of harbors; both charts use it.
 
 ## The application
