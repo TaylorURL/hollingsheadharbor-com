@@ -12,10 +12,10 @@ function CallSection() {
     <section className="bg-surface py-14 md:py-20">
       <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
         <img
-          src="/marine-operations-660.webp"
-          srcSet="/marine-operations-400.webp 400w, /marine-operations-660.webp 660w"
+          src="/barge-loading.webp"
+          srcSet="/barge-loading-400.webp 400w, /barge-loading.webp 660w"
           sizes="(min-width: 1280px) 550px, (min-width: 1024px) 44vw, 92vw"
-          alt="A green material handler on a river bulkhead reaching into an open barge of aggregate"
+          alt="A worker in a hard hat and SRM Concrete vest beside an open barge of pale powdered cargo on calm water"
           width="660"
           height="630"
           loading="lazy"

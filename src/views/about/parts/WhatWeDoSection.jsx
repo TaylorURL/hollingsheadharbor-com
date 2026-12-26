@@ -35,12 +35,12 @@ function WhatWeDoSection() {
           </ul>
         </div>
         <img
-          src="/marine-operations-660.webp"
-          srcSet="/marine-operations-400.webp 400w, /marine-operations-660.webp 660w"
+          src="/towboat-stone.webp"
+          srcSet="/towboat-stone-400.webp 400w, /towboat-stone.webp 660w"
           sizes="(min-width: 1280px) 550px, (min-width: 1024px) 44vw, 92vw"
-          alt="A green material handler on a river bulkhead reaching into an open barge of aggregate"
+          alt="A white towboat pushing a barge piled with stone past low marsh at dusk"
           width="660"
-          height="630"
+          height="622"
           loading="lazy"
           decoding="async"
           className="w-full max-w-[660px] rounded-md"
