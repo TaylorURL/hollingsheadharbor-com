@@ -20,6 +20,7 @@ import {
 import { shortHarborName } from '../../utils/harbors/HarborNameUtility';
 
 const LANE_POINTS = WATERWAYS.lanes.flatMap((lane) => pointsAlong(lane.path));
+const ROUTE_POINTS = WATERWAYS.routes.flatMap((route) => pointsAlong(route.path));
 const HARBOR_POINTS = new Map(WATERWAYS.harbors.map((point) => [point.name, point]));
 
 const TAP_REACH_PX = 40;
@@ -151,6 +152,8 @@ function ChartName({ name }) {
    `blocked`, the boxes something else covers. `closeness` scales how far the chart moves in.
    A press on dots less than `clumpGap` pixels apart moves in on them as a `group`, a list of
    harbor names, instead of choosing one.
+   `hasFarNames` off leaves only the dots until the chart moves in, for a chart too small to
+   keep each name beside its dot. `hasNeighborNames` off names only the chosen harbor.
    `children` lie over the outlines and under the harbors and names. */
 function HarborChart({
   harbors,
@@ -161,6 +164,8 @@ function HarborChart({
   layoutFor,
   closeness = 1,
   clumpGap = 0,
+  hasFarNames = true,
+  hasNeighborNames = true,
   children,
 }) {
   const [ref, size] = useElementSize();
@@ -202,6 +207,7 @@ function HarborChart({
       return {
         key: `${label.name} ${label.x}`,
         text: label.name,
+        isWater: label.isWater,
         spot: placeIn(view, label),
         turn: label.turn,
         style,
@@ -210,11 +216,15 @@ function HarborChart({
       };
     });
     // Sorted in a copy: moving the marks themselves would cut their motion short.
-    const ranked = [...marks].sort((a, b) => a.rank - b.rank);
+    const isNamed = (mark) => (isClose ? mark.isSelected || hasNeighborNames : hasFarNames);
+    // An unnamed dot still keeps names off itself.
+    const named = marks.map((mark) => (isNamed(mark) ? mark : { ...mark, text: '' }));
+    const ranked = [...named].sort((a, b) => a.rank - b.rank);
     const placed = placeNames({
       marks: ranked,
-      names,
+      names: isClose || hasFarNames ? names : [],
       lines: LANE_POINTS.map((point) => placeIn(view, point)),
+      routeLines: hasNeighborNames ? [] : ROUTE_POINTS.map((point) => placeIn(view, point)),
       area,
       blocked,
     });
