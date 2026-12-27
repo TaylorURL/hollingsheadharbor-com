@@ -14,10 +14,11 @@ Website for Hollingshead Harbor: React on Vite, served by Vercel, with Vercel fu
 - Use `page-title` for the one h1, `section-title` for h2, body text of 16px or more, and `max-w-measure` for paragraphs. No spaced-out capitals, no small label over a heading, no centered text blocks.
 - Start an inner page with breadcrumbs, the h1 on white, then content. Its main action or answer shows without scrolling at 390 and 1440 wide.
 - Build structure from ruled lists and columns, not cards, icon tiles or boxes. Corners are `rounded-md`, and content has no shadow.
-- Show a photograph at its own shape with nothing on top, never wider than its real pixels: 660 for `marine-operations`, 653 for `company-team`.
+- Show a photograph at its own shape with nothing on top, never wider than its real pixels: 660 for `marine-operations`, `barge-loading` and `towboat-stone`, 653 for `company-team`. Every photograph is one SRM publishes itself.
 - Section padding is `py-14 md:py-20` at most, inside `container-page`.
 - Only the chart moves. Nothing waits for a script or a scroll to be readable.
 - Links in text use `text-link`. Menu items and buttons are in Title Case, headings in sentence case. Every control is 44px on a phone, works by Tab and needs no hover.
+- Contact puts the number, email and both offices with directions first, then one ruled row for each reason to get in touch. It has no harbor chart: the Harbors menu opens one there.
 - Hiring gets no closing band on inner pages. Home and Contact each keep one compact line.
 - Check the header at 1024, 1280 and 1440, and check that a jump to any section lands clear of it.
 

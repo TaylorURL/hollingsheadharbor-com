@@ -66,14 +66,14 @@ function CareersView() {
         <h1 className="page-title lg:pt-3">Wheelman and deckhand jobs</h1>
         {/* vite.config.js preloads this picture; keep the sizes there matched. */}
         <img
-          src="/towboat-band.webp"
-          srcSet="/towboat-band-768.webp 768w, /towboat-band-1280.webp 1280w, /towboat-band.webp 1920w"
-          sizes="(min-width: 1280px) 1216px, (min-width: 768px) 94vw, 740px"
-          alt="A white towboat pushing a long string of barges piled with stone"
+          src="/hard-hat.webp"
+          srcSet="/hard-hat-768.webp 768w, /hard-hat-1280.webp 1280w, /hard-hat.webp 1920w"
+          sizes="(min-width: 1280px) 1216px, (min-width: 768px) 94vw, 660px"
+          alt="A worker in a safety vest holding an SRM hard hat, with a loader in the yard behind"
           width="1920"
-          height="350"
+          height="420"
           fetchPriority="high"
-          className="mt-4 h-32 w-full rounded-md object-cover object-[6%_100%] md:mt-6 md:h-auto"
+          className="mt-4 h-36 w-full rounded-md object-cover object-right md:mt-6 md:h-auto"
         />
 
         <div className="lg:mt-10 lg:grid lg:grid-cols-[23rem_1fr] lg:gap-16 xl:gap-24">

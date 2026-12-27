@@ -46,8 +46,8 @@ const PAGE_PICTURES = {
     '(min-width: 1280px) 1216px, (min-width: 768px) 94vw, 128vw',
   ],
   '/careers': [
-    '/towboat-band-768.webp 768w, /towboat-band-1280.webp 1280w, /towboat-band.webp 1920w',
-    '(min-width: 1280px) 1216px, (min-width: 768px) 94vw, 740px',
+    '/hard-hat-768.webp 768w, /hard-hat-1280.webp 1280w, /hard-hat.webp 1920w',
+    '(min-width: 1280px) 1216px, (min-width: 768px) 94vw, 660px',
   ],
 };
 
