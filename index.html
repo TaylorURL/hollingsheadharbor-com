@@ -214,6 +214,25 @@
             try {
               if (event.target && event.target !== window && event.target.tagName) {
                 var source = event.target.src || event.target.href || '';
+                // A modulepreload link for a hashed chunk names the build that
+                // served this document. When a deploy replaces it, the link
+                // answers 404 and the entry script never runs, so nothing else
+                // reloads: spend the one build-refresh mark and reload once,
+                // which fetches the new document and its new chunk names.
+                if (
+                  event.target.tagName === 'LINK' &&
+                  source.indexOf(location.origin + '/assets/') === 0 &&
+                  source.slice(-3) === '.js'
+                ) {
+                  try {
+                    if (sessionStorage.getItem('hollingshead.build-refresh.v1') !== '1') {
+                      sessionStorage.setItem('hollingshead.build-refresh.v1', '1');
+                      window.dispatchEvent(new Event('hollingshead:build-refresh'));
+                      window.location.reload();
+                    }
+                  } catch (ignored) {}
+                  return;
+                }
                 heldAssets.push({
                   message: 'Failed to load ' + event.target.tagName.toLowerCase() + ': ' + source,
                   url: source,
