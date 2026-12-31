@@ -1,8 +1,4 @@
-/* Writes src/constants/harbors/WaterwayConstants.json: the coast, the lakes and the waterways that
-   join the harbors, as SVG paths in one projection. Downloads are kept in the cache folder.
-   Sources, both free to use:
-   - US Army Corps of Engineers, National Waterway Network, ArcGIS "Waterway_Networks" layers 0 and 1
-   - Natural Earth 1:10m land, lakes and state lines
+/* Draws the harbor chart's coast, lakes and waterways as SVG paths in one projection.
    Usage: node scripts/WaterwayService.js <cache folder> [output file] */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
@@ -229,8 +225,6 @@ const miles = (a, b) => {
   return 2 * 3958.8 * Math.asin(Math.sqrt(s));
 };
 
-// The network as a graph: open-sea links are left out, so a route keeps to rivers,
-// canals, lakes and the Intracoastal Waterway.
 const lineMiles = (line) => line.slice(1).reduce((s, p, i) => s + miles(line[i], p), 0);
 
 // A link drawn in several pieces is one stretch of water: join them by their nearest ends.
@@ -265,6 +259,8 @@ const nameOf = (raw) => {
   return name.replace('TENNESSEE TOMBIGBEE', 'TENNESSEE-TOMBIGBEE');
 };
 
+// Open-sea links are left out, so a route keeps to rivers, canals, lakes and the
+// Intracoastal Waterway.
 const edges = links
   .filter((l) => l.properties.GEO_CLASS !== 'O' && l.geometry && linesOf(l.geometry).length)
   .map((l) => {
@@ -278,9 +274,8 @@ const edges = links
     };
   });
 
-// Turn round links drawn from their B node to their A node. A node number more than
-// WRONG_MILES from the line's end is an error in the file (a Tennessee-Tombigbee link has
-// one), so the node nearest that end takes its place.
+// A node number farther than this from its line's end is an error in the file (one
+// Tennessee-Tombigbee link has it), so the node nearest that end takes its place.
 const WRONG_MILES = 5;
 const gap = (node, point) => (nodeAt.has(node) ? miles(nodeAt.get(node), point) : 0);
 const nearest = (point) => {
@@ -295,6 +290,7 @@ for (const edge of edges) {
   const cost = () =>
     Math.min(gap(edge.a, edge.line[0]), WRONG_MILES) +
     Math.min(gap(edge.b, edge.line.at(-1)), WRONG_MILES);
+  // Some links are drawn from their B node to their A node; those are turned round.
   const asDrawn = cost();
   edge.line.reverse();
   if (cost() >= asDrawn) edge.line.reverse();

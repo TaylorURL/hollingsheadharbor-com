@@ -1,5 +1,5 @@
-import useFieldID from '../../hooks/applications/useFieldID';
-import { controlClasses, describedBy } from '../../utils/applications/FieldUtility';
+import useFieldID from '../../../hooks/applications/useFieldID';
+import { controlClasses, describedBy } from '../../../utils/applications/FieldUtility';
 import { FieldShell } from './FieldShell';
 
 export function TextField({

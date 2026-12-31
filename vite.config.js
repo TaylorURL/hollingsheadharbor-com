@@ -25,7 +25,7 @@ function sitemapPlugin() {
   };
 }
 
-// The chunk each page needs, by path; home is in the main bundle. Keep it matched to PAGES in src/views/PageViews.js.
+// The chunk each page needs, by path; home is in the main bundle. Keep it matched to PAGES in src/services/loading/PageLoadService.js.
 const PAGE_MODULES = {
   '/about': 'about/AboutView',
   '/equipment': 'equipment/EquipmentView',

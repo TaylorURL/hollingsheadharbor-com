@@ -16,8 +16,7 @@ export const SITE_NAV = [
   },
 ];
 
-// The skip link, the route-change focus move, and the <main> element itself
-// all name this id, so it lives beside the nav rather than inside a component.
+// The skip link, the focus move on a route change and the <main> element share this id.
 export const MAIN_CONTENT_ID = 'main-content';
 
 export const CAREERS_PATH = '/careers';

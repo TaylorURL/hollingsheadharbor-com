@@ -43,13 +43,20 @@ const boxAt = (left, top, width, height) => ({
   bottom: top + height,
 });
 
-/* `marks` are harbors, the most important first: { key, text, spot, side, font, height }.
-   `names` are waters and states, centered on their spot: { key, text, spot, turn, font, height }.
-   `lines` are spots along the lines no harbor's name may cross, and `routeLines` along those no
-   state's name may touch and a harbor's name crosses only when every side does.
-   Returns a Map from key to the name's [left, top] beside its spot. A name with no room inside
+/* Returns a Map from key to each name's [left, top] beside its spot. A name with no room inside
    `area`, or none clear of `blocked` and the names before it, is left out. */
-export function placeNames({ marks, names, lines, routeLines = [], area, blocked }) {
+export function placeNames({
+  // Harbors, the most important first: { key, text, spot, side, font, height }.
+  marks,
+  // Waters and states, centered on their spot: { key, text, spot, turn, isWater, font, height }.
+  names,
+  // Spots along the lines no harbor's name may cross.
+  lines,
+  // Spots no state's name may touch, and a harbor's name crosses only when every side does.
+  routeLines = [],
+  area,
+  blocked,
+}) {
   const dots = marks.map((mark) =>
     boxAt(
       mark.spot.x - DOT_REACH_PX,

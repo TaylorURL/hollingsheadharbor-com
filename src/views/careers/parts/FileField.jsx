@@ -1,6 +1,6 @@
-import Icon from '../icons/Icon';
-import useFieldID from '../../hooks/applications/useFieldID';
-import { describedBy } from '../../utils/applications/FieldUtility';
+import Icon from '../../../components/icons/Icon';
+import useFieldID from '../../../hooks/applications/useFieldID';
+import { describedBy } from '../../../utils/applications/FieldUtility';
 import { FieldShell } from './FieldShell';
 
 export function FileField({ name, label, file, onChange, accept, hint, error }) {

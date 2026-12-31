@@ -1,10 +1,10 @@
 import { FieldGrid } from './FieldGrid';
 import { SelectField } from './SelectField';
 import { TextField } from './TextField';
-import { US_STATES } from '../../constants/applications/ApplicationConstants';
-import { EMPLOYER_LABELS } from '../../constants/applications/ApplicationFormConstants';
-import { employerBlockTitle } from '../../utils/applications/ApplicationErrorUtility';
-import { formatPhone } from '../../utils/applications/ApplicationFormatUtility';
+import { US_STATES } from '../../../constants/applications/ApplicationConstants';
+import { EMPLOYER_LABELS } from '../../../constants/applications/ApplicationFormConstants';
+import { employerBlockTitle } from '../../../utils/applications/ApplicationErrorUtility';
+import { formatPhone } from '../../../utils/applications/ApplicationFormatUtility';
 
 export function EmployerBlock({ index, employer, errors, onChange, action }) {
   const set = (field) => (value) => onChange(index, field, value);

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import Icon from '../icons/Icon';
-import { PHONE_DISPLAY, PHONE_NUMBER } from '../../constants/companies/CompanyConstants';
+import Icon from '../../../components/icons/Icon';
+import { PHONE_DISPLAY, PHONE_NUMBER } from '../../../constants/companies/CompanyConstants';
 
 // `data-sent` tells the careers page to drop its introduction to the form.
 export function SuccessPanel({ position, onReset }) {

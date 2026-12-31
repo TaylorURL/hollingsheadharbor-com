@@ -1,5 +1,5 @@
-// The form, the client validator and the email api/apply.js sends all read this
-// file, so describe each field once, here.
+// The form and the email api/apply.js sends both read this file. The email prints only the
+// fields listed in SUMMARY_SECTIONS and EMPLOYER_FIELDS.
 
 export const APPLICATION_ENDPOINT = '/api/apply';
 
@@ -97,8 +97,7 @@ export const PROBATIONARY_TEXT =
   'Likewise, should you decide to resign, you may do so at any time without any negative effect ' +
   'on your employment record.';
 
-// The form renders one copy of these fields per employer slot, and the email
-// lists them in the same order.
+// The email lists these for each employer, in the same order as the form.
 export const EMPLOYER_FIELDS = [
   { name: 'name', label: 'Employer and Supervisor Name' },
   { name: 'street', label: 'Street Address' },
@@ -111,10 +110,6 @@ export const EMPLOYER_FIELDS = [
   { name: 'to', label: 'Employed To', type: 'date' },
   { name: 'reason', label: 'Reason for Leaving' },
 ];
-
-export function emptyEmployer() {
-  return Object.fromEntries(EMPLOYER_FIELDS.map((field) => [field.name, '']));
-}
 
 // The email prints the application in this order, the same order as the form.
 export const SUMMARY_SECTIONS = [

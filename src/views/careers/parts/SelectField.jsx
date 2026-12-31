@@ -1,6 +1,6 @@
-import Icon from '../icons/Icon';
-import useFieldID from '../../hooks/applications/useFieldID';
-import { controlClasses, describedBy } from '../../utils/applications/FieldUtility';
+import Icon from '../../../components/icons/Icon';
+import useFieldID from '../../../hooks/applications/useFieldID';
+import { controlClasses, describedBy } from '../../../utils/applications/FieldUtility';
 import { FieldShell } from './FieldShell';
 
 export function SelectField({

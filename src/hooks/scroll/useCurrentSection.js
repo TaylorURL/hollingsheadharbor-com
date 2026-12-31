@@ -12,9 +12,8 @@ function sectionAtLine(ids) {
   return Math.max(0, reached);
 }
 
-/* The index of the last section whose top is above a line a third of the way down the screen.
-   Read from the position itself, so a jump past several sections counts as well as a scroll.
-   `ids` must be the same array on every render, or the listeners are rebuilt each time. */
+/* The index of the last section whose top is above LINE, or 0 when none is. `ids` must be
+   the same array on every render, or the listeners are rebuilt each time. */
 export default function useCurrentSection(ids) {
   const [current, setCurrent] = useState(0);
 

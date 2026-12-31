@@ -1,6 +1,6 @@
 import { createPortal } from 'react-dom';
-import Icon from '../icons/Icon';
-import useCurrentSection from '../../hooks/scroll/useCurrentSection';
+import Icon from '../../../components/icons/Icon';
+import useCurrentSection from '../../../hooks/scroll/useCurrentSection';
 
 function goToPart(id) {
   document.getElementById(id)?.scrollIntoView({ block: 'start' });

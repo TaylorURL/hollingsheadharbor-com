@@ -13,12 +13,12 @@ import {
   APPLICATION_ENDPOINT,
   EMPLOYER_SLOTS,
   MAX_RESUME_BYTES,
-  emptyEmployer,
-} from '../../constants/applications/ApplicationConstants';
-import { INITIAL_VALUES, PARTS } from '../../constants/applications/ApplicationFormConstants';
-import { PHONE_DISPLAY, PHONE_NUMBER } from '../../constants/companies/CompanyConstants';
-import { partProgress } from '../../utils/applications/ApplicationErrorUtility';
-import { validate } from '../../utils/applications/ApplicationValidationUtility';
+} from '../../../constants/applications/ApplicationConstants';
+import { INITIAL_VALUES, PARTS } from '../../../constants/applications/ApplicationFormConstants';
+import { PHONE_DISPLAY, PHONE_NUMBER } from '../../../constants/companies/CompanyConstants';
+import { partProgress } from '../../../utils/applications/ApplicationErrorUtility';
+import { emptyEmployer } from '../../../utils/applications/EmployerUtility';
+import { validate } from '../../../utils/applications/ApplicationValidationUtility';
 
 function readAsBase64(file) {
   return new Promise((resolve, reject) => {
@@ -160,41 +160,44 @@ function ApplicationForm({ progressSlot = null }) {
       />
       <ErrorSummary ref={summaryRef} errors={errors} />
 
-      <PositionSection values={values} errors={errors} set={set} />
+      {/* An answer changed during the send would be missing from the application already on its way. */}
+      <fieldset disabled={status === 'submitting'} className="min-w-0 space-y-7 lg:space-y-14">
+        <PositionSection values={values} errors={errors} set={set} />
 
-      <ContactSection values={values} errors={errors} set={set} />
+        <ContactSection values={values} errors={errors} set={set} />
 
-      <FormSection
-        id="part-employment"
-        number={3}
-        title="Employment history"
-        description="Start with your current or most recent employer, including the name of your supervisor."
-      >
-        <EmploymentHistory
-          employers={employers}
-          onChange={setEmployerField}
-          renderEmployer={(index, action) => (
-            <EmployerBlock
-              index={index}
-              employer={employers[index]}
-              errors={errors}
-              onChange={setEmployerField}
-              action={action}
-            />
-          )}
+        <FormSection
+          id="part-employment"
+          number={3}
+          title="Employment history"
+          description="Start with your current or most recent employer, including the name of your supervisor."
+        >
+          <EmploymentHistory
+            employers={employers}
+            onChange={setEmployerField}
+            renderEmployer={(index, action) => (
+              <EmployerBlock
+                index={index}
+                employer={employers[index]}
+                errors={errors}
+                onChange={setEmployerField}
+                action={action}
+              />
+            )}
+          />
+        </FormSection>
+
+        <PersonalHistorySection values={values} errors={errors} set={set} />
+
+        <SignSection
+          values={values}
+          errors={errors}
+          set={set}
+          resume={resume}
+          resumeError={resumeError}
+          onResume={handleResume}
         />
-      </FormSection>
-
-      <PersonalHistorySection values={values} errors={errors} set={set} />
-
-      <SignSection
-        values={values}
-        errors={errors}
-        set={set}
-        resume={resume}
-        resumeError={resumeError}
-        onResume={handleResume}
-      />
+      </fieldset>
 
       <div className="hidden" aria-hidden="true">
         <label htmlFor="website-field">Website</label>
