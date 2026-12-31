@@ -7,9 +7,8 @@ import SplitRail from '@taylorurl/split-rail';
 import MobileRail from './MobileRail';
 import { MAIN_CONTENT_ID } from '../../constants/navigation/NavigationConstants';
 
-/* A page can put the phone rail away, and the home page says which harbor its chart shows, with
-   the setters they get from useOutletContext.
-   The open phone menu ends above the rail, so the rail shows whenever the menu does. */
+/* Pages get the two setters from useOutletContext: one puts the phone rail away, the other
+   says which harbor the home page's chart shows. */
 function Layout() {
   const [isRailHidden, setIsRailHidden] = useState(false);
   const [homeHarbor, setHomeHarbor] = useState(null);
@@ -30,6 +29,7 @@ function Layout() {
       <Footer>
         <SplitRail version={__BUILD_VERSION__} />
       </Footer>
+      {/* The open phone menu ends above the rail, so the rail shows whenever the menu does. */}
       <MobileRail isHidden={isRailHidden && !isMenuOpen} />
     </div>
   );

@@ -2,9 +2,9 @@ import { FieldGrid } from './FieldGrid';
 import { FormSection } from './FormSection';
 import { SelectField } from './SelectField';
 import { TextField } from './TextField';
-import { EDUCATION_OPTIONS, US_STATES } from '../../constants/applications/ApplicationConstants';
-import { FIELD_LABELS } from '../../constants/applications/ApplicationFormConstants';
-import { formatPhone, formatSsn } from '../../utils/applications/ApplicationFormatUtility';
+import { EDUCATION_OPTIONS, US_STATES } from '../../../constants/applications/ApplicationConstants';
+import { FIELD_LABELS } from '../../../constants/applications/ApplicationFormConstants';
+import { formatPhone, formatSsn } from '../../../utils/applications/ApplicationFormatUtility';
 
 export function ContactSection({ values, errors, set }) {
   return (

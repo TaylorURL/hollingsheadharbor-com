@@ -1,11 +1,7 @@
 import { useEffect } from 'react';
-import {
-  SHARE_IMAGE,
-  businessGraph,
-  breadcrumbGraph,
-  pageGraph,
-} from '../../constants/seo/SEOConstants';
+import { SHARE_IMAGE } from '../../constants/seo/SEOConstants';
 import { BUSINESS_NAME } from '../../constants/companies/CompanyConstants';
+import { breadcrumbGraph, businessGraph, pageGraph } from '../../utils/seo/StructuredDataUtility';
 
 const MANAGED = 'data-seo';
 

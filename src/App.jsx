@@ -12,7 +12,7 @@ import {
   PrivacyPolicyView,
   TermsView,
   NotFoundView,
-} from './views/PageViews';
+} from './services/loading/PageLoadService';
 
 /* Keyed per route so the fallback shows: during a navigation React keeps a shared
    boundary on the old page until the next chunk loads. */

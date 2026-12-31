@@ -32,13 +32,8 @@ function releaseReload() {
   }
 }
 
-/**
- * Wraps a dynamic-import loader so a chunk missing from the served build
- * refreshes the page instead of failing the render.
- *
- * @param {() => Promise<unknown>} loader Dynamic import of a route or component.
- * @returns {() => Promise<unknown>} The same loader, with the refresh attached.
- */
+/* Takes a dynamic-import loader and returns one that reloads the page when its chunk is
+   missing. Rejects with the loader's error once the tab's one reload is spent. */
 export function withBuildRefresh(loader) {
   return () =>
     loader().then(

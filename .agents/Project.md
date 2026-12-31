@@ -43,7 +43,9 @@ Website for Hollingshead Harbor: React on Vite, served by Vercel, with Vercel fu
 
 ## The application
 
-- Describe each section and field once, in `src/constants/applications/ApplicationConstants.js`. The form renders from it, the client validator checks against it, and the email walks it in the same order.
+- A new field goes in four places: its input in the section under `src/views/careers/parts/`, its label and starting value in `ApplicationFormConstants.js`, its rule in `ApplicationValidationUtility.js`, and `SUMMARY_SECTIONS` in `ApplicationConstants.js`. One left out of `SUMMARY_SECTIONS` is never emailed.
+- A new employer field goes in `EmployerBlock.jsx`, `EMPLOYER_FIELDS` in `ApplicationConstants.js`, and `EMPLOYER_REQUIRED` in `ApplicationValidationUtility.js`.
+- Never reload the page while the application is open: the answers and the resume are held only in the page. `LazyHarborChart` therefore loads its chart without `withBuildRefresh`.
 - `api/apply.js` builds an email from the answers and sends it, resume attached, through Resend. It stores nothing.
 - Never log the payload: it carries an SSN and date of birth.
 - Keep errors shown to the applicant vague when the fault is on the server.
@@ -66,7 +68,7 @@ Website for Hollingshead Harbor: React on Vite, served by Vercel, with Vercel fu
 - `lanes` in the same file are the open-water links across the Great Lakes, drawn dashed.
 - `ChartLabelConstants.js` sets how far the chart moves in on each harbor, which names go down first and the sides each name prefers. A name with no clear room is left off; the list beside the chart always has all of them.
 - `LazyHarborChart` loads the chart and its map data as one file after the first paint. Use it, never `HarborChart` itself, or the map data joins the page's own file and holds up the heading.
-- `PAGE_MODULES` and `PAGE_PICTURES` in `vite.config.js` name what each path preloads; home is in the main bundle. A new page needs a line there and in `src/views/PageViews.js`; a new first picture needs one there.
+- `PAGE_MODULES` and `PAGE_PICTURES` in `vite.config.js` name what each path preloads; home is in the main bundle. A new page needs a line there and in `src/services/loading/PageLoadService.js`; a new first picture needs one there.
 - `waterway` in `HarborConstants.json` darkens every route whose name it contains.
 
 - To rebuild `WaterwayConstants.json` after a harbor is added or moved, run `node scripts/WaterwayService.js <cache folder>` with a cache folder outside the repo; it downloads about 60 MB. It draws from the Army Corps' National Waterway Network and Natural Earth, both free to use. The Lake Erie lane is drawn by hand in the script.

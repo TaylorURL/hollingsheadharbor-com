@@ -1,0 +1,25 @@
+{
+  "runs": [
+    {
+      "ran": "2026-12-31",
+      "read": 95,
+      "skipped": 0,
+      "spotted": 0,
+      "left": 0
+    }
+  ],
+  "decisions": {
+    "README.md": "an organization's repo, so no logo is needed",
+    ".agents/Project.md": "one file covers the repo and is under 150 lines",
+    ".github/workflows/ci.yml": "carried unchanged in every repo, so its comment stays",
+    "src/constants/companies/CompanyConstants.js": "the `ok` export was read by nothing; a script on another host cannot read a module export",
+    "index.html": "its reload for a missing chunk runs only until the app has started, since the app handles page chunks after that",
+    "src/components/harbors/LazyHarborChart.jsx": "review finding 1 accepted, a chart that fails to load leaves the list and never reloads the page",
+    "src/utils/applications/EmployerUtility.js": "review finding 3 accepted, a function is a helper even beside the list it reads",
+    "src/constants/seo/SEOConstants.js": "functions that build structured data are helpers, so they moved to StructuredDataUtility",
+    "src/services/loading/PageLoadService.js": "PageViews.js sat in no domain folder and is no screen; it loads the page for a path",
+    "src/services/loading": "loading a chunk, storing the refresh mark and reloading the page are work, not value helpers, so these are services",
+    "src/views/careers/parts": "the application form moved here because no other view uses it"
+  },
+  "misses": []
+}

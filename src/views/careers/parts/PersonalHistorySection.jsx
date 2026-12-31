@@ -3,7 +3,7 @@ import { FieldGrid } from './FieldGrid';
 import { FormSection } from './FormSection';
 import { TextAreaField } from './TextAreaField';
 import { TextField } from './TextField';
-import { FIELD_LABELS } from '../../constants/applications/ApplicationFormConstants';
+import { FIELD_LABELS } from '../../../constants/applications/ApplicationFormConstants';
 
 export function PersonalHistorySection({ values, errors, set }) {
   return (

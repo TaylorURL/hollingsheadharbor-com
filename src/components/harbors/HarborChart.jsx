@@ -147,25 +147,25 @@ function ChartName({ name }) {
   );
 }
 
-/* `layoutFor` takes the chart's size in pixels and returns where things may go on it:
-   `frame` for the harbors, `focus` for a chosen one, `area` for marks and names, and
-   `blocked`, the boxes something else covers. `closeness` scales how far the chart moves in.
-   A press on dots less than `clumpGap` pixels apart moves in on them as a `group`, a list of
-   harbor names, instead of choosing one.
-   `hasFarNames` off leaves only the dots until the chart moves in, for a chart too small to
-   keep each name beside its dot. `hasNeighborNames` off names only the chosen harbor.
-   `children` lie over the outlines and under the harbors and names. */
 function HarborChart({
   harbors,
   selected,
+  // Names of harbors whose dots were too close to tell apart, shown moved in on together.
   group,
   onSelect,
   onSelectGroup,
+  // Takes the chart's size in pixels. Returns `frame` for the harbors, `focus` for a chosen
+  // one, `area` for marks and names, and `blocked`, the boxes something else covers.
   layoutFor,
+  // Scales how far the chart moves in.
   closeness = 1,
+  // Dots fewer pixels apart than this are chosen as a group.
   clumpGap = 0,
+  // Off for a chart too small to keep each name beside its dot until it moves in.
   hasFarNames = true,
+  // Off names only the chosen harbor once the chart has moved in.
   hasNeighborNames = true,
+  // Lie over the outlines and under the harbors and names.
   children,
 }) {
   const [ref, size] = useElementSize();

@@ -1,10 +1,8 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
-import { withBuildRefresh } from '../../utils/loading/ChunkRecoveryUtility';
 
 /* The chart and its outlines are one chunk, so neither is part of what the heading needs.
-   If it cannot be loaded, the list beside it still works without it. */
-const loadChart = withBuildRefresh(() => import('./HarborChart'));
-const HarborChart = lazy(() => loadChart().catch(() => ({ default: () => null })));
+   A failed load leaves only the list, never a reload: that would empty a half-filled application. */
+const HarborChart = lazy(() => import('./HarborChart').catch(() => ({ default: () => null })));
 
 // True from the second frame, which comes after the first paint.
 function useHasPainted() {

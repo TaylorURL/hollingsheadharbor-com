@@ -1,4 +1,4 @@
-import Icon from '../icons/Icon';
+import Icon from '../../../components/icons/Icon';
 
 /* Not an alert by default: a failed submit shows many at once, and the summary at the top
    announces them. Use `announce` for an error that appears outside a submit. */

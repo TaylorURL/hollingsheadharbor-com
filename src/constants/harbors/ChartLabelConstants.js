@@ -1,8 +1,7 @@
-/* How close the chart moves in on each harbor, in pixels to a chart unit, and the side of its
-   mark its name tries first. Close neighbors need a larger closeUp to come apart. `far`
-   replaces the name while the whole chart shows, and null leaves it out. When space is short
-   the harbors listed first keep their names. One missing here gets DEFAULT_LABEL. */
+/* `side` is where the name goes first, `closeUp` is pixels to a chart unit once moved in, and
+   `far` replaces the name on the whole chart, where null leaves it out. */
 export const HARBOR_LABELS = {
+  // When space is short, the harbors listed first keep their names.
   'Downtown Harbor': { side: 'right', closeUp: 5.5, far: 'Nashville' },
   'Detroit Harbor': { side: 'left', closeUp: 4 },
   'Decatur Harbor': { side: 'right', closeUp: 4 },
@@ -12,12 +11,14 @@ export const HARBOR_LABELS = {
   'Baytown Harbor': { side: 'left', closeUp: 4.5 },
   'Port St. Joe Harbor': { side: 'below-right', closeUp: 4.5 },
   'Fairport Harbor': { side: 'below-left', closeUp: 4 },
+  // Close neighbors need a larger closeUp to come apart.
   'Southport Harbor': { side: 'right', closeUp: 6 },
   'Panama City Harbor': { side: 'below-left', closeUp: 6 },
   'San Leon Harbor': { side: 'left', closeUp: 4.5 },
   'Hollingshead Harbor': { side: 'left', closeUp: 5.5, far: null },
 };
 
+// For a harbor missing from HARBOR_LABELS.
 export const DEFAULT_LABEL = { side: 'right', closeUp: 4.5 };
 
 /* Names on the chart, in chart units; `turn` is in degrees. FAR shows with the whole chart and

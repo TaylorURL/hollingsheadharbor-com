@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
-import ApplicationForm from '../../components/applications/ApplicationForm';
+import ApplicationForm from './parts/ApplicationForm';
 import positions from '../../constants/careers/PositionConstants.json';
 import Breadcrumbs from '../../components/navigation/Breadcrumbs';
 import SEO from '../../components/seo/SEO';

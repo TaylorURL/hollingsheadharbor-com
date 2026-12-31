@@ -7,8 +7,8 @@ import {
   CERTIFICATION_TEXT,
   PROBATIONARY_TEXT,
   RESUME_ACCEPT,
-} from '../../constants/applications/ApplicationConstants';
-import { FIELD_LABELS } from '../../constants/applications/ApplicationFormConstants';
+} from '../../../constants/applications/ApplicationConstants';
+import { FIELD_LABELS } from '../../../constants/applications/ApplicationFormConstants';
 
 export function SignSection({ values, errors, set, resume, resumeError, onResume }) {
   return (

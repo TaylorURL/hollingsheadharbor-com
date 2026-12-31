@@ -2,8 +2,8 @@ import { ChoiceField } from './ChoiceField';
 import { FieldGrid } from './FieldGrid';
 import { FormSection } from './FormSection';
 import { TextField } from './TextField';
-import { POSITION_OPTIONS } from '../../constants/applications/ApplicationConstants';
-import { FIELD_LABELS } from '../../constants/applications/ApplicationFormConstants';
+import { POSITION_OPTIONS } from '../../../constants/applications/ApplicationConstants';
+import { FIELD_LABELS } from '../../../constants/applications/ApplicationFormConstants';
 
 export function PositionSection({ values, errors, set }) {
   return (

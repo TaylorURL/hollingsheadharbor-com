@@ -1,10 +1,10 @@
-import { PARTS } from '../../constants/applications/ApplicationFormConstants';
+import { PARTS } from '../../../constants/applications/ApplicationFormConstants';
 import {
   ERROR_ORDER,
   anchorId,
   labelForError,
   partOf,
-} from '../../utils/applications/ApplicationErrorUtility';
+} from '../../../utils/applications/ApplicationErrorUtility';
 
 function goToField(errorKey) {
   const element = document.getElementById(anchorId(errorKey));
