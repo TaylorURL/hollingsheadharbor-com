@@ -2,11 +2,7 @@ import { Link } from 'react-router-dom';
 import Icon from '../../components/icons/Icon';
 import SEO from '../../components/seo/SEO';
 import { SHARE_IMAGE } from '../../constants/seo/SEOConstants';
-import {
-  PHONE_DISPLAY,
-  PHONE_NUMBER,
-  SITE_ORIGIN,
-} from '../../constants/companies/CompanyConstants';
+import { PHONE_DISPLAY, PHONE_NUMBER } from '../../constants/companies/CompanyConstants';
 
 const PLACES = [
   { to: '/', label: 'Home', detail: 'The map of our 13 harbors' },
@@ -23,7 +19,6 @@ function NotFoundView() {
           title: 'Page Not Found | Hollingshead Harbor',
           description:
             'That page is not on this site. Head back to the home page for marine transportation and harbor services, or call the office and we will point the way.',
-          canonical: `${SITE_ORIGIN}/`,
           openGraph: { type: 'website', image: SHARE_IMAGE },
           noindex: true,
         }}

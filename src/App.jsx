@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import ScrollToTop from './components/routing/ScrollToTop';
 import RouteFallback from './components/routing/RouteFallback';
@@ -24,9 +24,10 @@ function RouteView({ routeKey, children }) {
   );
 }
 
+// Holds no router: the browser and the build each wrap it in their own.
 function App() {
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Layout />}>
@@ -96,7 +97,7 @@ function App() {
           />
         </Route>
       </Routes>
-    </BrowserRouter>
+    </>
   );
 }
 

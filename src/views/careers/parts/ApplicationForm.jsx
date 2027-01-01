@@ -152,7 +152,15 @@ function ApplicationForm({ progressSlot = null }) {
   const wrongCount = Object.keys(errors).length;
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-7 lg:space-y-14">
+    /* The built page's copy takes no input: the app replaces it, which would lose an answer typed
+       early, and a submit before then would put the answers in the address. */
+    <form
+      ref={formRef}
+      onSubmit={handleSubmit}
+      inert={import.meta.env.SSR}
+      noValidate
+      className="space-y-7 lg:space-y-14"
+    >
       <FormProgress
         parts={partProgress(validate(values, employers), errors)}
         ids={PART_IDS}

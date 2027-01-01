@@ -41,7 +41,6 @@ export function businessGraph() {
         image: SHARE_IMAGE,
         telephone: PHONE_E164,
         email: CONTACT_EMAIL,
-        foundingDate: FOUNDING_YEAR,
         description: HOME_DESCRIPTION,
         address: postalAddress(mainOffice),
         location: {
@@ -53,23 +52,6 @@ export function businessGraph() {
           '@type': 'State',
           name: area.name,
         })),
-        // Matches the home page's claim that dispatch and loading run every day.
-        openingHoursSpecification: [
-          {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: [
-              'Monday',
-              'Tuesday',
-              'Wednesday',
-              'Thursday',
-              'Friday',
-              'Saturday',
-              'Sunday',
-            ],
-            opens: '00:00',
-            closes: '23:59',
-          },
-        ],
         parentOrganization: { '@id': `${SITE_ORIGIN}/#parent` },
       },
       {
@@ -77,6 +59,7 @@ export function businessGraph() {
         '@id': `${SITE_ORIGIN}/#parent`,
         name: PARENT_ORGANIZATION,
         url: MAIN_WEBSITE_URL,
+        foundingDate: FOUNDING_YEAR,
         sameAs: SOCIAL_LINKS.map((link) => link.href),
       },
       {

@@ -1,10 +1,14 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { prerenderPages } from './scripts/PrerenderService.js';
 import { SITE_ROUTES } from './src/constants/seo/SEOConstants.js';
 import { SITE_ORIGIN } from './src/constants/companies/CompanyConstants.js';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
+
+// The footer rail shows this version, read from package.json.
+const define = { __BUILD_VERSION__: JSON.stringify(pkg.version) };
 
 /* Writes public/sitemap.xml from SITE_ROUTES, not the file tree, so an unmounted page
    never gets listed. It goes in public/ so the committed file is what crawlers get. */
@@ -51,8 +55,8 @@ const PAGE_PICTURES = {
   ],
 };
 
-/* Every page is served the same index.html, so a short script in it names the files the current
-   path needs and the browser fetches them alongside the main bundle, not after it. */
+/* Every page's file is made from the one index.html, so a short script in it names the files the
+   current path needs and the browser fetches them alongside the main bundle, not after it. */
 function preloadPageFiles() {
   return {
     name: 'hollingshead-preload-page',
@@ -102,11 +106,14 @@ function inlineStyles() {
 }
 
 export default defineConfig({
-  plugins: [react(), sitemapPlugin(), preloadPageFiles(), inlineStyles()],
-  // The footer rail shows this version, read from package.json.
-  define: {
-    __BUILD_VERSION__: JSON.stringify(pkg.version),
-  },
+  plugins: [
+    react(),
+    sitemapPlugin(),
+    preloadPageFiles(),
+    inlineStyles(),
+    prerenderPages({ routes: SITE_ROUTES, define }),
+  ],
+  define,
   server: {
     host: '0.0.0.0',
     port: 5173,
