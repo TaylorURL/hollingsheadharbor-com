@@ -15,8 +15,11 @@ const BODY_MARK = '<!--page-body-->';
 
 // Vercel serves this file, with status 404, for any address that has no file.
 const NOT_FOUND_PATH = '/404';
+const NOT_FOUND_FILE = '404.html';
 
-const fileFor = (path) => (path === '/' ? 'index.html' : `${path.slice(1)}.html`);
+// A folder's index.html is served at the folder's own address, with no redirect.
+const fileFor = (path) =>
+  path === NOT_FOUND_PATH ? NOT_FOUND_FILE : join(path.slice(1), 'index.html');
 
 function fill(template, mark, markup) {
   if (!template.includes(mark)) throw new Error(`index.html has no ${mark}`);

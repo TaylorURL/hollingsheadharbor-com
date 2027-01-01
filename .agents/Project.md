@@ -25,8 +25,9 @@ Website for Hollingshead Harbor: React on Vite, served by Vercel, with Vercel fu
 ## The built page
 
 - `npm run build` puts the whole stylesheet inside `dist/index.html` (`inlineStyles` in `vite.config.js`), so the heading paints before any other file arrives. No CSS file is served.
-- `scripts/PrerenderService.js` then renders each path in `SITE_ROUTES` into a copy of that `index.html`: `about.html`, `careers.html` and so on, plus `404.html`. Each holds its own head and text without JavaScript. The app replaces the content when it starts.
-- Vercel serves `about.html` at `/about` and answers any address with no file with `404.html` and status 404. Never add a rewrite to `index.html`: every address would answer 200 with the home page.
+- `scripts/PrerenderService.js` then renders each path in `SITE_ROUTES` into a copy of that `index.html`: `about/index.html`, `careers/index.html` and so on, plus `404.html`. Each holds its own head and text without JavaScript. The app replaces the content when it starts.
+- Vercel serves `about/index.html` at `/about` and answers any address with no file with `404.html` and status 404. Never add a rewrite to `index.html`: every address would answer 200 with the home page.
+- `public/google7115d80a1dbe2d1c.html` proves to Google Search Console who owns the site. Keep its name and its one line, and never turn on `cleanUrls`, which would redirect it.
 - A page renders once with no browser, so its first render must not read `window` or `document`. Give `useSyncExternalStore` a server value.
 - `SEO` is the one place a page's title, description, canonical and structured data come from. `index.html` holds only the marks they replace.
 - The application's built copy is `inert` until the app starts, so nothing typed early is lost or sent in the address.
