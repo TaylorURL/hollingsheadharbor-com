@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
 import './styles/index.css';
 import App from './App.jsx';
 import { loadPage } from './services/loading/PageLoadService';
@@ -7,11 +8,14 @@ import { loadPage } from './services/loading/PageLoadService';
 // From here on the app decides whether a missing chunk reloads the page; index.html reads this.
 document.documentElement.dataset.appStarted = '';
 
-// The text in index.html stays up until the first page can replace it whole.
+/* The page's HTML from the build stays up until the app can replace it whole. It is replaced, not
+   hydrated, because the address can choose a harbor the built page doesn't show. */
 loadPage(window.location.pathname).then(() =>
   createRoot(document.getElementById('root')).render(
     <StrictMode>
-      <App />
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
     </StrictMode>
   )
 );

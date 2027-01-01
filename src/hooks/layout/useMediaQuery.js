@@ -7,6 +7,8 @@ export default function useMediaQuery(query) {
       list.addEventListener('change', onChange);
       return () => list.removeEventListener('change', onChange);
     },
-    () => window.matchMedia(query).matches
+    () => window.matchMedia(query).matches,
+    // A page built to a file has no screen to measure.
+    () => false
   );
 }
